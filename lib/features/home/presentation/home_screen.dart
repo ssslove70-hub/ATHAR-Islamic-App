@@ -81,10 +81,16 @@ class _HomeHeader extends ConsumerWidget {
               AtharLogo(semanticLabel: l10n.appTitle),
               const SizedBox(width: AtharSpacing.md),
               Expanded(
-                child: Text(
-                  l10n.appTitle,
-                  style: theme.textTheme.headlineSmall
-                      ?.copyWith(color: theme.colorScheme.primary),
+                // يصغر الاسم ولا ينكسر سطره إذا ضاق المكان (مثل ATHAR بالإنجليزية).
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Text(
+                    l10n.appTitle,
+                    maxLines: 1,
+                    style: theme.textTheme.headlineSmall
+                        ?.copyWith(color: theme.colorScheme.primary),
+                  ),
                 ),
               ),
               Tooltip(

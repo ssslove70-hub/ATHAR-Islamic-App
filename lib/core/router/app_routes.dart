@@ -1,5 +1,8 @@
 /// مسارات التطبيق.
 abstract final class AppRoutes {
+  /// الشاشة الافتتاحية (نقطة البداية؛ تنتقل إلى الرئيسية بـ go).
+  static const splash = '/splash';
+
   // التبويبات الخمسة.
   static const home = '/home';
   static const quran = '/quran';

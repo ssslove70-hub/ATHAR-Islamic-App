@@ -110,6 +110,8 @@ abstract final class AppTheme {
             fontWeight: s.contains(WidgetState.selected)
                 ? FontWeight.w700
                 : FontWeight.w500,
+            // بلا تباعد أحرف: خمس تسميات في 360dp يجب أن تبقى سطرًا واحدًا.
+            letterSpacing: 0,
           ),
         ),
       ),

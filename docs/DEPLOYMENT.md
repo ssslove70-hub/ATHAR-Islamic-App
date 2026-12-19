@@ -26,13 +26,28 @@
 - في CI: المفتاح كسِر مشفّر في GitHub Secrets.
 
 ## 4. البناء
+### APK تجريبي (debug)
+المتطلبات: Flutter 3.50 و JDK 17+ و Android SDK، ويشمل الأخير:
+- `cmdline-tools`
+- `platform-tools`
+- `platforms;android-<compileSdk>`
+- `build-tools`
+
+`flutter doctor` يحدد الإصدارات المطلوبة. ثم:
+```bash
+flutter build apk --debug
+# الناتج: build/app/outputs/flutter-apk/app-debug.apk
+```
+بيئة العمل السحابية الحالية لا تحتوي Android SDK، ولا تسمح شبكتها بالوصول إلى `dl.google.com` (مصدر تنزيله). لذلك لم يُبنَ APK فيها بعد.
+
+### الإصدار
 ```bash
 flutter build appbundle --release --dart-define-from-file=env/prod.json
 # الناتج: build/app/outputs/bundle/release/app-release.aab
 ```
 
 ## 5. قائمة ما قبل النشر (المرحلة 12)
-- [ ] أيقونة تكيفية (adaptive) وشاشة افتتاحية (Android 12+ SplashScreen API).
+- [x] أيقونة تكيفية (adaptive) وشاشة افتتاحية (Android 12+ SplashScreen API) — أُنجزت في المرحلة 2.
 - [ ] صور المتجر (هاتف + لوحي) بالعربية والإنجليزية.
 - [ ] الوصف القصير والطويل (عربي/إنجليزي).
 - [ ] سياسة خصوصية منشورة برابط عام.

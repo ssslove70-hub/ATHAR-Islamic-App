@@ -7,6 +7,10 @@
   "navMemorization": "التحفيظ",
   "navSciences": "العلوم",
   "navAssistant": "رفيق أثر",
+  "navAssistantShort": "رفيق أثر",
+  "@navAssistantShort": {
+    "description": "تسمية قصيرة لتبويب المساعد في الشريط السفلي (تتسع في الهواتف الصغيرة)."
+  },
   "greeting": "السلام عليكم",
   "clockTitle": "الساعة",
   "gregorianDate": "التاريخ الميلادي",

@@ -31,6 +31,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get navAssistant => 'رفيق أثر';
 
   @override
+  String get navAssistantShort => 'رفيق أثر';
+
+  @override
   String get greeting => 'السلام عليكم';
 
   @override

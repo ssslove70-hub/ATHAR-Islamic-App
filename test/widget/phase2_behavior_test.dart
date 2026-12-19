@@ -105,9 +105,9 @@ void main() {
       await tester.scrollUntilVisible(hijriGrid, 200,
           scrollable: find.byType(Scrollable).first);
       // عنوان الشهر من أم القرى، وآخر خلية هي 30 رمضان (= 9 أبريل 2024).
-      expect(find.descendant(of: hijriGrid, matching: find.textContaining('رمضان 1445')),
+      expect(find.descendant(of: hijriGrid, matching: find.textContaining('رمضان ١٤٤٥')),
           findsOneWidget);
-      expect(find.descendant(of: hijriGrid, matching: find.text('30')), findsWidgets);
+      expect(find.descendant(of: hijriGrid, matching: find.text('٣٠')), findsWidgets);
 
       await tester.scrollUntilVisible(find.byKey(const Key('month-mode')), -200,
           scrollable: find.byType(Scrollable).first);
@@ -119,7 +119,7 @@ void main() {
       final gregGrid = find.byKey(const Key('gregorian-month-grid'));
       await tester.scrollUntilVisible(gregGrid, 200,
           scrollable: find.byType(Scrollable).first);
-      expect(find.descendant(of: gregGrid, matching: find.text('31')), findsWidgets);
+      expect(find.descendant(of: gregGrid, matching: find.text('٣١')), findsWidgets);
     });
 
     testWidgets('السنة الهجرية بلا فاصل آلاف', (tester) async {
@@ -128,8 +128,22 @@ void main() {
         of: find.byKey(const Key('hijri-date')),
         matching: find.textContaining('رمضان'),
       );
-      expect(tester.widget<Text>(hijri).data, contains('1445'));
-      expect(tester.widget<Text>(hijri).data, isNot(contains('1,445')));
+      final text = tester.widget<Text>(hijri).data!;
+      // ١٤٤٥ بالأرقام العربية المشرقية، كباقي أرقام البطاقة، وبلا فاصل آلاف.
+      expect(text, contains('١٤٤٥'));
+      expect(text, isNot(matches(RegExp('[0-9]'))));
+      expect(text, isNot(matches(RegExp('[,٬]'))));
+    });
+
+    testWidgets('أرقام الهجري والميلادي من نظام واحد في الإنجليزية', (tester) async {
+      final c = await _open(tester, AppRoutes.home);
+      c.read(settingsProvider.notifier).setLanguage('en');
+      await tester.pumpAndSettle();
+      final hijri = find.descendant(
+        of: find.byKey(const Key('hijri-date')),
+        matching: find.textContaining('1445'),
+      );
+      expect(hijri, findsOneWidget);
     });
   });
 

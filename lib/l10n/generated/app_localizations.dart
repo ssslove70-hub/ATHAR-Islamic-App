@@ -137,6 +137,12 @@ abstract class AppLocalizations {
   /// **'رفيق أثر'**
   String get navAssistant;
 
+  /// تسمية قصيرة لتبويب المساعد في الشريط السفلي (تتسع في الهواتف الصغيرة).
+  ///
+  /// In ar, this message translates to:
+  /// **'رفيق أثر'**
+  String get navAssistantShort;
+
   /// No description provided for @greeting.
   ///
   /// In ar, this message translates to:

@@ -26,7 +26,7 @@ class AppShell extends StatelessWidget {
         AtharDestination(icon: Icons.menu_book_outlined, selectedIcon: Icons.menu_book_rounded, label: l10n.navQuran),
         AtharDestination(icon: Icons.auto_stories_outlined, selectedIcon: Icons.auto_stories_rounded, label: l10n.navMemorization),
         AtharDestination(icon: Icons.school_outlined, selectedIcon: Icons.school_rounded, label: l10n.navSciences),
-        AtharDestination(icon: Icons.forum_outlined, selectedIcon: Icons.forum_rounded, label: l10n.navAssistant),
+        AtharDestination(icon: Icons.forum_outlined, selectedIcon: Icons.forum_rounded, label: l10n.navAssistantShort),
       ];
 
   @override

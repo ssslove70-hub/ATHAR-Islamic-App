@@ -13,6 +13,7 @@ import '../helpers/test_app.dart';
 
 /// كل مسارات المرحلة الثانية.
 final _routes = <String>[
+  AppRoutes.splash,
   AppRoutes.home,
   AppRoutes.quran,
   AppRoutes.memorization,

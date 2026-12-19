@@ -1,0 +1,5 @@
+# وسوم الاختبارات. اختبارات Golden مولّدة على Linux:
+# على أنظمة أخرى: flutter test --exclude-tags golden
+tags:
+  golden:
+    description: مقارنة بصرية بصور مرجعية في test/goldens/goldens/

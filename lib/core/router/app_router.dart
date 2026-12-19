@@ -13,6 +13,7 @@ import '../../features/qibla/presentation/qibla_screens.dart';
 import '../../features/quran/presentation/quran_screen.dart';
 import '../../features/sciences/presentation/sciences_screen.dart';
 import '../../features/settings/presentation/settings_screen.dart';
+import '../../features/splash/presentation/splash_screen.dart';
 import 'app_routes.dart';
 import 'app_shell.dart';
 
@@ -20,8 +21,13 @@ export 'app_routes.dart';
 
 final appRouterProvider = Provider<GoRouter>((ref) {
   final router = GoRouter(
-    initialLocation: AppRoutes.home,
+    initialLocation: AppRoutes.splash,
     routes: [
+      GoRoute(
+        path: AppRoutes.splash,
+        pageBuilder: (context, state) =>
+            const NoTransitionPage(child: SplashScreen()),
+      ),
       StatefulShellRoute(
         builder: (context, state, shell) => AppShell(navigationShell: shell),
         navigatorContainerBuilder: (context, shell, children) =>
