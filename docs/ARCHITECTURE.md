@@ -1,0 +1,128 @@
+# المعمارية التقنية — ATHAR | أَثَر
+
+## 1. نظرة عامة
+
+```
+┌──────────────────────────── Flutter App (Android أولًا) ───────────────────────────┐
+│  presentation : Widgets + Riverpod (Notifier/AsyncNotifier) + GoRouter              │
+│  domain       : Entities + UseCases + Repository interfaces  (Dart نقي، بلا Flutter) │
+│  data         : Repository impl → LocalDataSource (Drift/SQLite)                    │
+│                                 → RemoteDataSource (Supabase SDK / HTTP)            │
+└──────────────┬──────────────────────────────────────────────┬──────────────────────┘
+               │ offline-first                                  │ TLS + JWT
+        SQLite محلي (مصدر الحقيقة)                     Supabase (الخادم)
+        + أصول مضمّنة (القرآن، الأذكار)                  ├─ Auth (Email/OAuth)
+        + حزم مُنزّلة (تفسير/تلاوات/كتب)                 ├─ Postgres + RLS + pgvector
+                                                       ├─ Storage (صوتيات، حزم محتوى)
+                                                       └─ Edge Functions (Deno/TS):
+                                                            ai-gateway  → AiProvider (Claude الآن)
+                                                            rag-search  → بحث دلالي + لفظي
+                                                            sync        → push/pull
+                                                            report      → بلاغات
+  Admin Dashboard (Flutter Web) ───────────────► نفس Supabase بأدوار منفصلة
+  FCM (اختياري) للإشعارات البعيدة؛ الأذان والتذكيرات محلية.
+```
+
+## 2. الطبقات وقواعد التبعية
+- `presentation → domain ← data`. الطبقة `domain` لا تعرف Flutter ولا Supabase ولا Drift.
+- كل ميزة في `lib/features/<feature>/` تحتوي `data/ domain/ presentation/` وتعرّض مزوداتها (Providers) فقط.
+- المكونات المشتركة في `lib/core/` (الثيم، التوجيه، الترجمة، الأخطاء، الأدوات، الويدجتات العامة).
+- حقن التبعيات عبر Riverpod providers؛ في الاختبارات تُستبدل بـ `overrides`.
+
+## 3. هيكل المجلدات
+```
+lib/
+  main.dart                  نقطة الدخول (تهيئة المناطق الزمنية ثم ProviderScope)
+  app.dart                   MaterialApp.router + الثيم + الترجمة
+  core/
+    theme/                   app_colors.dart, app_theme.dart
+    router/                  app_router.dart (StatefulShellRoute للتبويبات)
+    widgets/                 ويدجتات عامة (UnderDevelopmentView ...)
+  features/
+    home/ clock/ quran/ memorization/ sciences/ assistant/ settings/ ...
+      data/ domain/ presentation/
+  l10n/                      app_ar.arb, app_en.arb (+ الملفات المولدة)
+supabase/
+  migrations/                ملفات SQL (المرحلة 3)
+  functions/ai-gateway/      بوابة الذكاء الاصطناعي (المرحلة 8)
+test/                        unit + widget
+integration_test/            (المرحلة 11)
+docs/
+```
+
+## 4. التقنيات المعتمدة
+تحقّق من pub.dev بتاريخ 2026-12-19. تُثبَّت الإصدارات في `pubspec.yaml` وتُراجع كل مرحلة.
+
+| الغرض | الحزمة | الإصدار الأحدث المتحقق | المرحلة |
+|---|---|---|---|
+| الحالة | `flutter_riverpod` | 3.5.0 | 1 |
+| التنقل | `go_router` | 18.2.1 | 1 |
+| التنسيق والترجمة | `intl`, `flutter_localizations` | 0.20.x / SDK | 1 |
+| التقويم الهجري (أم القرى) | `hijri` | 3.0.1 | 1 |
+| المناطق الزمنية | `timezone` | 0.11.2 | 1 |
+| SQLite | `drift` (+ `drift_flutter`) | 2.36.0 | 3 |
+| الخادم | `supabase_flutter` | 2.18.5 | 3 |
+| التخزين الآمن | `flutter_secure_storage` | 11.2.0 | 3 |
+| الاتصال | `connectivity_plus` | 7.3.2 | 3 |
+| الصوت | `just_audio` | 0.10.6 | 4 |
+| التسجيل | `record` | 7.2.0 | 5 |
+| الموقع | `geolocator` | 14.2.0 | 9 |
+| البوصلة | `flutter_compass` | 0.8.1 | 9 |
+| الإشعارات | `flutter_local_notifications` | 23.2.0 | 9 |
+| مواقيت الصلاة | `adhan` 2.0.0+1 **أو** تنفيذ داخلي | — | 9 |
+
+**ملاحظة فنية:** حزمة `adhan` تقيّد `sdk: <3.0.0` في آخر إصدار منشور، فقد لا تعمل مع Dart 3. القرار في المرحلة 9: اختبارها، وإن تعذّر فتنفيذ الخوارزمية الفلكية داخليًا (نقل منطقي من مرجع Adhan المفتوح المصدر بترخيص MIT مع النسبة) مع اختبارات مقابل جداول مرجعية.
+
+## 5. التنقل
+- `StatefulShellRoute.indexedStack` بخمسة فروع: الرئيسية `/home`، القرآن `/quran`، التحفيظ `/memorization`، العلوم `/sciences`، رفيق أثر `/assistant`.
+- الخدمات الأخرى (القبلة، البوصلة، الصلاة، السبحة، الرحلات، مكتبتي، الإعدادات) عبر قائمة «المزيد» ومسارات من الجذر.
+
+## 6. مزود الذكاء الاصطناعي القابل للاستبدال
+- التطبيق يتعامل مع `AssistantRepository` فقط، الذي يستدعي Edge Function `ai-gateway` بعقد JSON ثابت (انظر `AI-GUARDRAILS.md`).
+- داخل الخادم واجهة `AiProvider { complete(request): Promise<StructuredAnswer> }` مع تنفيذ `ClaudeProvider` افتراضيًا. التبديل بمتغير بيئة `AI_PROVIDER` دون إعادة بناء التطبيق.
+- المفاتيح في أسرار Supabase (`supabase secrets set`) فقط؛ لا تظهر في التطبيق ولا في المستودع.
+
+## 7. العمل دون إنترنت
+| الميزة | آلية العمل دون إنترنت |
+|---|---|
+| المصحف | نص Tanzil مضمّن في الأصول ومُحمَّل إلى SQLite مع تحقق SHA-256 |
+| الأذكار | حزمة معتمدة مضمّنة |
+| التفسير/الكتب/التلاوات | حزم قابلة للتنزيل مع manifest + checksum |
+| الملاحظات/المفضلة/خطط الحفظ | SQLite محلي + `sync_outbox` |
+| الساعة والتاريخ | ساعة الجهاز + `timezone` + `hijri` محليًا |
+| القبلة | حساب رياضي من آخر موقع محفوظ |
+| المواقيت | حساب فلكي محلي من الإعدادات المحفوظة |
+| اختبارات الحفظ المحلية | منطق محلي بالكامل |
+| رفيق أثر والمزامنة | تتطلب الإنترنت؛ تظهر رسالة واضحة دون اتصال |
+
+## 8. المزامنة
+- كل سجل مستخدم يحمل `id (UUID)`, `updated_at`, `deleted_at`, `version`.
+- التغييرات المحلية تُكتب في `sync_outbox` ثم تُدفع عند عودة الاتصال (backoff أسي).
+- حل التعارض: آخر كاتب يفوز للحقول البسيطة؛ الملاحظات تُحفظ كنسختين عند التعارض ويُخطر المستخدم.
+- السحب بـ `updated_at > last_pulled_at` لكل جدول.
+
+## 9. الأمان
+- RLS على كل جدول بيانات مستخدم (`user_id = auth.uid()`).
+- فصل الأدوار: `tech_admin` (إدارة تقنية) منفصل تمامًا عن `sharia_reviewer`/`sharia_approver` (اعتماد شرعي).
+- حدود معدل على `ai-gateway`، وتسجيل في `audit_log` لكل تعديل محتوى.
+- تخزين الرموز في `flutter_secure_storage`.
+
+## 10. القرارات المعمارية (ADR مختصرة)
+| # | القرار | السبب |
+|---|---|---|
+| 1 | Flutter + Riverpod + GoRouter | طلب المالك، نضج المكتبات، اختبار سهل |
+| 2 | Drift فوق SQLite | استعلامات مُنمّطة، migrations، دعم FTS5 للبحث |
+| 3 | Supabase | Postgres + RLS + pgvector + Auth + Edge Functions في خدمة واحدة |
+| 4 | Claude مزودًا أول خلف بوابة | قرار المالك؛ البوابة تمنع ربط التطبيق بمزود |
+| 5 | Tanzil Uthmani | نص موثق، ترخيص يسمح بالتضمين مع منع التعديل |
+
+## 11. ملاحظات توافق (Flutter 3.50 / Dart 3.14)
+- منذ Flutter 3.47 نُقلت Material وCupertino إلى حزمتين مستقلتين: `material_ui` و`cupertino_ui`، وأصبح `package:flutter/material.dart` مهملًا.
+- `go_router` 18 يعتمد على `material_ui` (يتعرّف على `MaterialApp` منها لاختيار `MaterialPage`)، لذلك يستورد التطبيق كله `package:material_ui/material_ui.dart` ولا يخلط بينهما.
+- `GlobalMaterialLocalizations` من `material_ui`، و`GlobalCupertinoLocalizations` من `cupertino_ui`، و`GlobalWidgetsLocalizations` من `flutter_localizations`.
+- بيانات المناطق الزمنية من `timezone/data/latest_all.dart` (تشمل الأسماء المرتبطة مثل `Asia/Kuwait` و`UTC`).
+- كل حزمة جديدة: يُتحقق من قيود `environment.sdk/flutter` في pub.dev ومن خلوّها من تعارض مع `material_ui` قبل إضافتها.
+
+## 12. قابلية تخصيص الساعة والتقويم
+- `HijriConverter` واجهة نطاق؛ التقاويم تُسجَّل في `hijriConvertersProvider` ويُختار منها بـ `AppSettings.hijriCalendarId`.
+- خيارات العرض الحالية: 12/24 ساعة، إظهار الثواني، المنطقة الزمنية، تعديل الهجري ±1، اللغة. الساعة التناظرية والتقويم الشهري في المرحلة 9.
