@@ -1,0 +1,27 @@
+/// مسارات التطبيق.
+abstract final class AppRoutes {
+  // التبويبات الخمسة.
+  static const home = '/home';
+  static const quran = '/quran';
+  static const memorization = '/memorization';
+  static const sciences = '/sciences';
+  static const assistant = '/assistant';
+
+  // داخل التبويبات.
+  static String memorizationTool(String id) => '$memorization/tool/$id';
+  static String scienceSection(String id) => '$sciences/section/$id';
+
+  // صفحات فوق الإطار.
+  static const settings = '/settings';
+  static const more = '/more';
+  static const prayer = '/prayer';
+  static const adhkar = '/adhkar';
+  static String adhkarCategory(String id) => '$adhkar/$id';
+  static const qibla = '/qibla';
+  static const compass = '/compass';
+  static const calendar = '/calendar';
+  static const myLibrary = '/my-library';
+  static const journeys = '/journeys';
+  static const about = '/about';
+  static const privacy = '/privacy';
+}

@@ -1,0 +1,211 @@
+import 'package:athar/core/router/app_router.dart';
+import 'package:athar/core/widgets/athar_motion.dart';
+import 'package:athar/features/clock/data/time_zone_service.dart';
+import 'package:athar/features/qibla/presentation/compass_dial.dart';
+import 'package:athar/features/settings/domain/app_settings.dart';
+import 'package:athar/features/settings/presentation/settings_controller.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../helpers/test_app.dart';
+
+Future<ProviderContainer> _open(WidgetTester tester, String route) async {
+  usePhoneSize(tester);
+  final c = makeContainer();
+  await tester.pumpWidget(appFor(c));
+  await tester.pumpAndSettle();
+  c.read(appRouterProvider).go(route);
+  await tester.pumpAndSettle();
+  return c;
+}
+
+/// أي نص يشبه وقتًا فعليًا (مثل 04:52 أو ٤:٥٢).
+final _timeLike = RegExp(r'[0-9٠-٩]{1,2}:[0-9٠-٩]{2}');
+
+Iterable<String> _texts(WidgetTester tester) => tester
+    .widgetList<Text>(find.byType(Text))
+    .map((t) => t.data ?? t.textSpan?.toPlainText() ?? '');
+
+void main() {
+  setUpAll(TimeZoneService.ensureInitialized);
+
+  group('الصدق في العرض (لا وظائف أو بيانات وهمية)', () {
+    testWidgets('شاشة الصلاة لا تعرض أي وقت صلاة', (tester) async {
+      await _open(tester, AppRoutes.prayer);
+      expect(_texts(tester).where(_timeLike.hasMatch), isEmpty);
+      expect(find.text('--:--'), findsNWidgets(6));
+      expect(find.textContaining('المرحلة 9'), findsWidgets);
+    });
+
+    testWidgets('بطاقة الصلاة في الرئيسية بلا أوقات مخترعة', (tester) async {
+      await _open(tester, AppRoutes.home);
+      final card = find.byKey(const Key('prayer-card'));
+      final times = tester
+          .widgetList<Text>(find.descendant(of: card, matching: find.byType(Text)))
+          .map((t) => t.data ?? '')
+          .where(_timeLike.hasMatch);
+      expect(times, isEmpty);
+    });
+
+    testWidgets('القبلة: البوصلة معاينة ثابتة دون سهم قبلة أو زاوية', (tester) async {
+      await _open(tester, AppRoutes.qibla);
+      expect(find.byType(CompassDial), findsOneWidget);
+      expect(find.byIcon(Icons.navigation_rounded), findsNothing);
+      expect(_texts(tester).where((t) => RegExp(r'[0-9٠-٩]+\s*°').hasMatch(t)), isEmpty);
+      expect(find.textContaining('المرحلة 9'), findsWidgets);
+    });
+
+    testWidgets('المساعد غير متصل: الإدخال والإرسال والصوت معطلة', (tester) async {
+      await _open(tester, AppRoutes.assistant);
+      final input = tester.widget<TextField>(find.byKey(const Key('assistant-input')));
+      expect(input.enabled, isFalse);
+      final send = tester.widget<IconButton>(find.byKey(const Key('assistant-send')));
+      expect(send.onPressed, isNull);
+      expect(find.byKey(const Key('assistant-status')), findsOneWidget);
+      await tester.scrollUntilVisible(find.byKey(const Key('assistant-anatomy')), 200,
+          scrollable: find.byType(Scrollable).first);
+      expect(find.byKey(const Key('assistant-anatomy')), findsOneWidget);
+    });
+
+    testWidgets('التحفيظ: لا نسب مئوية ولا تقدم وهمي', (tester) async {
+      await _open(tester, AppRoutes.memorization);
+      expect(_texts(tester).where((t) => RegExp(r'[0-9٠-٩]+\s*[%٪]').hasMatch(t)), isEmpty);
+      expect(find.byKey(const Key('hifz-progress')), findsOneWidget);
+    });
+
+    testWidgets('القرآن: البحث معطل ولا توجد قائمة سور مخترعة', (tester) async {
+      await _open(tester, AppRoutes.quran);
+      final search = tester.widget<TextField>(find.byKey(const Key('quran-search')));
+      expect(search.enabled, isFalse);
+      expect(find.text('الفاتحة'), findsNothing);
+      expect(find.textContaining('المرحلة 4'), findsOneWidget);
+    });
+
+    testWidgets('الأذكار: الفئة الداخلية بلا نصوص أذكار', (tester) async {
+      await _open(tester, AppRoutes.adhkarCategory('morning'));
+      expect(find.textContaining('أصبحنا'), findsNothing);
+      expect(find.text('لم يُضف متن هذا القسم بعد'), findsOneWidget);
+    });
+  });
+
+  group('الساعة والتقويم', () {
+    testWidgets('التبديل إلى الساعة التناظرية يحدّث الإعداد', (tester) async {
+      final c = await _open(tester, AppRoutes.calendar);
+      expect(find.byKey(const Key('calendar-digital')), findsOneWidget);
+      await tester.tap(find.text('تناظرية'));
+      await tester.pumpAndSettle();
+      expect(c.read(settingsProvider).clockFace, ClockFace.analog);
+      expect(find.byKey(const Key('analog-clock')), findsOneWidget);
+    });
+
+    testWidgets('عرض الشهر: الهجري 30 يومًا لرمضان 1445، والميلادي 31 لمارس', (tester) async {
+      await _open(tester, AppRoutes.calendar);
+      final hijriGrid = find.byKey(const Key('hijri-month-grid'));
+      await tester.scrollUntilVisible(hijriGrid, 200,
+          scrollable: find.byType(Scrollable).first);
+      // عنوان الشهر من أم القرى، وآخر خلية هي 30 رمضان (= 9 أبريل 2024).
+      expect(find.descendant(of: hijriGrid, matching: find.textContaining('رمضان 1445')),
+          findsOneWidget);
+      expect(find.descendant(of: hijriGrid, matching: find.text('30')), findsWidgets);
+
+      await tester.scrollUntilVisible(find.byKey(const Key('month-mode')), -200,
+          scrollable: find.byType(Scrollable).first);
+      await tester.tap(find.descendant(
+        of: find.byKey(const Key('month-mode')),
+        matching: find.text('التاريخ الميلادي'),
+      ));
+      await tester.pumpAndSettle();
+      final gregGrid = find.byKey(const Key('gregorian-month-grid'));
+      await tester.scrollUntilVisible(gregGrid, 200,
+          scrollable: find.byType(Scrollable).first);
+      expect(find.descendant(of: gregGrid, matching: find.text('31')), findsWidgets);
+    });
+
+    testWidgets('السنة الهجرية بلا فاصل آلاف', (tester) async {
+      await _open(tester, AppRoutes.home);
+      final hijri = find.descendant(
+        of: find.byKey(const Key('hijri-date')),
+        matching: find.textContaining('رمضان'),
+      );
+      expect(tester.widget<Text>(hijri).data, contains('1445'));
+      expect(tester.widget<Text>(hijri).data, isNot(contains('1,445')));
+    });
+  });
+
+  group('المظهر والإعدادات', () {
+    testWidgets('تغيير المظهر من الإعدادات يطبَّق على التطبيق', (tester) async {
+      final c = await _open(tester, AppRoutes.settings);
+      final selector = find.byKey(const Key('theme-selector'));
+      expect(selector, findsOneWidget);
+      c.read(settingsProvider.notifier).setThemeMode(ThemeMode.dark);
+      await tester.pumpAndSettle();
+      final app = tester.widget<MaterialApp>(find.byType(MaterialApp));
+      expect(app.themeMode, ThemeMode.dark);
+      expect(app.darkTheme!.brightness, Brightness.dark);
+    });
+
+    testWidgets('حجم الخط ينعكس على مقياس النص', (tester) async {
+      final c = await _open(tester, AppRoutes.home);
+      c.read(settingsProvider.notifier).setFontScale(1.5);
+      await tester.pumpAndSettle();
+      final ctx = tester.element(find.byKey(const Key('clock-card')));
+      expect(MediaQuery.textScalerOf(ctx).scale(10), closeTo(15, 0.01));
+    });
+
+    testWidgets('صفحة «حول» تعرض الإصدار وزر التراخيص', (tester) async {
+      await _open(tester, AppRoutes.about);
+      expect(find.byKey(const Key('about-version')), findsOneWidget);
+      expect(find.textContaining('1.0.0'), findsWidgets);
+      await tester.scrollUntilVisible(find.byKey(const Key('show-licenses')), 200,
+          scrollable: find.byType(Scrollable).first);
+      await tester.tap(find.byKey(const Key('show-licenses')));
+      await tester.pumpAndSettle();
+      expect(find.byType(LicensePage), findsOneWidget);
+    });
+  });
+
+  group('الحركة', () {
+    testWidgets('تقليل الحركة: لا تحريك عند تفعيله في النظام', (tester) async {
+      late bool reduced;
+      await tester.pumpWidget(MediaQuery(
+        data: const MediaQueryData(disableAnimations: true),
+        child: Builder(builder: (context) {
+          reduced = reduceMotion(context);
+          return const Directionality(
+            textDirection: TextDirection.rtl,
+            child: AtharFadeIn(child: Text('x')),
+          );
+        }),
+      ));
+      expect(reduced, isTrue);
+      // بلا تحريك: لا TweenAnimationBuilder ولا Opacity.
+      expect(find.byType(TweenAnimationBuilder<double>), findsNothing);
+      expect(find.byType(Opacity), findsNothing);
+    });
+
+    testWidgets('دون تقليل الحركة: ظهور ناعم ينتهي بشفافية كاملة', (tester) async {
+      await tester.pumpWidget(const Directionality(
+        textDirection: TextDirection.rtl,
+        child: AtharFadeIn(child: Text('x')),
+      ));
+      expect(find.byType(TweenAnimationBuilder<double>), findsOneWidget);
+      await tester.pumpAndSettle();
+      expect(tester.widget<Opacity>(find.byType(Opacity)).opacity, 1);
+    });
+
+    testWidgets('التطبيق يعمل كاملًا مع تقليل الحركة', (tester) async {
+      usePhoneSize(tester);
+      tester.platformDispatcher.accessibilityFeaturesTestValue =
+          const FakeAccessibilityFeatures(disableAnimations: true);
+      addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+      final c = makeContainer();
+      await tester.pumpWidget(appFor(c));
+      await tester.pumpAndSettle();
+      c.read(appRouterProvider).go(AppRoutes.qibla);
+      await tester.pumpAndSettle();
+      expect(find.byType(CompassDial), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+  });
+}

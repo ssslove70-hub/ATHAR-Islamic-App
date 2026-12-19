@@ -2,6 +2,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../clock/data/time_zone_service.dart';
 
+/// شكل الساعة في شاشة الساعة والتقويم.
+enum ClockFace { digital, analog }
+
 /// إعدادات المستخدم. الحفظ المحلي يُضاف في المرحلة 3 (Drift).
 @immutable
 class AppSettings {
@@ -11,6 +14,7 @@ class AppSettings {
     this.timeZoneId = defaultTimeZoneId,
     this.use24HourClock = false,
     this.showSeconds = true,
+    this.clockFace = ClockFace.digital,
     this.hijriCalendarId = 'umm_al_qura',
     this.hijriAdjustmentDays = 0,
     this.fontScale = 1.0,
@@ -21,6 +25,7 @@ class AppSettings {
   final String timeZoneId;
   final bool use24HourClock;
   final bool showSeconds;
+  final ClockFace clockFace;
 
   /// معرّف التقويم الهجري الحسابي (انظر hijriConvertersProvider).
   final String hijriCalendarId;
@@ -40,6 +45,7 @@ class AppSettings {
     String? timeZoneId,
     bool? use24HourClock,
     bool? showSeconds,
+    ClockFace? clockFace,
     String? hijriCalendarId,
     int? hijriAdjustmentDays,
     double? fontScale,
@@ -50,6 +56,7 @@ class AppSettings {
       timeZoneId: timeZoneId ?? this.timeZoneId,
       use24HourClock: use24HourClock ?? this.use24HourClock,
       showSeconds: showSeconds ?? this.showSeconds,
+      clockFace: clockFace ?? this.clockFace,
       hijriCalendarId: hijriCalendarId ?? this.hijriCalendarId,
       hijriAdjustmentDays: hijriAdjustmentDays ?? this.hijriAdjustmentDays,
       fontScale: fontScale ?? this.fontScale,

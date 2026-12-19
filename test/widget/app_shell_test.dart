@@ -1,6 +1,7 @@
 import 'package:athar/app.dart';
 import 'package:athar/features/clock/data/time_zone_service.dart';
 import 'package:athar/features/clock/presentation/clock_providers.dart';
+import 'package:athar/features/settings/presentation/settings_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -109,8 +110,14 @@ void main() {
     await tester.scrollUntilVisible(
       find.byKey(const Key('hijri-adjustment')),
       200,
-      scrollable: find.byType(Scrollable).last,
+      scrollable: find
+          .descendant(
+            of: find.byType(SettingsScreen),
+            matching: find.byType(Scrollable),
+          )
+          .first,
     );
+    await tester.pumpAndSettle();
     await tester.tap(find.descendant(
       of: find.byKey(const Key('hijri-adjustment')),
       matching: find.text('+1'),

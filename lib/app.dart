@@ -22,6 +22,8 @@ class AtharApp extends ConsumerWidget {
       theme: AppTheme.light(),
       darkTheme: AppTheme.dark(),
       themeMode: settings.themeMode,
+      themeAnimationDuration: const Duration(milliseconds: 300),
+      themeAnimationCurve: Curves.easeInOut,
       locale: Locale(settings.languageCode),
       supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: const [

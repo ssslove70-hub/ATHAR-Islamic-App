@@ -33,6 +33,8 @@ class SettingsController extends Notifier<AppSettings> {
 
   void setShowSeconds(bool value) => state = state.copyWith(showSeconds: value);
 
+  void setClockFace(ClockFace face) => state = state.copyWith(clockFace: face);
+
   /// [available] قائمة معرفات التقاويم المسجلة (من hijriConvertersProvider).
   void setHijriCalendar(String id, Iterable<String> available) {
     if (!available.contains(id)) {

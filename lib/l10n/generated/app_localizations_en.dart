@@ -143,4 +143,742 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get openSettings => 'Settings';
+
+  @override
+  String get goodMorning => 'Good morning';
+
+  @override
+  String get goodEvening => 'Good evening';
+
+  @override
+  String get notifications => 'Notifications';
+
+  @override
+  String get notificationsSoon => 'Notifications arrive in Phase 9';
+
+  @override
+  String get accountSoon =>
+      'Personal account — available with accounts (Phase 3)';
+
+  @override
+  String get moreTitle => 'More';
+
+  @override
+  String get moreSubtitle => 'All Athar services in one place';
+
+  @override
+  String get moreWorship => 'Worship';
+
+  @override
+  String get moreLearning => 'Learning';
+
+  @override
+  String get morePersonal => 'Personal';
+
+  @override
+  String get comingSoon => 'Coming soon';
+
+  @override
+  String get openCalendar => 'Open clock and calendar';
+
+  @override
+  String get prayerCardTitle => 'Prayer times';
+
+  @override
+  String get prayerNext => 'Next prayer';
+
+  @override
+  String get prayerCountdown => 'Countdown';
+
+  @override
+  String get prayerNotActive =>
+      'Prayer times will be enabled in Phase 9 after the calculations are verified against reliable reference tests. No times are shown before then.';
+
+  @override
+  String get prayerFajr => 'Fajr';
+
+  @override
+  String get prayerSunrise => 'Sunrise';
+
+  @override
+  String get prayerDhuhr => 'Dhuhr';
+
+  @override
+  String get prayerAsr => 'Asr';
+
+  @override
+  String get prayerMaghrib => 'Maghrib';
+
+  @override
+  String get prayerIsha => 'Isha';
+
+  @override
+  String get prayerTitle => 'Prayer times';
+
+  @override
+  String get prayerTodayTitle => 'Today\'s prayers';
+
+  @override
+  String get prayerCalcMethod => 'Calculation method';
+
+  @override
+  String get prayerAsrMethod => 'Asr calculation';
+
+  @override
+  String get prayerLocation => 'Location';
+
+  @override
+  String get notSetYet => 'Not set yet';
+
+  @override
+  String get quickAccessTitle => 'Quick access';
+
+  @override
+  String get qaMushaf => 'Mushaf';
+
+  @override
+  String get qaHifz => 'Memorization';
+
+  @override
+  String get qaAdhkar => 'Adhkar';
+
+  @override
+  String get qaQibla => 'Qibla';
+
+  @override
+  String get qaPrayer => 'Prayer';
+
+  @override
+  String get qaSciences => 'Islamic sciences';
+
+  @override
+  String get qaAssistant => 'Athar Companion';
+
+  @override
+  String get journeyTitle => 'Your journey with Athar';
+
+  @override
+  String get journeySubtitle =>
+      'A calm personal programme that fits your time — no racing, no pressure';
+
+  @override
+  String get journeyQuran => 'Quran journey';
+
+  @override
+  String get journeyKnowledge => 'Knowledge journey';
+
+  @override
+  String get journeyWorship => 'Worship journey';
+
+  @override
+  String get journeyNotStarted => 'Not started';
+
+  @override
+  String get journeyStartNote =>
+      'Your journey starts once accounts and tracking are enabled (Phases 3 and 5). No progress is shown before real data exists.';
+
+  @override
+  String get todayTitle => 'Today\'s programme';
+
+  @override
+  String get todayEmptyTitle => 'No programme yet';
+
+  @override
+  String get todayEmptyBody =>
+      'Your Quran reading, memorization tasks and adhkar from your plans will appear here once they are built.';
+
+  @override
+  String get quranSubtitle =>
+      'The Holy Quran in Uthmani script from a verified source';
+
+  @override
+  String get quranSearchHint => 'Search the Quran';
+
+  @override
+  String get quranStatusMessage =>
+      'The interface is ready; the verified Quran text (Tanzil), browsing and search are added in Phase 4.';
+
+  @override
+  String get quranTabSurahs => 'Surahs';
+
+  @override
+  String get quranTabJuz => 'Juz';
+
+  @override
+  String get quranTabHizb => 'Hizb';
+
+  @override
+  String get quranTabBookmarks => 'Bookmarks';
+
+  @override
+  String get lastReadTitle => 'Last read';
+
+  @override
+  String get lastReadEmpty =>
+      'You haven\'t started reading yet; your position will be saved automatically.';
+
+  @override
+  String get surahsEmptyTitle => 'Surah list';
+
+  @override
+  String get surahsEmptyBody =>
+      'Surah names, verse counts and Makki/Madani classification are loaded from verified Tanzil data, never typed by hand.';
+
+  @override
+  String juzLabel(int n) {
+    return 'Juz $n';
+  }
+
+  @override
+  String hizbLabel(int n) {
+    return 'Hizb $n';
+  }
+
+  @override
+  String get indexPreviewNote =>
+      'Index preview; jumping to positions is enabled once the text is included.';
+
+  @override
+  String get bookmarksEmptyTitle => 'No bookmarks';
+
+  @override
+  String get bookmarksEmptyBody =>
+      'Save verses you want to return to, and they will appear here.';
+
+  @override
+  String get mushafSpaceTitle => 'Mushaf reader';
+
+  @override
+  String get mushafSpaceBody =>
+      'Page or verse view, night reading mode, and recitations after download.';
+
+  @override
+  String get tafsirSpaceTitle => 'Tafsir and meanings';
+
+  @override
+  String get tafsirSpaceBody =>
+      'Tapping a verse opens a card with tafsir, vocabulary, recitation, occasions of revelation and rulings — from licensed sources only.';
+
+  @override
+  String get hifzSubtitle => 'Memorize and review with a plan that suits you';
+
+  @override
+  String get hifzStatusMessage =>
+      'Memorization and recitation tools are being built in Phase 5.';
+
+  @override
+  String get hifzProgressTitle => 'Memorization progress';
+
+  @override
+  String get hifzProgressEmpty =>
+      'No memorization data yet. Indicators will come only from your actual sessions.';
+
+  @override
+  String get hifzMemorized => 'Memorized';
+
+  @override
+  String get hifzReviewed => 'Reviewed';
+
+  @override
+  String get hifzWeak => 'To strengthen';
+
+  @override
+  String get hifzTeacherNote =>
+      'Automated recitation feedback is only an aid and never replaces a certified teacher.';
+
+  @override
+  String get hifzToolsTitle => 'Memorization tools';
+
+  @override
+  String get toolNew => 'New memorization';
+
+  @override
+  String get toolNewDesc =>
+      'Choose a surah and amount, split verses into segments, listen and repeat.';
+
+  @override
+  String get toolReview => 'Review';
+
+  @override
+  String get toolReviewDesc =>
+      'Regular review of what you memorized on a smart schedule.';
+
+  @override
+  String get toolTest => 'Test my memorization';
+
+  @override
+  String get toolTestDesc =>
+      'Complete a verse or passage, random position, next verse, and similar verses.';
+
+  @override
+  String get toolLog => 'Memorization log';
+
+  @override
+  String get toolLogDesc =>
+      'A log of your sessions and mistakes to find positions that need strengthening.';
+
+  @override
+  String get toolPlan => 'Memorization plan';
+
+  @override
+  String get toolPlanDesc =>
+      'Daily, weekly and monthly plans that fit your time.';
+
+  @override
+  String get toolReviewPlan => 'Review plan';
+
+  @override
+  String get toolReviewPlanDesc =>
+      'Spread review across days with reminders for weak positions.';
+
+  @override
+  String get toolMutashabihat => 'Similar verses';
+
+  @override
+  String get toolMutashabihatDesc =>
+      'Distinguish verses with similar wording and test yourself on them.';
+
+  @override
+  String get toolRecitation => 'Audio recitation';
+
+  @override
+  String get toolRecitationDesc =>
+      'Record your recitation with permission and compare it with the text, with a confidence level.';
+
+  @override
+  String get toolCircles => 'Memorization circles';
+
+  @override
+  String get toolCirclesDesc =>
+      'Teachers and students, assignments, recitation schedules and reports.';
+
+  @override
+  String get sciencesSubtitle =>
+      'A learning hub for the Islamic sciences from authoritative sources';
+
+  @override
+  String get sciencesNote =>
+      'No ruling or religious information is shown unless documented and approved by qualified reviewers.';
+
+  @override
+  String get sciTopicsTitle => 'What this section will contain';
+
+  @override
+  String get sciContentNote =>
+      'Content is added from licensed sources after scholarly review, citing book, author, volume and page.';
+
+  @override
+  String get sciQuran => 'Quran and its sciences';
+
+  @override
+  String get sciQuranDesc =>
+      'Tafsir, Quranic sciences, occasions of revelation and readings.';
+
+  @override
+  String get sciQuranTopics =>
+      'Tafsir · Quranic sciences · Occasions of revelation · Rare words · Similar verses';
+
+  @override
+  String get sciHadith => 'Hadith and its sciences';
+
+  @override
+  String get sciHadithDesc =>
+      'Hadith collections with takhrij and grading as reported by scholars.';
+
+  @override
+  String get sciHadithTopics =>
+      'The two Sahihs · The four Sunan · Muwatta · Musnad · Hadith terminology · Takhrij · Narrator criticism';
+
+  @override
+  String get sciFiqh => 'Fiqh and rulings';
+
+  @override
+  String get sciFiqhDesc =>
+      'Issues across the four schools with their evidence and references.';
+
+  @override
+  String get sciFiqhTopics =>
+      'Purification · Prayer · Zakat · Fasting · Hajj and Umrah · Family · Transactions · Food and clothing · Etiquette';
+
+  @override
+  String get sciAqeedah => 'Creed';
+
+  @override
+  String get sciAqeedahDesc => 'Foundations of faith from authoritative works.';
+
+  @override
+  String get sciAqeedahTopics =>
+      'Pillars of faith · Tawhid · Names and attributes · Prophethood · The Last Day';
+
+  @override
+  String get sciUsul => 'Principles of jurisprudence';
+
+  @override
+  String get sciUsulDesc => 'Rules of derivation, legal maxims and objectives.';
+
+  @override
+  String get sciUsulTopics =>
+      'Sources of law · Linguistic indications · Legal maxims · Objectives of Sharia';
+
+  @override
+  String get sciSeerah => 'The Prophet\'s biography';
+
+  @override
+  String get sciSeerahDesc =>
+      'Seerah, character and Islamic history from documented sources.';
+
+  @override
+  String get sciSeerahTopics =>
+      'Seerah · Shama\'il · Expeditions · The caliphs · Islamic history';
+
+  @override
+  String get sciTajweed => 'Tajweed';
+
+  @override
+  String get sciTajweedDesc =>
+      'An academy with examples, exercises and audio practice.';
+
+  @override
+  String get sciTajweedTopics =>
+      'Noon sakinah and tanween · Meem sakinah · Madd · Articulation points · Attributes · Heavy and light letters · Stopping and starting';
+
+  @override
+  String get sciArabic => 'Arabic language';
+
+  @override
+  String get sciArabicDesc =>
+      'Grammar, morphology and rhetoric for understanding texts.';
+
+  @override
+  String get sciArabicTopics =>
+      'Grammar · Morphology · Rhetoric · Rare words of Quran and Hadith';
+
+  @override
+  String get sciLibrary => 'Scholarly library';
+
+  @override
+  String get sciLibraryDesc =>
+      'Licensed books with in-book search by volume and page.';
+
+  @override
+  String get sciLibraryTopics =>
+      'Books on creed, tafsir, hadith, fiqh, seerah and language · In-book search · Author, editor and edition data';
+
+  @override
+  String get assistantTagline =>
+      'A knowledge assistant that answers from authoritative sources, citing evidence, references and limits.';
+
+  @override
+  String get assistantStatusTitle => 'Being prepared';
+
+  @override
+  String get assistantStatusMessage =>
+      'The assistant is not connected to any AI model yet and will not answer before source search and citation safeguards are complete (Phase 8).';
+
+  @override
+  String get assistantSuggestedTitle =>
+      'Examples of what you will be able to ask';
+
+  @override
+  String get suggestTafsir => 'Explain a verse from approved tafsir';
+
+  @override
+  String get suggestHadith => 'Takhrij and grading of a hadith';
+
+  @override
+  String get suggestFiqh => 'A fiqh issue across the four schools';
+
+  @override
+  String get suggestTajweed => 'A tajweed rule with examples';
+
+  @override
+  String get suggestLanguage => 'Meaning of a rare Quranic word';
+
+  @override
+  String get assistantAnatomyTitle => 'What every answer will include';
+
+  @override
+  String get anatomyAnswer => 'Answer';
+
+  @override
+  String get anatomyAnswerDesc =>
+      'A clear explanation, kept distinct from source texts.';
+
+  @override
+  String get anatomyQuotes => 'Supporting texts';
+
+  @override
+  String get anatomyQuotesDesc =>
+      'Verses and hadith verbatim from the verified database.';
+
+  @override
+  String get anatomySources => 'Sources and citations';
+
+  @override
+  String get anatomySourcesDesc => 'Book, author, volume and page.';
+
+  @override
+  String get anatomyDisagreement => 'Differences of opinion';
+
+  @override
+  String get anatomyDisagreementDesc =>
+      'Opinions and their evidence where scholars differ.';
+
+  @override
+  String get anatomyConfidence => 'Confidence and limits';
+
+  @override
+  String get anatomyConfidenceDesc =>
+      'And a clear statement when sources are insufficient.';
+
+  @override
+  String get anatomyReport => 'Report a mistake';
+
+  @override
+  String get anatomyReportDesc =>
+      'A button on every answer that sends it to expert review.';
+
+  @override
+  String get assistantInputHint =>
+      'Asking will be available once the assistant is enabled';
+
+  @override
+  String get assistantSend => 'Send';
+
+  @override
+  String get assistantVoice => 'Ask by voice — later';
+
+  @override
+  String get assistantNotFatwa =>
+      'The assistant\'s answers are for learning and are not a fatwa.';
+
+  @override
+  String get adhkarTitle => 'Adhkar centre';
+
+  @override
+  String get adhkarSubtitle => 'Authentic adhkar and duas with their sources';
+
+  @override
+  String get adhkarNote =>
+      'No dhikr is shown without its vowelled text, source and takhrij after scholarly review (Phase 6).';
+
+  @override
+  String get adhkarMorning => 'Morning adhkar';
+
+  @override
+  String get adhkarEvening => 'Evening adhkar';
+
+  @override
+  String get adhkarSleep => 'Before sleep';
+
+  @override
+  String get adhkarWaking => 'Upon waking';
+
+  @override
+  String get adhkarPrayer => 'Prayer adhkar';
+
+  @override
+  String get adhkarRuqyah => 'Ruqyah';
+
+  @override
+  String get adhkarQuranicDuas => 'Duas from the Quran';
+
+  @override
+  String get adhkarPropheticDuas => 'Prophetic duas';
+
+  @override
+  String get adhkarCategoryEmptyTitle => 'This section has no text yet';
+
+  @override
+  String get adhkarCategoryEmptyBody =>
+      'Adhkar are added from documented hadith sources after scholarly review.';
+
+  @override
+  String get adhkarAnatomyTitle => 'What each dhikr will show';
+
+  @override
+  String get adhkarFields =>
+      'Vowelled text · Source · Takhrij · Hadith grade · Repetitions where established · Word meanings · Virtue with evidence · Counter';
+
+  @override
+  String get calendarTitle => 'Clock and calendar';
+
+  @override
+  String get clockFace => 'Clock face';
+
+  @override
+  String get clockFaceDigital => 'Digital';
+
+  @override
+  String get clockFaceAnalog => 'Analog';
+
+  @override
+  String get hijriMonthView => 'Hijri month';
+
+  @override
+  String get gregorianMonthView => 'Gregorian month';
+
+  @override
+  String get dateSettings => 'Date and time settings';
+
+  @override
+  String get qiblaTitle => 'Qibla compass';
+
+  @override
+  String get compassTitle => 'Compass';
+
+  @override
+  String get qiblaAngle => 'Qibla angle';
+
+  @override
+  String get qiblaDistance => 'Distance to the Kaaba';
+
+  @override
+  String get qiblaAccuracy => 'Accuracy';
+
+  @override
+  String get qiblaNotActive =>
+      'The qibla direction is not calculated in this build. It will be enabled in Phase 9 after verification against reference tests; no direction is shown before then.';
+
+  @override
+  String get compassPreview =>
+      'Design preview — not connected to the device sensor';
+
+  @override
+  String get compassNotActive =>
+      'The live compass, sensor accuracy and interference handling arrive in Phase 9.';
+
+  @override
+  String get calibrationTitle => 'Compass calibration';
+
+  @override
+  String get calibrationBody =>
+      'Once enabled: keep the phone away from metal and magnets, then move it in a figure-8 several times until accuracy improves.';
+
+  @override
+  String get qiblaArrowLegend =>
+      'The qibla arrow appears only with a location and sufficiently accurate sensor.';
+
+  @override
+  String get northNote =>
+      'True north will be distinguished from magnetic north, accounting for declination.';
+
+  @override
+  String get dirNorth => 'N';
+
+  @override
+  String get dirEast => 'E';
+
+  @override
+  String get dirSouth => 'S';
+
+  @override
+  String get dirWest => 'W';
+
+  @override
+  String get settingsSectionClock => 'Clock';
+
+  @override
+  String get settingsSectionHijri => 'Hijri date';
+
+  @override
+  String get settingsSectionNotifications => 'Notifications';
+
+  @override
+  String get settingsSectionPrivacy => 'Privacy';
+
+  @override
+  String get settingsSectionAbout => 'About';
+
+  @override
+  String get privacyTitle => 'Privacy';
+
+  @override
+  String get privacySubtitle => 'How we handle your data';
+
+  @override
+  String get privacyCurrent =>
+      'In this build: no account, no internet connection and no data collection.';
+
+  @override
+  String get privacyLocalFirst =>
+      'Your personal data stays on your device unless you enable sync.';
+
+  @override
+  String get privacyConsent =>
+      'Location, microphone and notifications are used only with your explicit permission, and the app works if you decline.';
+
+  @override
+  String get privacyNoAds =>
+      'No ads, and your data is never sold or shared for marketing.';
+
+  @override
+  String get privacyDeletion =>
+      'You will be able to delete your account and data from within the app once accounts exist.';
+
+  @override
+  String get privacyPolicyNote =>
+      'The official privacy policy will be published at a public link before launch.';
+
+  @override
+  String get aboutTitle => 'About Athar';
+
+  @override
+  String aboutVersion(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get aboutDescription =>
+      'A smart Islamic platform bringing together Quran, Sunnah, knowledge and worship, with documented content and modern design.';
+
+  @override
+  String get aboutPrinciplesTitle => 'Our principles';
+
+  @override
+  String get principleQuran =>
+      'Not a letter of the Quran is altered; it is verified automatically against its source.';
+
+  @override
+  String get principleSources =>
+      'No religious content without a documented source and expert review.';
+
+  @override
+  String get principleNotFatwa =>
+      'Assistant answers are for learning, not fatwa.';
+
+  @override
+  String get principleNoRace =>
+      'Worship is not a race: no competition, no pressure.';
+
+  @override
+  String get aboutSourcesTitle => 'Content sources';
+
+  @override
+  String get aboutSourcesBody =>
+      'The Quran text comes from the Tanzil Project with attribution per its license, added in Phase 4. All sources and licenses will be listed here as they are added.';
+
+  @override
+  String get aboutFonts =>
+      'Fonts: Noto Sans Arabic and Noto Naskh Arabic under the SIL Open Font License 1.1.';
+
+  @override
+  String get aboutLicenses => 'Software and font licenses';
+
+  @override
+  String get myLibraryTitle => 'My library';
+
+  @override
+  String get myLibraryDesc =>
+      'Favourite verses, hadith and adhkar, notes, benefits and past questions in one place, with search, tags and sync.';
+
+  @override
+  String get journeysTitle => 'Journeys';
+
+  @override
+  String get journeysDesc =>
+      'Flexible learning and worship journeys — memorization, review, prayer, fiqh, hadith, adhkar, reading — fitted to your time and level.';
+
+  @override
+  String get quranIndexTitle => 'Mushaf index';
 }
