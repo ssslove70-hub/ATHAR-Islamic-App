@@ -1,6 +1,6 @@
 // إعداد اختبارات Golden (يسري على test/goldens/ فقط).
 //
-// 1. يحمّل الخطوط الحقيقية المضمّنة (Noto Sans/Naskh Arabic) وخط أيقونات
+// 1. يحمّل الخطوط الحقيقية المضمّنة (Noto Sans/Naskh Arabic وAmiri) وخط أيقونات
 //    Material، بدل خط الاختبار الافتراضي الذي يرسم مربعات.
 // 2. المقارنة دقيقة بكسلًا ببكسل (المقارن الافتراضي): جُرِّبت سماحية 0.5%
 //    فأخفت تغيير تسمية في الشريط السفلي، فأُلغيت.
@@ -36,6 +36,9 @@ Future<void> _loadFonts() async {
   ]);
   await family('NotoNaskhArabic', [
     for (final w in ['Regular', 'Medium', 'Bold']) 'assets/fonts/NotoNaskhArabic-$w.ttf',
+  ]);
+  await family('Amiri', [
+    for (final w in ['Regular', 'Bold']) 'assets/fonts/Amiri-$w.ttf',
   ]);
 
   // خط أيقونات Material من نسخة Flutter نفسها:

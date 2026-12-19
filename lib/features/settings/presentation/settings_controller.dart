@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/theme/app_typography.dart';
 import '../../clock/data/time_zone_service.dart';
 import '../../clock/domain/hijri_converter.dart';
 import '../domain/app_settings.dart';
@@ -54,4 +55,8 @@ class SettingsController extends Notifier<AppSettings> {
         scale.clamp(AppSettings.minFontScale, AppSettings.maxFontScale);
     state = state.copyWith(fontScale: clamped.toDouble());
   }
+
+  /// لا واجهة لهذا الإعداد بعد، والحفظ المحلي في المرحلة 3.
+  void setScholarlyFont(ScholarlyFont font) =>
+      state = state.copyWith(scholarlyFont: font);
 }

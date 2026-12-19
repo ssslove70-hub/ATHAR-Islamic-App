@@ -65,6 +65,7 @@ flutter:
   assets:
     - assets/fonts/OFL-NotoSansArabic.txt
     - assets/fonts/OFL-NotoNaskhArabic.txt
+    - assets/fonts/OFL-Amiri.txt
 
   # خطوط عربية مضمّنة محليًا (SIL OFL 1.1) — انظر assets/fonts/README.md.
   fonts:
@@ -83,6 +84,13 @@ flutter:
         - asset: assets/fonts/NotoNaskhArabic-Medium.ttf
           weight: 500
         - asset: assets/fonts/NotoNaskhArabic-Bold.ttf
+          weight: 700
+    # الأحاديث والنصوص العلمية الطويلة (لا يُستخدم للمصحف) — docs/FONTS-POLICY.md.
+    - family: Amiri
+      fonts:
+        - asset: assets/fonts/Amiri-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Amiri-Bold.ttf
           weight: 700
 
   # To add assets to your application, add an assets section, like this:
