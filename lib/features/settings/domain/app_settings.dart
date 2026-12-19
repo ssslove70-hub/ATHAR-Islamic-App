@@ -1,0 +1,58 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../clock/data/time_zone_service.dart';
+
+/// إعدادات المستخدم. الحفظ المحلي يُضاف في المرحلة 3 (Drift).
+@immutable
+class AppSettings {
+  const AppSettings({
+    this.languageCode = 'ar',
+    this.themeMode = ThemeMode.system,
+    this.timeZoneId = defaultTimeZoneId,
+    this.use24HourClock = false,
+    this.showSeconds = true,
+    this.hijriCalendarId = 'umm_al_qura',
+    this.hijriAdjustmentDays = 0,
+    this.fontScale = 1.0,
+  });
+
+  final String languageCode;
+  final ThemeMode themeMode;
+  final String timeZoneId;
+  final bool use24HourClock;
+  final bool showSeconds;
+
+  /// معرّف التقويم الهجري الحسابي (انظر hijriConvertersProvider).
+  final String hijriCalendarId;
+
+  /// -1 أو 0 أو +1.
+  final int hijriAdjustmentDays;
+
+  /// من 1.0 إلى 2.0 (لكبار السن وضعاف البصر).
+  final double fontScale;
+
+  static const minFontScale = 1.0;
+  static const maxFontScale = 2.0;
+
+  AppSettings copyWith({
+    String? languageCode,
+    ThemeMode? themeMode,
+    String? timeZoneId,
+    bool? use24HourClock,
+    bool? showSeconds,
+    String? hijriCalendarId,
+    int? hijriAdjustmentDays,
+    double? fontScale,
+  }) {
+    return AppSettings(
+      languageCode: languageCode ?? this.languageCode,
+      themeMode: themeMode ?? this.themeMode,
+      timeZoneId: timeZoneId ?? this.timeZoneId,
+      use24HourClock: use24HourClock ?? this.use24HourClock,
+      showSeconds: showSeconds ?? this.showSeconds,
+      hijriCalendarId: hijriCalendarId ?? this.hijriCalendarId,
+      hijriAdjustmentDays: hijriAdjustmentDays ?? this.hijriAdjustmentDays,
+      fontScale: fontScale ?? this.fontScale,
+    );
+  }
+}
