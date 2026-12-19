@@ -62,6 +62,13 @@ flutter test integration_test   # يتطلب جهازًا أو محاكيًا
   - الأيقونة التكيفية وطبقاتها الثلاث، وأحجام PNG لكل كثافة، وصورة المتجر.
   - مطابقة ألوان `colors.xml` لـ `AppColors`.
   - أنماط الشاشة الافتتاحية لـ Android 12+ وما قبله، ومراجع الـ manifest.
+- `test/core/app_identity_test.dart` (6 اختبارات): هوية التطبيق.
+  - الاسم «أَثَر» / ATHAR والعبارة «رفيقك في القرآن والعلم والعبادة» في ملفات الترجمة.
+  - «رفيق أثر» / «Athar Companion» لا يظهر إلا في مفاتيح المساعد الأربعة (`navAssistant`، `navAssistantShort`، `qaAssistant`، `featureAssistant`).
+  - `android:label` هو «أَثَر».
+  - عنوان التطبيق والشاشة الافتتاحية.
+  - رأس الرئيسية وصفحة «عن أثر».
+  - الإعدادات لا تسمّي التطبيق «رفيق أثر».
 
 ## 6. اختبارات Golden
 الإعداد في `test/goldens/flutter_test_config.dart`، ويسري على هذا المجلد فقط:
