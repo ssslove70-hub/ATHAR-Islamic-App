@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/theme/app_typography.dart';
 import '../../clock/data/time_zone_service.dart';
 
 /// شكل الساعة في شاشة الساعة والتقويم.
@@ -18,6 +19,7 @@ class AppSettings {
     this.hijriCalendarId = 'umm_al_qura',
     this.hijriAdjustmentDays = 0,
     this.fontScale = 1.0,
+    this.scholarlyFont = ScholarlyFont.amiri,
   });
 
   final String languageCode;
@@ -36,6 +38,10 @@ class AppSettings {
   /// من 1.0 إلى 2.0 (لكبار السن وضعاف البصر).
   final double fontScale;
 
+  /// خط الأحاديث والنصوص العلمية (Amiri أو Noto Naskh). لا يوجد إعداد
+  /// لخط المصحف: يبقى خطًا عثمانيًا متخصصًا ثابتًا.
+  final ScholarlyFont scholarlyFont;
+
   static const minFontScale = 1.0;
   static const maxFontScale = 2.0;
 
@@ -49,6 +55,7 @@ class AppSettings {
     String? hijriCalendarId,
     int? hijriAdjustmentDays,
     double? fontScale,
+    ScholarlyFont? scholarlyFont,
   }) {
     return AppSettings(
       languageCode: languageCode ?? this.languageCode,
@@ -60,6 +67,7 @@ class AppSettings {
       hijriCalendarId: hijriCalendarId ?? this.hijriCalendarId,
       hijriAdjustmentDays: hijriAdjustmentDays ?? this.hijriAdjustmentDays,
       fontScale: fontScale ?? this.fontScale,
+      scholarlyFont: scholarlyFont ?? this.scholarlyFont,
     );
   }
 }

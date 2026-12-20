@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_tokens.dart';
+import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/athar_card.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../settings/presentation/settings_controller.dart';
@@ -105,7 +106,6 @@ class _ClockContent extends ConsumerWidget {
                   key: const Key('clock-time'),
                   style: theme.textTheme.displayMedium?.copyWith(
                     color: onHero,
-                    fontFamily: null,
                     fontWeight: FontWeight.w300,
                     fontFeatures: const [FontFeature.tabularFigures()],
                     letterSpacing: 1,
@@ -156,7 +156,7 @@ class _ClockContent extends ConsumerWidget {
                             '${f.hijriDay(hijri)} ${f.hijriMonth(hijri)} ${f.hijriYear(hijri)}',
                             style: theme.textTheme.titleLarge?.copyWith(
                               color: onHero,
-                              fontFamily: 'NotoNaskhArabic',
+                              fontFamily: AtharFonts.naskh,
                             ),
                           ),
                         ],

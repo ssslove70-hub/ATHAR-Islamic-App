@@ -35,8 +35,10 @@
 - الواجهة (منذ المرحلة 2): **Noto Sans Arabic** للنصوص والعناصر، و**Noto Naskh Arabic** للعناوين الكبيرة (display / headline). الخطان مضمّنان محليًا في `assets/fonts/` بأوزان 400 و500 و700، ولا يُحمَّل أي خط من الإنترنت أثناء التشغيل.
   - الترخيص: SIL Open Font License 1.1 دون اسم خط محجوز (Reserved Font Name)، ونصه في `assets/fonts/OFL-*.txt`، ويظهر في صفحة التراخيص داخل التطبيق (`lib/core/font_licenses.dart`).
   - المصدر وطريقة اشتقاق الأوزان الثابتة من الخط المتغير: `assets/fonts/README.md`.
-  - الأسماء في الكود: `AtharFonts.sans` و`AtharFonts.naskh` في `lib/core/theme/app_typography.dart`.
-- النص القرآني: خط عثماني مرخّص (مثل **KFGQPC Uthmanic Script** وفق شروط مجمع الملك فهد، أو **Amiri Quran** بترخيص OFL) — يُحسم في المرحلة 4 بعد مراجعة الترخيص.
+  - الأسماء في الكود: `AtharFonts.sans` و`AtharFonts.naskh` و`AtharFonts.amiri` في `lib/core/theme/app_typography.dart`، ولا يُكتب اسم خط نصًّا صريحًا في غيره.
+- الأحاديث والنصوص العلمية الطويلة: **Amiri** افتراضيًا (OFL، بوزني 400 و700)، أو Noto Naskh Arabic باختيار المستخدم، عبر `AtharScholarlyText`. يُعرض النص حرفًا بحرف، بارتفاع سطر 1.9، ومحاذاة إلى بداية السطر.
+- النص القرآني: خط عثماني متخصص يطابق رسم مصحف المدينة فقط (المرشح: KFGQPC Uthmanic Script HAFS بعد اعتماد ترخيصه)، ويُضمَّن في المرحلة 4 مع نص Tanzil. لا يُستخدم Amiri ولا Amiri Quran ولا Noto للمصحف، ولا يملك المستخدم تغيير خطه.
+- السياسة الكاملة، وتعيين الخط لكل نوع محتوى (`AtharFonts.familyFor`): [FONTS-POLICY.md](FONTS-POLICY.md).
 - مقياس الخط قابل للتكبير من الإعدادات (100%–200%) ويحترم إعداد النظام.
 
 ## 4. المقاييس الموحدة (Design Tokens)
