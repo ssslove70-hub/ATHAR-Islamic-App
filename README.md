@@ -60,6 +60,8 @@ flutter test --exclude-tags golden          # على macOS/Windows
 flutter test --update-goldens test/goldens  # بعد تغيير مقصود في الواجهة فقط
 ```
 
+يشغّل [CI](.github/workflows/ci.yml) التحليل والاختبارات على كل PR إلى `main` وكل push إليه (تفاصيله في [docs/TESTING.md](docs/TESTING.md)).
+
 ### الهيكل
 ```
 lib/

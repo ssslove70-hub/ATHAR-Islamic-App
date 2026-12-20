@@ -20,6 +20,8 @@ flutter test --update-goldens test/goldens   # بعد تغيير مقصود في
 flutter test integration_test   # يتطلب جهازًا أو محاكيًا
 ```
 
+**CI:** يشغّل `.github/workflows/ci.yml` على كل PR يستهدف `main` وكل push إليه، على `ubuntu-latest` بـ Flutter 3.50.3: `pub get`، ثم `gen-l10n` مع رفض أي تغيير في `lib/l10n/`، ثم `analyze`، ثم `test` دون `--update-goldens`، ثم رفض أي تغيير في الملفات المرفوعة. عند الفشل تُرفع صور فرق Golden كـ artifact باسم `golden-failures` (7 أيام). صلاحياته قراءة فقط، ولا يستخدم أسرارًا، ولا ينزّل Android SDK ولا يبني APK.
+
 ## 3. الاختبارات الحرجة حسب المجال
 | المجال | ما يُختبر | المرحلة |
 |---|---|---|

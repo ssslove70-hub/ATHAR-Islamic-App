@@ -1,0 +1,79 @@
+# CI مجاني لـ ATHAR | أَثَر: تحليل واختبارات فقط.
+# لا أسرار، ولا Android SDK، ولا بناء APK، ولا تحديث لصور Golden.
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: analyze + test (Flutter 3.50.3)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      FLUTTER_VERSION: 3.50.3
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Cache Flutter SDK
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/flutter
+          key: flutter-${{ runner.os }}-${{ env.FLUTTER_VERSION }}
+
+      # Flutter الرسمي من وسم الإصدار، دون action لطرف ثالث.
+      - name: Install Flutter
+        run: |
+          if [ ! -x "$HOME/flutter/bin/flutter" ]; then
+            git clone --depth 1 --branch "$FLUTTER_VERSION" https://github.com/flutter/flutter.git "$HOME/flutter"
+          fi
+          echo "$HOME/flutter/bin" >> "$GITHUB_PATH"
+
+      - name: Flutter version
+        run: |
+          flutter config --no-analytics
+          flutter --version
+
+      - name: flutter pub get
+        run: flutter pub get
+
+      - name: flutter gen-l10n (generated files must not change)
+        run: |
+          flutter gen-l10n
+          git diff --exit-code -- lib/l10n/
+
+      - name: flutter analyze
+        run: flutter analyze
+
+      # دون --update-goldens: المقارنة بالصور المرجعية كما هي.
+      - name: flutter test
+        run: flutter test --reporter expanded
+
+      - name: No working-tree changes and no golden failures folder
+        if: always()
+        run: |
+          git status --porcelain
+          test -z "$(git status --porcelain)"
+          test ! -d test/goldens/failures
+
+      - name: Upload golden failure images
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: golden-failures
+          path: test/goldens/failures/
+          retention-days: 7
+          if-no-files-found: ignore
