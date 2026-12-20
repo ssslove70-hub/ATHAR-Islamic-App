@@ -62,11 +62,11 @@ jobs:
       - name: flutter test
         run: flutter test --reporter expanded
 
-      - name: No tracked-file changes and no golden failures folder
+      - name: No working-tree changes and no golden failures folder
         if: always()
         run: |
           git status --porcelain
-          test -z "$(git status --porcelain --untracked-files=no)"
+          test -z "$(git status --porcelain)"
           test ! -d test/goldens/failures
 
       - name: Upload golden failure images
