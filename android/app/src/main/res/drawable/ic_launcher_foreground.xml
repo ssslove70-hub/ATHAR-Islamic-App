@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- مولَّد بـ tool/brand/generate_android_vectors.py — لا يُعدَّل يدويًا. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path
+        android:pathData="M38.8,74.52 L38.8,51.72 Q38.8,38.04 54,33.48 Q69.2,38.04 69.2,51.72 L69.2,74.52"
+        android:strokeColor="#B8975A"
+        android:strokeWidth="5.7"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M50.58,65.4 a3.42,3.42 0 1,0 6.84,0 a3.42,3.42 0 1,0 -6.84,0 Z"
+        android:fillColor="#FAF7F0" />
+    <path
+        android:pathData="M51.34,56.28 a2.66,2.66 0 1,0 5.32,0 a2.66,2.66 0 1,0 -5.32,0 Z"
+        android:fillColor="#FAF7F0" />
+    <path
+        android:pathData="M52.1,47.16 a1.9,1.9 0 1,0 3.8,0 a1.9,1.9 0 1,0 -3.8,0 Z"
+        android:fillColor="#FAF7F0" />
+</vector>

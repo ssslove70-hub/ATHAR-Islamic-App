@@ -137,6 +137,12 @@ abstract class AppLocalizations {
   /// **'رفيق أثر'**
   String get navAssistant;
 
+  /// تسمية قصيرة لتبويب المساعد في الشريط السفلي (تتسع في الهواتف الصغيرة).
+  ///
+  /// In ar, this message translates to:
+  /// **'رفيق أثر'**
+  String get navAssistantShort;
+
   /// No description provided for @greeting.
   ///
   /// In ar, this message translates to:
@@ -346,6 +352,1314 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'الإعدادات'**
   String get openSettings;
+
+  /// No description provided for @goodMorning.
+  ///
+  /// In ar, this message translates to:
+  /// **'صباح الخير'**
+  String get goodMorning;
+
+  /// No description provided for @goodEvening.
+  ///
+  /// In ar, this message translates to:
+  /// **'مساء الخير'**
+  String get goodEvening;
+
+  /// No description provided for @notifications.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإشعارات'**
+  String get notifications;
+
+  /// No description provided for @notificationsSoon.
+  ///
+  /// In ar, this message translates to:
+  /// **'تُفعَّل الإشعارات والتنبيهات في المرحلة 9'**
+  String get notificationsSoon;
+
+  /// No description provided for @accountSoon.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحساب الشخصي — يُفعَّل مع نظام الحسابات (المرحلة 3)'**
+  String get accountSoon;
+
+  /// No description provided for @moreTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'المزيد'**
+  String get moreTitle;
+
+  /// No description provided for @moreSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل خدمات أثر في مكان واحد'**
+  String get moreSubtitle;
+
+  /// No description provided for @moreWorship.
+  ///
+  /// In ar, this message translates to:
+  /// **'العبادات'**
+  String get moreWorship;
+
+  /// No description provided for @moreLearning.
+  ///
+  /// In ar, this message translates to:
+  /// **'التعلم'**
+  String get moreLearning;
+
+  /// No description provided for @morePersonal.
+  ///
+  /// In ar, this message translates to:
+  /// **'الشخصي'**
+  String get morePersonal;
+
+  /// No description provided for @comingSoon.
+  ///
+  /// In ar, this message translates to:
+  /// **'قريبًا'**
+  String get comingSoon;
+
+  /// No description provided for @openCalendar.
+  ///
+  /// In ar, this message translates to:
+  /// **'فتح الساعة والتقويم'**
+  String get openCalendar;
+
+  /// No description provided for @prayerCardTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مواقيت الصلاة'**
+  String get prayerCardTitle;
+
+  /// No description provided for @prayerNext.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصلاة القادمة'**
+  String get prayerNext;
+
+  /// No description provided for @prayerCountdown.
+  ///
+  /// In ar, this message translates to:
+  /// **'العد التنازلي'**
+  String get prayerCountdown;
+
+  /// No description provided for @prayerNotActive.
+  ///
+  /// In ar, this message translates to:
+  /// **'ستُفعَّل مواقيت الصلاة في المرحلة 9 بعد التحقق من الحسابات باختبارات مرجعية موثوقة، ولا تُعرض أي أوقات قبل ذلك.'**
+  String get prayerNotActive;
+
+  /// No description provided for @prayerFajr.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفجر'**
+  String get prayerFajr;
+
+  /// No description provided for @prayerSunrise.
+  ///
+  /// In ar, this message translates to:
+  /// **'الشروق'**
+  String get prayerSunrise;
+
+  /// No description provided for @prayerDhuhr.
+  ///
+  /// In ar, this message translates to:
+  /// **'الظهر'**
+  String get prayerDhuhr;
+
+  /// No description provided for @prayerAsr.
+  ///
+  /// In ar, this message translates to:
+  /// **'العصر'**
+  String get prayerAsr;
+
+  /// No description provided for @prayerMaghrib.
+  ///
+  /// In ar, this message translates to:
+  /// **'المغرب'**
+  String get prayerMaghrib;
+
+  /// No description provided for @prayerIsha.
+  ///
+  /// In ar, this message translates to:
+  /// **'العشاء'**
+  String get prayerIsha;
+
+  /// No description provided for @prayerTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مواقيت الصلاة'**
+  String get prayerTitle;
+
+  /// No description provided for @prayerTodayTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'صلوات اليوم'**
+  String get prayerTodayTitle;
+
+  /// No description provided for @prayerCalcMethod.
+  ///
+  /// In ar, this message translates to:
+  /// **'طريقة الحساب'**
+  String get prayerCalcMethod;
+
+  /// No description provided for @prayerAsrMethod.
+  ///
+  /// In ar, this message translates to:
+  /// **'حساب العصر'**
+  String get prayerAsrMethod;
+
+  /// No description provided for @prayerLocation.
+  ///
+  /// In ar, this message translates to:
+  /// **'الموقع'**
+  String get prayerLocation;
+
+  /// No description provided for @notSetYet.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يُحدَّد بعد'**
+  String get notSetYet;
+
+  /// No description provided for @quickAccessTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الوصول السريع'**
+  String get quickAccessTitle;
+
+  /// No description provided for @qaMushaf.
+  ///
+  /// In ar, this message translates to:
+  /// **'المصحف'**
+  String get qaMushaf;
+
+  /// No description provided for @qaHifz.
+  ///
+  /// In ar, this message translates to:
+  /// **'التحفيظ'**
+  String get qaHifz;
+
+  /// No description provided for @qaAdhkar.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأذكار'**
+  String get qaAdhkar;
+
+  /// No description provided for @qaQibla.
+  ///
+  /// In ar, this message translates to:
+  /// **'القبلة'**
+  String get qaQibla;
+
+  /// No description provided for @qaPrayer.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصلاة'**
+  String get qaPrayer;
+
+  /// No description provided for @qaSciences.
+  ///
+  /// In ar, this message translates to:
+  /// **'العلوم الشرعية'**
+  String get qaSciences;
+
+  /// No description provided for @qaAssistant.
+  ///
+  /// In ar, this message translates to:
+  /// **'رفيق أثر'**
+  String get qaAssistant;
+
+  /// No description provided for @journeyTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'رحلتك مع أثر'**
+  String get journeyTitle;
+
+  /// No description provided for @journeySubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'برنامج شخصي هادئ يناسب وقتك، دون سباق أو ضغط'**
+  String get journeySubtitle;
+
+  /// No description provided for @journeyQuran.
+  ///
+  /// In ar, this message translates to:
+  /// **'رحلة القرآن'**
+  String get journeyQuran;
+
+  /// No description provided for @journeyKnowledge.
+  ///
+  /// In ar, this message translates to:
+  /// **'رحلة العلم'**
+  String get journeyKnowledge;
+
+  /// No description provided for @journeyWorship.
+  ///
+  /// In ar, this message translates to:
+  /// **'رحلة العبادة'**
+  String get journeyWorship;
+
+  /// No description provided for @journeyNotStarted.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم تبدأ بعد'**
+  String get journeyNotStarted;
+
+  /// No description provided for @journeyStartNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'تبدأ رحلتك عند تفعيل الحسابات والمتابعة (المرحلتان 3 و5). لا نعرض أي إنجاز قبل وجود بيانات حقيقية.'**
+  String get journeyStartNote;
+
+  /// No description provided for @todayTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'برنامج اليوم'**
+  String get todayTitle;
+
+  /// No description provided for @todayEmptyTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد برنامج بعد'**
+  String get todayEmptyTitle;
+
+  /// No description provided for @todayEmptyBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'هنا سيظهر وردك القرآني ومهام الحفظ والأذكار من خططك عند بنائها.'**
+  String get todayEmptyBody;
+
+  /// No description provided for @quranSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'المصحف الشريف بالرسم العثماني من مصدر موثق'**
+  String get quranSubtitle;
+
+  /// No description provided for @quranSearchHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث في القرآن الكريم'**
+  String get quranSearchHint;
+
+  /// No description provided for @quranStatusMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'الواجهة جاهزة للتطوير؛ يُضاف النص القرآني الموثق (Tanzil) والتصفح والبحث في المرحلة 4.'**
+  String get quranStatusMessage;
+
+  /// No description provided for @quranTabSurahs.
+  ///
+  /// In ar, this message translates to:
+  /// **'السور'**
+  String get quranTabSurahs;
+
+  /// No description provided for @quranTabJuz.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأجزاء'**
+  String get quranTabJuz;
+
+  /// No description provided for @quranTabHizb.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأحزاب'**
+  String get quranTabHizb;
+
+  /// No description provided for @quranTabBookmarks.
+  ///
+  /// In ar, this message translates to:
+  /// **'العلامات'**
+  String get quranTabBookmarks;
+
+  /// No description provided for @lastReadTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر موضع قراءة'**
+  String get lastReadTitle;
+
+  /// No description provided for @lastReadEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم تبدأ القراءة بعد، وسيُحفظ موضعك تلقائيًا.'**
+  String get lastReadEmpty;
+
+  /// No description provided for @surahsEmptyTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'قائمة السور'**
+  String get surahsEmptyTitle;
+
+  /// No description provided for @surahsEmptyBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'تُحمَّل أسماء السور وعدد آياتها وتصنيفها المكي والمدني من بيانات Tanzil الموثقة، ولا تُكتب يدويًا.'**
+  String get surahsEmptyBody;
+
+  /// No description provided for @juzLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الجزء {n}'**
+  String juzLabel(int n);
+
+  /// No description provided for @hizbLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحزب {n}'**
+  String hizbLabel(int n);
+
+  /// No description provided for @indexPreviewNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'معاينة للفهرس؛ يُفعَّل الانتقال إلى المواضع مع تضمين النص.'**
+  String get indexPreviewNote;
+
+  /// No description provided for @bookmarksEmptyTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد علامات'**
+  String get bookmarksEmptyTitle;
+
+  /// No description provided for @bookmarksEmptyBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'احفظ الآيات التي تريد الرجوع إليها، وستظهر هنا.'**
+  String get bookmarksEmptyBody;
+
+  /// No description provided for @mushafSpaceTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'المصحف'**
+  String get mushafSpaceTitle;
+
+  /// No description provided for @mushafSpaceBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض بالصفحات أو بالآيات، ووضع قراءة ليلي، وتلاوات بعد التنزيل.'**
+  String get mushafSpaceBody;
+
+  /// No description provided for @tafsirSpaceTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'التفسير ومعاني الآيات'**
+  String get tafsirSpaceTitle;
+
+  /// No description provided for @tafsirSpaceBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'عند الضغط على أي آية تظهر بطاقة: التفسير، المفردات، التلاوة، أسباب النزول، الأحكام — من مصادر مرخّصة فقط.'**
+  String get tafsirSpaceBody;
+
+  /// No description provided for @hifzSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'احفظ وراجع بخطة تناسبك، مع تسميع ومتابعة'**
+  String get hifzSubtitle;
+
+  /// No description provided for @hifzStatusMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدوات التحفيظ والتسميع قيد البناء في المرحلة 5.'**
+  String get hifzStatusMessage;
+
+  /// No description provided for @hifzProgressTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقدم الحفظ'**
+  String get hifzProgressTitle;
+
+  /// No description provided for @hifzProgressEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد بيانات حفظ بعد. تظهر هنا مؤشرات حفظك ومراجعتك من جلساتك الفعلية فقط.'**
+  String get hifzProgressEmpty;
+
+  /// No description provided for @hifzMemorized.
+  ///
+  /// In ar, this message translates to:
+  /// **'المحفوظ'**
+  String get hifzMemorized;
+
+  /// No description provided for @hifzReviewed.
+  ///
+  /// In ar, this message translates to:
+  /// **'المراجَع'**
+  String get hifzReviewed;
+
+  /// No description provided for @hifzWeak.
+  ///
+  /// In ar, this message translates to:
+  /// **'مواضع للتثبيت'**
+  String get hifzWeak;
+
+  /// No description provided for @hifzTeacherNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'التقييم الآلي للتلاوة مساعد فقط، وليس بديلًا عن المعلم المجاز.'**
+  String get hifzTeacherNote;
+
+  /// No description provided for @hifzToolsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدوات التحفيظ'**
+  String get hifzToolsTitle;
+
+  /// No description provided for @toolNew.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ جديد'**
+  String get toolNew;
+
+  /// No description provided for @toolNewDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر السورة والمقدار، وقسّم الآيات إلى مقاطع مع الاستماع والتكرار.'**
+  String get toolNewDesc;
+
+  /// No description provided for @toolReview.
+  ///
+  /// In ar, this message translates to:
+  /// **'مراجعة المحفوظ'**
+  String get toolReview;
+
+  /// No description provided for @toolReviewDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'مراجعة منتظمة لما حفظته وفق جدول ذكي.'**
+  String get toolReviewDesc;
+
+  /// No description provided for @toolTest.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختبر حفظي'**
+  String get toolTest;
+
+  /// No description provided for @toolTestDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'إكمال الآية أو المقطع، موضع عشوائي، الآية التالية، والمتشابهات.'**
+  String get toolTestDesc;
+
+  /// No description provided for @toolLog.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجل الحفظ'**
+  String get toolLog;
+
+  /// No description provided for @toolLogDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجل جلساتك وأخطائك لتعرف المواضع التي تحتاج تثبيتًا.'**
+  String get toolLogDesc;
+
+  /// No description provided for @toolPlan.
+  ///
+  /// In ar, this message translates to:
+  /// **'خطة الحفظ'**
+  String get toolPlan;
+
+  /// No description provided for @toolPlanDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'خطط يومية وأسبوعية وشهرية بحسب وقتك.'**
+  String get toolPlanDesc;
+
+  /// No description provided for @toolReviewPlan.
+  ///
+  /// In ar, this message translates to:
+  /// **'خطة المراجعة'**
+  String get toolReviewPlan;
+
+  /// No description provided for @toolReviewPlanDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'توزيع المراجعة على الأيام مع تذكير بالمواضع الضعيفة.'**
+  String get toolReviewPlanDesc;
+
+  /// No description provided for @toolMutashabihat.
+  ///
+  /// In ar, this message translates to:
+  /// **'المتشابهات'**
+  String get toolMutashabihat;
+
+  /// No description provided for @toolMutashabihatDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'تمييز الآيات المتشابهة لفظًا واختبارها.'**
+  String get toolMutashabihatDesc;
+
+  /// No description provided for @toolRecitation.
+  ///
+  /// In ar, this message translates to:
+  /// **'التسميع الصوتي'**
+  String get toolRecitation;
+
+  /// No description provided for @toolRecitationDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل تلاوتك بإذنك وقارنها بالنص مع بيان مستوى الثقة.'**
+  String get toolRecitationDesc;
+
+  /// No description provided for @toolCircles.
+  ///
+  /// In ar, this message translates to:
+  /// **'حلقات التحفيظ'**
+  String get toolCircles;
+
+  /// No description provided for @toolCirclesDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'المعلمون والطلاب، توزيع الحفظ، مواعيد التسميع، وتقارير الأداء.'**
+  String get toolCirclesDesc;
+
+  /// No description provided for @sciencesSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مركز علمي يجمع العلوم الشرعية من مصادرها المعتمدة'**
+  String get sciencesSubtitle;
+
+  /// No description provided for @sciencesNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'لن يُعرض أي حكم أو معلومة شرعية إلا موثقة ومعتمدة من مراجعين مختصين.'**
+  String get sciencesNote;
+
+  /// No description provided for @sciTopicsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما سيحتويه هذا القسم'**
+  String get sciTopicsTitle;
+
+  /// No description provided for @sciContentNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'يُضاف المحتوى من مصادر مرخّصة بعد المراجعة الشرعية، مع ذكر الكتاب والمؤلف والجزء والصفحة.'**
+  String get sciContentNote;
+
+  /// No description provided for @sciQuran.
+  ///
+  /// In ar, this message translates to:
+  /// **'القرآن وعلومه'**
+  String get sciQuran;
+
+  /// No description provided for @sciQuranDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'التفسير وعلوم القرآن وأسباب النزول والقراءات.'**
+  String get sciQuranDesc;
+
+  /// No description provided for @sciQuranTopics.
+  ///
+  /// In ar, this message translates to:
+  /// **'التفسير · علوم القرآن · أسباب النزول · غريب القرآن · المتشابه اللفظي'**
+  String get sciQuranTopics;
+
+  /// No description provided for @sciHadith.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحديث وعلومه'**
+  String get sciHadith;
+
+  /// No description provided for @sciHadithDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'كتب السنة مع التخريج ودرجة الحديث كما نقلها المحققون.'**
+  String get sciHadithDesc;
+
+  /// No description provided for @sciHadithTopics.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصحيحان · السنن الأربعة · الموطأ · المسند · مصطلح الحديث · التخريج · الجرح والتعديل'**
+  String get sciHadithTopics;
+
+  /// No description provided for @sciFiqh.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفقه والأحكام'**
+  String get sciFiqh;
+
+  /// No description provided for @sciFiqhDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'المسائل في المذاهب الأربعة بتحرير الخلاف وأدلته ومراجعه.'**
+  String get sciFiqhDesc;
+
+  /// No description provided for @sciFiqhTopics.
+  ///
+  /// In ar, this message translates to:
+  /// **'الطهارة · الصلاة · الزكاة · الصيام · الحج والعمرة · الأسرة · المعاملات · الأطعمة واللباس · الآداب'**
+  String get sciFiqhTopics;
+
+  /// No description provided for @sciAqeedah.
+  ///
+  /// In ar, this message translates to:
+  /// **'العقيدة'**
+  String get sciAqeedah;
+
+  /// No description provided for @sciAqeedahDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'أصول الإيمان من الكتب المعتمدة.'**
+  String get sciAqeedahDesc;
+
+  /// No description provided for @sciAqeedahTopics.
+  ///
+  /// In ar, this message translates to:
+  /// **'أركان الإيمان · التوحيد · الأسماء والصفات · النبوات · اليوم الآخر'**
+  String get sciAqeedahTopics;
+
+  /// No description provided for @sciUsul.
+  ///
+  /// In ar, this message translates to:
+  /// **'أصول الفقه'**
+  String get sciUsul;
+
+  /// No description provided for @sciUsulDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'قواعد الاستنباط والقواعد الفقهية والمقاصد.'**
+  String get sciUsulDesc;
+
+  /// No description provided for @sciUsulTopics.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأدلة الشرعية · دلالات الألفاظ · القواعد الفقهية · المقاصد الشرعية'**
+  String get sciUsulTopics;
+
+  /// No description provided for @sciSeerah.
+  ///
+  /// In ar, this message translates to:
+  /// **'السيرة النبوية'**
+  String get sciSeerah;
+
+  /// No description provided for @sciSeerahDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'السيرة والشمائل والتاريخ الإسلامي من مصادر موثقة.'**
+  String get sciSeerahDesc;
+
+  /// No description provided for @sciSeerahTopics.
+  ///
+  /// In ar, this message translates to:
+  /// **'السيرة · الشمائل · الغزوات · تاريخ الخلفاء · التاريخ الإسلامي'**
+  String get sciSeerahTopics;
+
+  /// No description provided for @sciTajweed.
+  ///
+  /// In ar, this message translates to:
+  /// **'التجويد'**
+  String get sciTajweed;
+
+  /// No description provided for @sciTajweedDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'أكاديمية تعليمية بالأمثلة والتمارين والتدريب الصوتي.'**
+  String get sciTajweedDesc;
+
+  /// No description provided for @sciTajweedTopics.
+  ///
+  /// In ar, this message translates to:
+  /// **'النون الساكنة والتنوين · الميم الساكنة · المدود · مخارج الحروف · الصفات · التفخيم والترقيق · الوقف والابتداء'**
+  String get sciTajweedTopics;
+
+  /// No description provided for @sciArabic.
+  ///
+  /// In ar, this message translates to:
+  /// **'اللغة العربية'**
+  String get sciArabic;
+
+  /// No description provided for @sciArabicDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'النحو والصرف والبلاغة لفهم النصوص الشرعية.'**
+  String get sciArabicDesc;
+
+  /// No description provided for @sciArabicTopics.
+  ///
+  /// In ar, this message translates to:
+  /// **'النحو · الصرف · البلاغة · غريب القرآن والحديث'**
+  String get sciArabicTopics;
+
+  /// No description provided for @sciLibrary.
+  ///
+  /// In ar, this message translates to:
+  /// **'المكتبة العلمية'**
+  String get sciLibrary;
+
+  /// No description provided for @sciLibraryDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'كتب مرخّصة مع البحث داخلها بالجزء والصفحة.'**
+  String get sciLibraryDesc;
+
+  /// No description provided for @sciLibraryTopics.
+  ///
+  /// In ar, this message translates to:
+  /// **'كتب العقيدة والتفسير والحديث والفقه والسيرة واللغة · البحث داخل الكتب · بيانات المؤلف والمحقق والطبعة'**
+  String get sciLibraryTopics;
+
+  /// No description provided for @assistantTagline.
+  ///
+  /// In ar, this message translates to:
+  /// **'مساعد علمي يجيب من المصادر المعتمدة، ويذكر الدليل والمرجع وحدود المعلومة.'**
+  String get assistantTagline;
+
+  /// No description provided for @assistantStatusTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'قيد الإعداد'**
+  String get assistantStatusTitle;
+
+  /// No description provided for @assistantStatusMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'المساعد غير متصل بأي نموذج ذكاء اصطناعي حاليًا، ولن يجيب قبل اكتمال البحث في المصادر وضوابط التوثيق (المرحلة 8).'**
+  String get assistantStatusMessage;
+
+  /// No description provided for @assistantSuggestedTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أمثلة لما ستتمكن من سؤاله'**
+  String get assistantSuggestedTitle;
+
+  /// No description provided for @suggestTafsir.
+  ///
+  /// In ar, this message translates to:
+  /// **'تفسير آية من التفاسير المعتمدة'**
+  String get suggestTafsir;
+
+  /// No description provided for @suggestHadith.
+  ///
+  /// In ar, this message translates to:
+  /// **'تخريج حديث ودرجته'**
+  String get suggestHadith;
+
+  /// No description provided for @suggestFiqh.
+  ///
+  /// In ar, this message translates to:
+  /// **'مسألة فقهية في المذاهب الأربعة'**
+  String get suggestFiqh;
+
+  /// No description provided for @suggestTajweed.
+  ///
+  /// In ar, this message translates to:
+  /// **'حكم تجويدي مع أمثلته'**
+  String get suggestTajweed;
+
+  /// No description provided for @suggestLanguage.
+  ///
+  /// In ar, this message translates to:
+  /// **'معنى كلمة من غريب القرآن'**
+  String get suggestLanguage;
+
+  /// No description provided for @assistantAnatomyTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'كيف ستبدو كل إجابة'**
+  String get assistantAnatomyTitle;
+
+  /// No description provided for @anatomyAnswer.
+  ///
+  /// In ar, this message translates to:
+  /// **'الجواب'**
+  String get anatomyAnswer;
+
+  /// No description provided for @anatomyAnswerDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'شرح واضح مميَّز عن النصوص الأصلية.'**
+  String get anatomyAnswerDesc;
+
+  /// No description provided for @anatomyQuotes.
+  ///
+  /// In ar, this message translates to:
+  /// **'النصوص المستند إليها'**
+  String get anatomyQuotes;
+
+  /// No description provided for @anatomyQuotesDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'الآيات والأحاديث بنصها كما في قاعدة البيانات الموثقة.'**
+  String get anatomyQuotesDesc;
+
+  /// No description provided for @anatomySources.
+  ///
+  /// In ar, this message translates to:
+  /// **'المصادر والتوثيق'**
+  String get anatomySources;
+
+  /// No description provided for @anatomySourcesDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم الكتاب والمؤلف والجزء والصفحة.'**
+  String get anatomySourcesDesc;
+
+  /// No description provided for @anatomyDisagreement.
+  ///
+  /// In ar, this message translates to:
+  /// **'بيان الخلاف'**
+  String get anatomyDisagreement;
+
+  /// No description provided for @anatomyDisagreementDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض الأقوال عند تعددها مع أدلتها.'**
+  String get anatomyDisagreementDesc;
+
+  /// No description provided for @anatomyConfidence.
+  ///
+  /// In ar, this message translates to:
+  /// **'درجة الثقة وحدود المعلومة'**
+  String get anatomyConfidence;
+
+  /// No description provided for @anatomyConfidenceDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'وتصريح واضح عند عدم كفاية المصادر.'**
+  String get anatomyConfidenceDesc;
+
+  /// No description provided for @anatomyReport.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإبلاغ عن خطأ'**
+  String get anatomyReport;
+
+  /// No description provided for @anatomyReportDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'زر في كل إجابة يُحيلها إلى مراجعة المختصين.'**
+  String get anatomyReportDesc;
+
+  /// No description provided for @assistantInputHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'سيتاح السؤال عند تفعيل المساعد'**
+  String get assistantInputHint;
+
+  /// No description provided for @assistantSend.
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال'**
+  String get assistantSend;
+
+  /// No description provided for @assistantVoice.
+  ///
+  /// In ar, this message translates to:
+  /// **'السؤال بالصوت — لاحقًا'**
+  String get assistantVoice;
+
+  /// No description provided for @assistantNotFatwa.
+  ///
+  /// In ar, this message translates to:
+  /// **'إجابات المساعد للتعلم وليست فتوى.'**
+  String get assistantNotFatwa;
+
+  /// No description provided for @adhkarTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مركز الأذكار'**
+  String get adhkarTitle;
+
+  /// No description provided for @adhkarSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أذكار وأدعية مأثورة بمصادرها وتخريجها'**
+  String get adhkarSubtitle;
+
+  /// No description provided for @adhkarNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يُعرض أي ذكر إلا بنصه المضبوط ومصدره وتخريجه بعد المراجعة الشرعية (المرحلة 6).'**
+  String get adhkarNote;
+
+  /// No description provided for @adhkarMorning.
+  ///
+  /// In ar, this message translates to:
+  /// **'أذكار الصباح'**
+  String get adhkarMorning;
+
+  /// No description provided for @adhkarEvening.
+  ///
+  /// In ar, this message translates to:
+  /// **'أذكار المساء'**
+  String get adhkarEvening;
+
+  /// No description provided for @adhkarSleep.
+  ///
+  /// In ar, this message translates to:
+  /// **'أذكار النوم'**
+  String get adhkarSleep;
+
+  /// No description provided for @adhkarWaking.
+  ///
+  /// In ar, this message translates to:
+  /// **'أذكار الاستيقاظ'**
+  String get adhkarWaking;
+
+  /// No description provided for @adhkarPrayer.
+  ///
+  /// In ar, this message translates to:
+  /// **'أذكار الصلاة'**
+  String get adhkarPrayer;
+
+  /// No description provided for @adhkarRuqyah.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرقية الشرعية'**
+  String get adhkarRuqyah;
+
+  /// No description provided for @adhkarQuranicDuas.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدعية من القرآن'**
+  String get adhkarQuranicDuas;
+
+  /// No description provided for @adhkarPropheticDuas.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأدعية النبوية'**
+  String get adhkarPropheticDuas;
+
+  /// No description provided for @adhkarCategoryEmptyTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يُضف متن هذا القسم بعد'**
+  String get adhkarCategoryEmptyTitle;
+
+  /// No description provided for @adhkarCategoryEmptyBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'تُضاف الأذكار من مصادرها الحديثية الموثقة بعد مراجعتها شرعيًا.'**
+  String get adhkarCategoryEmptyBody;
+
+  /// No description provided for @adhkarAnatomyTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما سيعرضه كل ذكر'**
+  String get adhkarAnatomyTitle;
+
+  /// No description provided for @adhkarFields.
+  ///
+  /// In ar, this message translates to:
+  /// **'النص مضبوطًا بالشكل · المصدر · التخريج · درجة الحديث · عدد التكرار عند ثبوته · شرح الكلمات · الفضل بدليله · عداد التكرار'**
+  String get adhkarFields;
+
+  /// No description provided for @calendarTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الساعة والتقويم'**
+  String get calendarTitle;
+
+  /// No description provided for @clockFace.
+  ///
+  /// In ar, this message translates to:
+  /// **'شكل الساعة'**
+  String get clockFace;
+
+  /// No description provided for @clockFaceDigital.
+  ///
+  /// In ar, this message translates to:
+  /// **'رقمية'**
+  String get clockFaceDigital;
+
+  /// No description provided for @clockFaceAnalog.
+  ///
+  /// In ar, this message translates to:
+  /// **'تناظرية'**
+  String get clockFaceAnalog;
+
+  /// No description provided for @hijriMonthView.
+  ///
+  /// In ar, this message translates to:
+  /// **'الشهر الهجري'**
+  String get hijriMonthView;
+
+  /// No description provided for @gregorianMonthView.
+  ///
+  /// In ar, this message translates to:
+  /// **'الشهر الميلادي'**
+  String get gregorianMonthView;
+
+  /// No description provided for @dateSettings.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعدادات التاريخ والوقت'**
+  String get dateSettings;
+
+  /// No description provided for @qiblaTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'بوصلة القبلة'**
+  String get qiblaTitle;
+
+  /// No description provided for @compassTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'البوصلة'**
+  String get compassTitle;
+
+  /// No description provided for @qiblaAngle.
+  ///
+  /// In ar, this message translates to:
+  /// **'زاوية القبلة'**
+  String get qiblaAngle;
+
+  /// No description provided for @qiblaDistance.
+  ///
+  /// In ar, this message translates to:
+  /// **'المسافة إلى الكعبة'**
+  String get qiblaDistance;
+
+  /// No description provided for @qiblaAccuracy.
+  ///
+  /// In ar, this message translates to:
+  /// **'دقة الاتجاه'**
+  String get qiblaAccuracy;
+
+  /// No description provided for @qiblaNotActive.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يُحسب اتجاه القبلة في هذه النسخة. تُفعَّل الخدمة في المرحلة 9 بعد التحقق من الحساب باختبارات مرجعية، ولن يُعرض أي اتجاه قبل ذلك.'**
+  String get qiblaNotActive;
+
+  /// No description provided for @compassPreview.
+  ///
+  /// In ar, this message translates to:
+  /// **'معاينة تصميم — غير مرتبطة بمستشعر الجهاز'**
+  String get compassPreview;
+
+  /// No description provided for @compassNotActive.
+  ///
+  /// In ar, this message translates to:
+  /// **'تُفعَّل البوصلة الحية ودقة المستشعر ومعالجة التشويش في المرحلة 9.'**
+  String get compassNotActive;
+
+  /// No description provided for @calibrationTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'معايرة البوصلة'**
+  String get calibrationTitle;
+
+  /// No description provided for @calibrationBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'عند التفعيل: أبعد الهاتف عن المعادن والمغناطيس، ثم حرّكه في الهواء على شكل الرقم 8 عدة مرات حتى تتحسن الدقة.'**
+  String get calibrationBody;
+
+  /// No description provided for @qiblaArrowLegend.
+  ///
+  /// In ar, this message translates to:
+  /// **'سهم القبلة يظهر فقط عند توفر موقع ومستشعر بدقة كافية.'**
+  String get qiblaArrowLegend;
+
+  /// No description provided for @northNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'سيُميَّز الشمال الحقيقي عن المغناطيسي مع مراعاة الانحراف المغناطيسي.'**
+  String get northNote;
+
+  /// No description provided for @dirNorth.
+  ///
+  /// In ar, this message translates to:
+  /// **'ش'**
+  String get dirNorth;
+
+  /// No description provided for @dirEast.
+  ///
+  /// In ar, this message translates to:
+  /// **'ق'**
+  String get dirEast;
+
+  /// No description provided for @dirSouth.
+  ///
+  /// In ar, this message translates to:
+  /// **'ج'**
+  String get dirSouth;
+
+  /// No description provided for @dirWest.
+  ///
+  /// In ar, this message translates to:
+  /// **'غ'**
+  String get dirWest;
+
+  /// No description provided for @settingsSectionClock.
+  ///
+  /// In ar, this message translates to:
+  /// **'الساعة'**
+  String get settingsSectionClock;
+
+  /// No description provided for @settingsSectionHijri.
+  ///
+  /// In ar, this message translates to:
+  /// **'التاريخ الهجري'**
+  String get settingsSectionHijri;
+
+  /// No description provided for @settingsSectionNotifications.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإشعارات'**
+  String get settingsSectionNotifications;
+
+  /// No description provided for @settingsSectionPrivacy.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخصوصية'**
+  String get settingsSectionPrivacy;
+
+  /// No description provided for @settingsSectionAbout.
+  ///
+  /// In ar, this message translates to:
+  /// **'عن التطبيق'**
+  String get settingsSectionAbout;
+
+  /// No description provided for @privacyTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخصوصية'**
+  String get privacyTitle;
+
+  /// No description provided for @privacySubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'كيف نتعامل مع بياناتك'**
+  String get privacySubtitle;
+
+  /// No description provided for @privacyCurrent.
+  ///
+  /// In ar, this message translates to:
+  /// **'في هذه النسخة: لا حساب، ولا اتصال بالإنترنت، ولا جمع لأي بيانات.'**
+  String get privacyCurrent;
+
+  /// No description provided for @privacyLocalFirst.
+  ///
+  /// In ar, this message translates to:
+  /// **'بياناتك الشخصية تبقى على جهازك ما لم تفعّل المزامنة.'**
+  String get privacyLocalFirst;
+
+  /// No description provided for @privacyConsent.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا نستخدم الموقع أو الميكروفون أو الإشعارات إلا بإذنك الصريح، ويعمل التطبيق عند الرفض.'**
+  String get privacyConsent;
+
+  /// No description provided for @privacyNoAds.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا إعلانات، ولا بيع أو مشاركة لبياناتك لأغراض تسويقية.'**
+  String get privacyNoAds;
+
+  /// No description provided for @privacyDeletion.
+  ///
+  /// In ar, this message translates to:
+  /// **'ستتمكن من حذف حسابك وبياناتك من داخل التطبيق عند تفعيل الحسابات.'**
+  String get privacyDeletion;
+
+  /// No description provided for @privacyPolicyNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'تُنشر سياسة الخصوصية الرسمية برابط عام قبل إطلاق التطبيق.'**
+  String get privacyPolicyNote;
+
+  /// No description provided for @aboutTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'عن أثر'**
+  String get aboutTitle;
+
+  /// No description provided for @aboutVersion.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإصدار {version}'**
+  String aboutVersion(String version);
+
+  /// No description provided for @aboutDescription.
+  ///
+  /// In ar, this message translates to:
+  /// **'منصة إسلامية ذكية تجمع القرآن والسنة والعلم والعبادة، بمحتوى موثق وتصميم حديث.'**
+  String get aboutDescription;
+
+  /// No description provided for @aboutPrinciplesTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مبادئنا'**
+  String get aboutPrinciplesTitle;
+
+  /// No description provided for @principleQuran.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يُغيَّر حرف من النص القرآني، ويُتحقق منه آليًا مقابل مصدره.'**
+  String get principleQuran;
+
+  /// No description provided for @principleSources.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا محتوى شرعي بلا مصدر موثق ومراجعة مختصين.'**
+  String get principleSources;
+
+  /// No description provided for @principleNotFatwa.
+  ///
+  /// In ar, this message translates to:
+  /// **'إجابات المساعد للتعلم وليست فتوى.'**
+  String get principleNotFatwa;
+
+  /// No description provided for @principleNoRace.
+  ///
+  /// In ar, this message translates to:
+  /// **'العبادة ليست سباقًا: لا منافسة ولا ضغط.'**
+  String get principleNoRace;
+
+  /// No description provided for @aboutSourcesTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مصادر المحتوى'**
+  String get aboutSourcesTitle;
+
+  /// No description provided for @aboutSourcesBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'النص القرآني من مشروع Tanzil مع ذكر المصدر وفق ترخيصه، ويُضاف في المرحلة 4. تُذكر كل المصادر وتراخيصها هنا عند إضافتها.'**
+  String get aboutSourcesBody;
+
+  /// No description provided for @aboutFonts.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخطوط: Noto Sans Arabic وNoto Naskh Arabic بترخيص SIL Open Font License 1.1.'**
+  String get aboutFonts;
+
+  /// No description provided for @aboutLicenses.
+  ///
+  /// In ar, this message translates to:
+  /// **'تراخيص البرمجيات والخطوط'**
+  String get aboutLicenses;
+
+  /// No description provided for @myLibraryTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مكتبتي'**
+  String get myLibraryTitle;
+
+  /// No description provided for @myLibraryDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'الآيات والأحاديث والأذكار المفضلة والملاحظات والفوائد والأسئلة السابقة في مكان واحد، مع البحث والتصنيف والمزامنة.'**
+  String get myLibraryDesc;
+
+  /// No description provided for @journeysTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرحلات'**
+  String get journeysTitle;
+
+  /// No description provided for @journeysDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'رحلات تعليمية وتعبدية مرنة: الحفظ، المراجعة، الصلاة، الفقه، الحديث، الأذكار، القراءة — بخطة تناسب وقتك ومستواك.'**
+  String get journeysDesc;
+
+  /// No description provided for @quranIndexTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'فهرس المصحف'**
+  String get quranIndexTitle;
 }
 
 class _AppLocalizationsDelegate

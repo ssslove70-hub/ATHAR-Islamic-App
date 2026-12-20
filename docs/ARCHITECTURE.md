@@ -36,7 +36,7 @@ lib/
   app.dart                   MaterialApp.router + الثيم + الترجمة
   core/
     theme/                   app_colors.dart, app_theme.dart
-    router/                  app_router.dart (StatefulShellRoute للتبويبات)
+    router/                  app_router.dart, app_routes.dart, app_shell.dart (StatefulShellRoute + FadingBranchContainer)
     widgets/                 ويدجتات عامة (UnderDevelopmentView ...)
   features/
     home/ clock/ quran/ memorization/ sciences/ assistant/ settings/ ...
@@ -74,8 +74,24 @@ docs/
 **ملاحظة فنية:** حزمة `adhan` تقيّد `sdk: <3.0.0` في آخر إصدار منشور، فقد لا تعمل مع Dart 3. القرار في المرحلة 9: اختبارها، وإن تعذّر فتنفيذ الخوارزمية الفلكية داخليًا (نقل منطقي من مرجع Adhan المفتوح المصدر بترخيص MIT مع النسبة) مع اختبارات مقابل جداول مرجعية.
 
 ## 5. التنقل
-- `StatefulShellRoute.indexedStack` بخمسة فروع: الرئيسية `/home`، القرآن `/quran`، التحفيظ `/memorization`، العلوم `/sciences`، رفيق أثر `/assistant`.
-- الخدمات الأخرى (القبلة، البوصلة، الصلاة، السبحة، الرحلات، مكتبتي، الإعدادات) عبر قائمة «المزيد» ومسارات من الجذر.
+الملفات في `lib/core/router/`: المسارات في `app_router.dart`، وثوابتها في `app_routes.dart`، والإطار في `app_shell.dart`.
+
+- **نقطة البداية `/splash`** (`initialLocation`): تعرض `SplashScreen` الشعار والاسم والعبارة، ثم تنتقل إلى `/home` بـ `go`، فلا تبقى في سجل الرجوع.
+- **`StatefulShellRoute` بخمسة فروع:**
+  - الرئيسية `/home`.
+  - القرآن `/quran`.
+  - التحفيظ `/memorization`، ومعها `tool/:id`.
+  - العلوم `/sciences`، ومعها `section/:id`.
+  - رفيق أثر `/assistant`.
+- **عرض الفروع:** يعرضها `FadingBranchContainer`، وهو يحفظ حالة كل فرع ويبدّل بينها بتلاشٍ 250ms (يُلغى مع «تقليل الحركة»).
+- **`AppShell`:**
+  - على الهاتف (أقل من 600dp): شريط سفلي.
+  - على اللوحي (600dp فأكثر): `NavigationRail`، يتسع بالتسميات عند 1200dp، وفيه زر «المزيد».
+  - على الهاتف تُفتح «المزيد» من زر في رأس الرئيسية.
+- **مسارات الجذر فوق الإطار:**
+  - `/more`، `/prayer`، `/adhkar` ومعها `/:id`، `/qibla`، `/compass`، `/calendar`.
+  - `/my-library`، `/journeys`، `/settings`، `/about`، `/privacy`.
+  - تُفتح بانتقال تلاشٍ وانزلاق خفيف، يُلغى مع «تقليل الحركة».
 
 ## 6. مزود الذكاء الاصطناعي القابل للاستبدال
 - التطبيق يتعامل مع `AssistantRepository` فقط، الذي يستدعي Edge Function `ai-gateway` بعقد JSON ثابت (انظر `AI-GUARDRAILS.md`).

@@ -31,6 +31,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get navAssistant => 'رفيق أثر';
 
   @override
+  String get navAssistantShort => 'رفيق أثر';
+
+  @override
   String get greeting => 'السلام عليكم';
 
   @override
@@ -143,4 +146,721 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get openSettings => 'الإعدادات';
+
+  @override
+  String get goodMorning => 'صباح الخير';
+
+  @override
+  String get goodEvening => 'مساء الخير';
+
+  @override
+  String get notifications => 'الإشعارات';
+
+  @override
+  String get notificationsSoon => 'تُفعَّل الإشعارات والتنبيهات في المرحلة 9';
+
+  @override
+  String get accountSoon =>
+      'الحساب الشخصي — يُفعَّل مع نظام الحسابات (المرحلة 3)';
+
+  @override
+  String get moreTitle => 'المزيد';
+
+  @override
+  String get moreSubtitle => 'كل خدمات أثر في مكان واحد';
+
+  @override
+  String get moreWorship => 'العبادات';
+
+  @override
+  String get moreLearning => 'التعلم';
+
+  @override
+  String get morePersonal => 'الشخصي';
+
+  @override
+  String get comingSoon => 'قريبًا';
+
+  @override
+  String get openCalendar => 'فتح الساعة والتقويم';
+
+  @override
+  String get prayerCardTitle => 'مواقيت الصلاة';
+
+  @override
+  String get prayerNext => 'الصلاة القادمة';
+
+  @override
+  String get prayerCountdown => 'العد التنازلي';
+
+  @override
+  String get prayerNotActive =>
+      'ستُفعَّل مواقيت الصلاة في المرحلة 9 بعد التحقق من الحسابات باختبارات مرجعية موثوقة، ولا تُعرض أي أوقات قبل ذلك.';
+
+  @override
+  String get prayerFajr => 'الفجر';
+
+  @override
+  String get prayerSunrise => 'الشروق';
+
+  @override
+  String get prayerDhuhr => 'الظهر';
+
+  @override
+  String get prayerAsr => 'العصر';
+
+  @override
+  String get prayerMaghrib => 'المغرب';
+
+  @override
+  String get prayerIsha => 'العشاء';
+
+  @override
+  String get prayerTitle => 'مواقيت الصلاة';
+
+  @override
+  String get prayerTodayTitle => 'صلوات اليوم';
+
+  @override
+  String get prayerCalcMethod => 'طريقة الحساب';
+
+  @override
+  String get prayerAsrMethod => 'حساب العصر';
+
+  @override
+  String get prayerLocation => 'الموقع';
+
+  @override
+  String get notSetYet => 'لم يُحدَّد بعد';
+
+  @override
+  String get quickAccessTitle => 'الوصول السريع';
+
+  @override
+  String get qaMushaf => 'المصحف';
+
+  @override
+  String get qaHifz => 'التحفيظ';
+
+  @override
+  String get qaAdhkar => 'الأذكار';
+
+  @override
+  String get qaQibla => 'القبلة';
+
+  @override
+  String get qaPrayer => 'الصلاة';
+
+  @override
+  String get qaSciences => 'العلوم الشرعية';
+
+  @override
+  String get qaAssistant => 'رفيق أثر';
+
+  @override
+  String get journeyTitle => 'رحلتك مع أثر';
+
+  @override
+  String get journeySubtitle => 'برنامج شخصي هادئ يناسب وقتك، دون سباق أو ضغط';
+
+  @override
+  String get journeyQuran => 'رحلة القرآن';
+
+  @override
+  String get journeyKnowledge => 'رحلة العلم';
+
+  @override
+  String get journeyWorship => 'رحلة العبادة';
+
+  @override
+  String get journeyNotStarted => 'لم تبدأ بعد';
+
+  @override
+  String get journeyStartNote =>
+      'تبدأ رحلتك عند تفعيل الحسابات والمتابعة (المرحلتان 3 و5). لا نعرض أي إنجاز قبل وجود بيانات حقيقية.';
+
+  @override
+  String get todayTitle => 'برنامج اليوم';
+
+  @override
+  String get todayEmptyTitle => 'لا يوجد برنامج بعد';
+
+  @override
+  String get todayEmptyBody =>
+      'هنا سيظهر وردك القرآني ومهام الحفظ والأذكار من خططك عند بنائها.';
+
+  @override
+  String get quranSubtitle => 'المصحف الشريف بالرسم العثماني من مصدر موثق';
+
+  @override
+  String get quranSearchHint => 'ابحث في القرآن الكريم';
+
+  @override
+  String get quranStatusMessage =>
+      'الواجهة جاهزة للتطوير؛ يُضاف النص القرآني الموثق (Tanzil) والتصفح والبحث في المرحلة 4.';
+
+  @override
+  String get quranTabSurahs => 'السور';
+
+  @override
+  String get quranTabJuz => 'الأجزاء';
+
+  @override
+  String get quranTabHizb => 'الأحزاب';
+
+  @override
+  String get quranTabBookmarks => 'العلامات';
+
+  @override
+  String get lastReadTitle => 'آخر موضع قراءة';
+
+  @override
+  String get lastReadEmpty => 'لم تبدأ القراءة بعد، وسيُحفظ موضعك تلقائيًا.';
+
+  @override
+  String get surahsEmptyTitle => 'قائمة السور';
+
+  @override
+  String get surahsEmptyBody =>
+      'تُحمَّل أسماء السور وعدد آياتها وتصنيفها المكي والمدني من بيانات Tanzil الموثقة، ولا تُكتب يدويًا.';
+
+  @override
+  String juzLabel(int n) {
+    return 'الجزء $n';
+  }
+
+  @override
+  String hizbLabel(int n) {
+    return 'الحزب $n';
+  }
+
+  @override
+  String get indexPreviewNote =>
+      'معاينة للفهرس؛ يُفعَّل الانتقال إلى المواضع مع تضمين النص.';
+
+  @override
+  String get bookmarksEmptyTitle => 'لا توجد علامات';
+
+  @override
+  String get bookmarksEmptyBody =>
+      'احفظ الآيات التي تريد الرجوع إليها، وستظهر هنا.';
+
+  @override
+  String get mushafSpaceTitle => 'المصحف';
+
+  @override
+  String get mushafSpaceBody =>
+      'عرض بالصفحات أو بالآيات، ووضع قراءة ليلي، وتلاوات بعد التنزيل.';
+
+  @override
+  String get tafsirSpaceTitle => 'التفسير ومعاني الآيات';
+
+  @override
+  String get tafsirSpaceBody =>
+      'عند الضغط على أي آية تظهر بطاقة: التفسير، المفردات، التلاوة، أسباب النزول، الأحكام — من مصادر مرخّصة فقط.';
+
+  @override
+  String get hifzSubtitle => 'احفظ وراجع بخطة تناسبك، مع تسميع ومتابعة';
+
+  @override
+  String get hifzStatusMessage =>
+      'أدوات التحفيظ والتسميع قيد البناء في المرحلة 5.';
+
+  @override
+  String get hifzProgressTitle => 'تقدم الحفظ';
+
+  @override
+  String get hifzProgressEmpty =>
+      'لا توجد بيانات حفظ بعد. تظهر هنا مؤشرات حفظك ومراجعتك من جلساتك الفعلية فقط.';
+
+  @override
+  String get hifzMemorized => 'المحفوظ';
+
+  @override
+  String get hifzReviewed => 'المراجَع';
+
+  @override
+  String get hifzWeak => 'مواضع للتثبيت';
+
+  @override
+  String get hifzTeacherNote =>
+      'التقييم الآلي للتلاوة مساعد فقط، وليس بديلًا عن المعلم المجاز.';
+
+  @override
+  String get hifzToolsTitle => 'أدوات التحفيظ';
+
+  @override
+  String get toolNew => 'حفظ جديد';
+
+  @override
+  String get toolNewDesc =>
+      'اختر السورة والمقدار، وقسّم الآيات إلى مقاطع مع الاستماع والتكرار.';
+
+  @override
+  String get toolReview => 'مراجعة المحفوظ';
+
+  @override
+  String get toolReviewDesc => 'مراجعة منتظمة لما حفظته وفق جدول ذكي.';
+
+  @override
+  String get toolTest => 'اختبر حفظي';
+
+  @override
+  String get toolTestDesc =>
+      'إكمال الآية أو المقطع، موضع عشوائي، الآية التالية، والمتشابهات.';
+
+  @override
+  String get toolLog => 'سجل الحفظ';
+
+  @override
+  String get toolLogDesc =>
+      'سجل جلساتك وأخطائك لتعرف المواضع التي تحتاج تثبيتًا.';
+
+  @override
+  String get toolPlan => 'خطة الحفظ';
+
+  @override
+  String get toolPlanDesc => 'خطط يومية وأسبوعية وشهرية بحسب وقتك.';
+
+  @override
+  String get toolReviewPlan => 'خطة المراجعة';
+
+  @override
+  String get toolReviewPlanDesc =>
+      'توزيع المراجعة على الأيام مع تذكير بالمواضع الضعيفة.';
+
+  @override
+  String get toolMutashabihat => 'المتشابهات';
+
+  @override
+  String get toolMutashabihatDesc => 'تمييز الآيات المتشابهة لفظًا واختبارها.';
+
+  @override
+  String get toolRecitation => 'التسميع الصوتي';
+
+  @override
+  String get toolRecitationDesc =>
+      'سجّل تلاوتك بإذنك وقارنها بالنص مع بيان مستوى الثقة.';
+
+  @override
+  String get toolCircles => 'حلقات التحفيظ';
+
+  @override
+  String get toolCirclesDesc =>
+      'المعلمون والطلاب، توزيع الحفظ، مواعيد التسميع، وتقارير الأداء.';
+
+  @override
+  String get sciencesSubtitle =>
+      'مركز علمي يجمع العلوم الشرعية من مصادرها المعتمدة';
+
+  @override
+  String get sciencesNote =>
+      'لن يُعرض أي حكم أو معلومة شرعية إلا موثقة ومعتمدة من مراجعين مختصين.';
+
+  @override
+  String get sciTopicsTitle => 'ما سيحتويه هذا القسم';
+
+  @override
+  String get sciContentNote =>
+      'يُضاف المحتوى من مصادر مرخّصة بعد المراجعة الشرعية، مع ذكر الكتاب والمؤلف والجزء والصفحة.';
+
+  @override
+  String get sciQuran => 'القرآن وعلومه';
+
+  @override
+  String get sciQuranDesc => 'التفسير وعلوم القرآن وأسباب النزول والقراءات.';
+
+  @override
+  String get sciQuranTopics =>
+      'التفسير · علوم القرآن · أسباب النزول · غريب القرآن · المتشابه اللفظي';
+
+  @override
+  String get sciHadith => 'الحديث وعلومه';
+
+  @override
+  String get sciHadithDesc =>
+      'كتب السنة مع التخريج ودرجة الحديث كما نقلها المحققون.';
+
+  @override
+  String get sciHadithTopics =>
+      'الصحيحان · السنن الأربعة · الموطأ · المسند · مصطلح الحديث · التخريج · الجرح والتعديل';
+
+  @override
+  String get sciFiqh => 'الفقه والأحكام';
+
+  @override
+  String get sciFiqhDesc =>
+      'المسائل في المذاهب الأربعة بتحرير الخلاف وأدلته ومراجعه.';
+
+  @override
+  String get sciFiqhTopics =>
+      'الطهارة · الصلاة · الزكاة · الصيام · الحج والعمرة · الأسرة · المعاملات · الأطعمة واللباس · الآداب';
+
+  @override
+  String get sciAqeedah => 'العقيدة';
+
+  @override
+  String get sciAqeedahDesc => 'أصول الإيمان من الكتب المعتمدة.';
+
+  @override
+  String get sciAqeedahTopics =>
+      'أركان الإيمان · التوحيد · الأسماء والصفات · النبوات · اليوم الآخر';
+
+  @override
+  String get sciUsul => 'أصول الفقه';
+
+  @override
+  String get sciUsulDesc => 'قواعد الاستنباط والقواعد الفقهية والمقاصد.';
+
+  @override
+  String get sciUsulTopics =>
+      'الأدلة الشرعية · دلالات الألفاظ · القواعد الفقهية · المقاصد الشرعية';
+
+  @override
+  String get sciSeerah => 'السيرة النبوية';
+
+  @override
+  String get sciSeerahDesc =>
+      'السيرة والشمائل والتاريخ الإسلامي من مصادر موثقة.';
+
+  @override
+  String get sciSeerahTopics =>
+      'السيرة · الشمائل · الغزوات · تاريخ الخلفاء · التاريخ الإسلامي';
+
+  @override
+  String get sciTajweed => 'التجويد';
+
+  @override
+  String get sciTajweedDesc =>
+      'أكاديمية تعليمية بالأمثلة والتمارين والتدريب الصوتي.';
+
+  @override
+  String get sciTajweedTopics =>
+      'النون الساكنة والتنوين · الميم الساكنة · المدود · مخارج الحروف · الصفات · التفخيم والترقيق · الوقف والابتداء';
+
+  @override
+  String get sciArabic => 'اللغة العربية';
+
+  @override
+  String get sciArabicDesc => 'النحو والصرف والبلاغة لفهم النصوص الشرعية.';
+
+  @override
+  String get sciArabicTopics => 'النحو · الصرف · البلاغة · غريب القرآن والحديث';
+
+  @override
+  String get sciLibrary => 'المكتبة العلمية';
+
+  @override
+  String get sciLibraryDesc => 'كتب مرخّصة مع البحث داخلها بالجزء والصفحة.';
+
+  @override
+  String get sciLibraryTopics =>
+      'كتب العقيدة والتفسير والحديث والفقه والسيرة واللغة · البحث داخل الكتب · بيانات المؤلف والمحقق والطبعة';
+
+  @override
+  String get assistantTagline =>
+      'مساعد علمي يجيب من المصادر المعتمدة، ويذكر الدليل والمرجع وحدود المعلومة.';
+
+  @override
+  String get assistantStatusTitle => 'قيد الإعداد';
+
+  @override
+  String get assistantStatusMessage =>
+      'المساعد غير متصل بأي نموذج ذكاء اصطناعي حاليًا، ولن يجيب قبل اكتمال البحث في المصادر وضوابط التوثيق (المرحلة 8).';
+
+  @override
+  String get assistantSuggestedTitle => 'أمثلة لما ستتمكن من سؤاله';
+
+  @override
+  String get suggestTafsir => 'تفسير آية من التفاسير المعتمدة';
+
+  @override
+  String get suggestHadith => 'تخريج حديث ودرجته';
+
+  @override
+  String get suggestFiqh => 'مسألة فقهية في المذاهب الأربعة';
+
+  @override
+  String get suggestTajweed => 'حكم تجويدي مع أمثلته';
+
+  @override
+  String get suggestLanguage => 'معنى كلمة من غريب القرآن';
+
+  @override
+  String get assistantAnatomyTitle => 'كيف ستبدو كل إجابة';
+
+  @override
+  String get anatomyAnswer => 'الجواب';
+
+  @override
+  String get anatomyAnswerDesc => 'شرح واضح مميَّز عن النصوص الأصلية.';
+
+  @override
+  String get anatomyQuotes => 'النصوص المستند إليها';
+
+  @override
+  String get anatomyQuotesDesc =>
+      'الآيات والأحاديث بنصها كما في قاعدة البيانات الموثقة.';
+
+  @override
+  String get anatomySources => 'المصادر والتوثيق';
+
+  @override
+  String get anatomySourcesDesc => 'اسم الكتاب والمؤلف والجزء والصفحة.';
+
+  @override
+  String get anatomyDisagreement => 'بيان الخلاف';
+
+  @override
+  String get anatomyDisagreementDesc => 'عرض الأقوال عند تعددها مع أدلتها.';
+
+  @override
+  String get anatomyConfidence => 'درجة الثقة وحدود المعلومة';
+
+  @override
+  String get anatomyConfidenceDesc => 'وتصريح واضح عند عدم كفاية المصادر.';
+
+  @override
+  String get anatomyReport => 'الإبلاغ عن خطأ';
+
+  @override
+  String get anatomyReportDesc => 'زر في كل إجابة يُحيلها إلى مراجعة المختصين.';
+
+  @override
+  String get assistantInputHint => 'سيتاح السؤال عند تفعيل المساعد';
+
+  @override
+  String get assistantSend => 'إرسال';
+
+  @override
+  String get assistantVoice => 'السؤال بالصوت — لاحقًا';
+
+  @override
+  String get assistantNotFatwa => 'إجابات المساعد للتعلم وليست فتوى.';
+
+  @override
+  String get adhkarTitle => 'مركز الأذكار';
+
+  @override
+  String get adhkarSubtitle => 'أذكار وأدعية مأثورة بمصادرها وتخريجها';
+
+  @override
+  String get adhkarNote =>
+      'لا يُعرض أي ذكر إلا بنصه المضبوط ومصدره وتخريجه بعد المراجعة الشرعية (المرحلة 6).';
+
+  @override
+  String get adhkarMorning => 'أذكار الصباح';
+
+  @override
+  String get adhkarEvening => 'أذكار المساء';
+
+  @override
+  String get adhkarSleep => 'أذكار النوم';
+
+  @override
+  String get adhkarWaking => 'أذكار الاستيقاظ';
+
+  @override
+  String get adhkarPrayer => 'أذكار الصلاة';
+
+  @override
+  String get adhkarRuqyah => 'الرقية الشرعية';
+
+  @override
+  String get adhkarQuranicDuas => 'أدعية من القرآن';
+
+  @override
+  String get adhkarPropheticDuas => 'الأدعية النبوية';
+
+  @override
+  String get adhkarCategoryEmptyTitle => 'لم يُضف متن هذا القسم بعد';
+
+  @override
+  String get adhkarCategoryEmptyBody =>
+      'تُضاف الأذكار من مصادرها الحديثية الموثقة بعد مراجعتها شرعيًا.';
+
+  @override
+  String get adhkarAnatomyTitle => 'ما سيعرضه كل ذكر';
+
+  @override
+  String get adhkarFields =>
+      'النص مضبوطًا بالشكل · المصدر · التخريج · درجة الحديث · عدد التكرار عند ثبوته · شرح الكلمات · الفضل بدليله · عداد التكرار';
+
+  @override
+  String get calendarTitle => 'الساعة والتقويم';
+
+  @override
+  String get clockFace => 'شكل الساعة';
+
+  @override
+  String get clockFaceDigital => 'رقمية';
+
+  @override
+  String get clockFaceAnalog => 'تناظرية';
+
+  @override
+  String get hijriMonthView => 'الشهر الهجري';
+
+  @override
+  String get gregorianMonthView => 'الشهر الميلادي';
+
+  @override
+  String get dateSettings => 'إعدادات التاريخ والوقت';
+
+  @override
+  String get qiblaTitle => 'بوصلة القبلة';
+
+  @override
+  String get compassTitle => 'البوصلة';
+
+  @override
+  String get qiblaAngle => 'زاوية القبلة';
+
+  @override
+  String get qiblaDistance => 'المسافة إلى الكعبة';
+
+  @override
+  String get qiblaAccuracy => 'دقة الاتجاه';
+
+  @override
+  String get qiblaNotActive =>
+      'لا يُحسب اتجاه القبلة في هذه النسخة. تُفعَّل الخدمة في المرحلة 9 بعد التحقق من الحساب باختبارات مرجعية، ولن يُعرض أي اتجاه قبل ذلك.';
+
+  @override
+  String get compassPreview => 'معاينة تصميم — غير مرتبطة بمستشعر الجهاز';
+
+  @override
+  String get compassNotActive =>
+      'تُفعَّل البوصلة الحية ودقة المستشعر ومعالجة التشويش في المرحلة 9.';
+
+  @override
+  String get calibrationTitle => 'معايرة البوصلة';
+
+  @override
+  String get calibrationBody =>
+      'عند التفعيل: أبعد الهاتف عن المعادن والمغناطيس، ثم حرّكه في الهواء على شكل الرقم 8 عدة مرات حتى تتحسن الدقة.';
+
+  @override
+  String get qiblaArrowLegend =>
+      'سهم القبلة يظهر فقط عند توفر موقع ومستشعر بدقة كافية.';
+
+  @override
+  String get northNote =>
+      'سيُميَّز الشمال الحقيقي عن المغناطيسي مع مراعاة الانحراف المغناطيسي.';
+
+  @override
+  String get dirNorth => 'ش';
+
+  @override
+  String get dirEast => 'ق';
+
+  @override
+  String get dirSouth => 'ج';
+
+  @override
+  String get dirWest => 'غ';
+
+  @override
+  String get settingsSectionClock => 'الساعة';
+
+  @override
+  String get settingsSectionHijri => 'التاريخ الهجري';
+
+  @override
+  String get settingsSectionNotifications => 'الإشعارات';
+
+  @override
+  String get settingsSectionPrivacy => 'الخصوصية';
+
+  @override
+  String get settingsSectionAbout => 'عن التطبيق';
+
+  @override
+  String get privacyTitle => 'الخصوصية';
+
+  @override
+  String get privacySubtitle => 'كيف نتعامل مع بياناتك';
+
+  @override
+  String get privacyCurrent =>
+      'في هذه النسخة: لا حساب، ولا اتصال بالإنترنت، ولا جمع لأي بيانات.';
+
+  @override
+  String get privacyLocalFirst =>
+      'بياناتك الشخصية تبقى على جهازك ما لم تفعّل المزامنة.';
+
+  @override
+  String get privacyConsent =>
+      'لا نستخدم الموقع أو الميكروفون أو الإشعارات إلا بإذنك الصريح، ويعمل التطبيق عند الرفض.';
+
+  @override
+  String get privacyNoAds =>
+      'لا إعلانات، ولا بيع أو مشاركة لبياناتك لأغراض تسويقية.';
+
+  @override
+  String get privacyDeletion =>
+      'ستتمكن من حذف حسابك وبياناتك من داخل التطبيق عند تفعيل الحسابات.';
+
+  @override
+  String get privacyPolicyNote =>
+      'تُنشر سياسة الخصوصية الرسمية برابط عام قبل إطلاق التطبيق.';
+
+  @override
+  String get aboutTitle => 'عن أثر';
+
+  @override
+  String aboutVersion(String version) {
+    return 'الإصدار $version';
+  }
+
+  @override
+  String get aboutDescription =>
+      'منصة إسلامية ذكية تجمع القرآن والسنة والعلم والعبادة، بمحتوى موثق وتصميم حديث.';
+
+  @override
+  String get aboutPrinciplesTitle => 'مبادئنا';
+
+  @override
+  String get principleQuran =>
+      'لا يُغيَّر حرف من النص القرآني، ويُتحقق منه آليًا مقابل مصدره.';
+
+  @override
+  String get principleSources => 'لا محتوى شرعي بلا مصدر موثق ومراجعة مختصين.';
+
+  @override
+  String get principleNotFatwa => 'إجابات المساعد للتعلم وليست فتوى.';
+
+  @override
+  String get principleNoRace => 'العبادة ليست سباقًا: لا منافسة ولا ضغط.';
+
+  @override
+  String get aboutSourcesTitle => 'مصادر المحتوى';
+
+  @override
+  String get aboutSourcesBody =>
+      'النص القرآني من مشروع Tanzil مع ذكر المصدر وفق ترخيصه، ويُضاف في المرحلة 4. تُذكر كل المصادر وتراخيصها هنا عند إضافتها.';
+
+  @override
+  String get aboutFonts =>
+      'الخطوط: Noto Sans Arabic وNoto Naskh Arabic بترخيص SIL Open Font License 1.1.';
+
+  @override
+  String get aboutLicenses => 'تراخيص البرمجيات والخطوط';
+
+  @override
+  String get myLibraryTitle => 'مكتبتي';
+
+  @override
+  String get myLibraryDesc =>
+      'الآيات والأحاديث والأذكار المفضلة والملاحظات والفوائد والأسئلة السابقة في مكان واحد، مع البحث والتصنيف والمزامنة.';
+
+  @override
+  String get journeysTitle => 'الرحلات';
+
+  @override
+  String get journeysDesc =>
+      'رحلات تعليمية وتعبدية مرنة: الحفظ، المراجعة، الصلاة، الفقه، الحديث، الأذكار، القراءة — بخطة تناسب وقتك ومستواك.';
+
+  @override
+  String get quranIndexTitle => 'فهرس المصحف';
 }

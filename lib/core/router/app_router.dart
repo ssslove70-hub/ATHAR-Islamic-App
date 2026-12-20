@@ -1,116 +1,134 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 
+import '../../features/adhkar/presentation/adhkar_screens.dart';
 import '../../features/assistant/presentation/assistant_screen.dart';
+import '../../features/clock/presentation/calendar_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
 import '../../features/memorization/presentation/memorization_screen.dart';
+import '../../features/more/presentation/more_screens.dart';
+import '../../features/prayer/presentation/prayer_screen.dart';
+import '../../features/qibla/presentation/qibla_screens.dart';
 import '../../features/quran/presentation/quran_screen.dart';
 import '../../features/sciences/presentation/sciences_screen.dart';
 import '../../features/settings/presentation/settings_screen.dart';
-import '../../l10n/generated/app_localizations.dart';
+import '../../features/splash/presentation/splash_screen.dart';
+import 'app_routes.dart';
+import 'app_shell.dart';
 
-abstract final class AppRoutes {
-  static const home = '/home';
-  static const quran = '/quran';
-  static const memorization = '/memorization';
-  static const sciences = '/sciences';
-  static const assistant = '/assistant';
-  static const settings = '/settings';
-}
+export 'app_routes.dart';
 
 final appRouterProvider = Provider<GoRouter>((ref) {
   final router = GoRouter(
-    initialLocation: AppRoutes.home,
+    initialLocation: AppRoutes.splash,
     routes: [
-      StatefulShellRoute.indexedStack(
+      GoRoute(
+        path: AppRoutes.splash,
+        pageBuilder: (context, state) =>
+            const NoTransitionPage(child: SplashScreen()),
+      ),
+      StatefulShellRoute(
         builder: (context, state, shell) => AppShell(navigationShell: shell),
+        navigatorContainerBuilder: (context, shell, children) =>
+            FadingBranchContainer(currentIndex: shell.currentIndex, children: children),
         branches: [
-          _branch(AppRoutes.home, const HomeScreen()),
-          _branch(AppRoutes.quran, const QuranScreen()),
-          _branch(AppRoutes.memorization, const MemorizationScreen()),
-          _branch(AppRoutes.sciences, const SciencesScreen()),
-          _branch(AppRoutes.assistant, const AssistantScreen()),
+          _branch(AppRoutes.home, (_) => const HomeScreen()),
+          _branch(AppRoutes.quran, (_) => const QuranScreen()),
+          _branch(
+            AppRoutes.memorization,
+            (_) => const MemorizationScreen(),
+            [
+              GoRoute(
+                path: 'tool/:id',
+                pageBuilder: (context, state) => _page(
+                  state,
+                  MemorizationToolScreen(toolId: state.pathParameters['id']!),
+                ),
+              ),
+            ],
+          ),
+          _branch(
+            AppRoutes.sciences,
+            (_) => const SciencesScreen(),
+            [
+              GoRoute(
+                path: 'section/:id',
+                pageBuilder: (context, state) => _page(
+                  state,
+                  ScienceSectionScreen(sectionId: state.pathParameters['id']!),
+                ),
+              ),
+            ],
+          ),
+          _branch(AppRoutes.assistant, (_) => const AssistantScreen()),
         ],
       ),
+      _route(AppRoutes.settings, (_) => const SettingsScreen()),
+      _route(AppRoutes.more, (_) => const MoreScreen()),
+      _route(AppRoutes.prayer, (_) => const PrayerScreen()),
       GoRoute(
-        path: AppRoutes.settings,
-        builder: (context, state) => const SettingsScreen(),
+        path: AppRoutes.adhkar,
+        pageBuilder: (context, state) => _page(state, const AdhkarScreen()),
+        routes: [
+          GoRoute(
+            path: ':id',
+            pageBuilder: (context, state) => _page(
+              state,
+              AdhkarCategoryScreen(categoryId: state.pathParameters['id']!),
+            ),
+          ),
+        ],
       ),
+      _route(AppRoutes.qibla, (_) => const QiblaScreen()),
+      _route(AppRoutes.compass, (_) => const CompassScreen()),
+      _route(AppRoutes.calendar, (_) => const CalendarScreen()),
+      _route(AppRoutes.myLibrary, (_) => const MyLibraryScreen()),
+      _route(AppRoutes.journeys, (_) => const JourneysScreen()),
+      _route(AppRoutes.about, (_) => const AboutScreen()),
+      _route(AppRoutes.privacy, (_) => const PrivacyScreen()),
     ],
   );
   ref.onDispose(router.dispose);
   return router;
 });
 
-StatefulShellBranch _branch(String path, Widget screen) => StatefulShellBranch(
-      routes: [GoRoute(path: path, builder: (context, state) => screen)],
-    );
-
-/// الإطار الرئيسي: الشريط السفلي للهواتف، والشريط الجانبي للأجهزة اللوحية.
-class AppShell extends StatelessWidget {
-  const AppShell({super.key, required this.navigationShell});
-
-  final StatefulNavigationShell navigationShell;
-
-  static const tabletBreakpoint = 600.0;
-
-  void _go(int index) => navigationShell.goBranch(
-        index,
-        initialLocation: index == navigationShell.currentIndex,
-      );
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final items = <(IconData, IconData, String)>[
-      (Icons.home_outlined, Icons.home, l10n.navHome),
-      (Icons.menu_book_outlined, Icons.menu_book, l10n.navQuran),
-      (Icons.auto_stories_outlined, Icons.auto_stories, l10n.navMemorization),
-      (Icons.school_outlined, Icons.school, l10n.navSciences),
-      (Icons.forum_outlined, Icons.forum, l10n.navAssistant),
-    ];
-    final isTablet = MediaQuery.sizeOf(context).width >= tabletBreakpoint;
-
-    if (isTablet) {
-      return Scaffold(
-        body: Row(
-          children: [
-            NavigationRail(
-              selectedIndex: navigationShell.currentIndex,
-              onDestinationSelected: _go,
-              labelType: NavigationRailLabelType.all,
-              destinations: [
-                for (final (icon, selected, label) in items)
-                  NavigationRailDestination(
-                    icon: Icon(icon),
-                    selectedIcon: Icon(selected),
-                    label: Text(label),
-                  ),
-              ],
-            ),
-            const VerticalDivider(width: 1),
-            Expanded(child: navigationShell),
-          ],
+StatefulShellBranch _branch(
+  String path,
+  Widget Function(GoRouterState) screen, [
+  List<RouteBase> routes = const [],
+]) =>
+    StatefulShellBranch(
+      routes: [
+        GoRoute(
+          path: path,
+          pageBuilder: (context, state) => NoTransitionPage(child: screen(state)),
+          routes: routes,
         ),
-      );
-    }
-
-    return Scaffold(
-      body: navigationShell,
-      bottomNavigationBar: NavigationBar(
-        key: const Key('bottom-nav'),
-        selectedIndex: navigationShell.currentIndex,
-        onDestinationSelected: _go,
-        destinations: [
-          for (final (icon, selected, label) in items)
-            NavigationDestination(
-              icon: Icon(icon),
-              selectedIcon: Icon(selected),
-              label: label,
-            ),
-        ],
-      ),
+      ],
     );
-  }
-}
+
+GoRoute _route(String path, Widget Function(GoRouterState) screen) => GoRoute(
+      path: path,
+      pageBuilder: (context, state) => _page(state, screen(state)),
+    );
+
+/// انتقال الصفحات: تلاشٍ مع انزلاق خفيف، ويُلغى عند تقليل الحركة.
+Page<void> _page(GoRouterState state, Widget child) => CustomTransitionPage<void>(
+      key: state.pageKey,
+      child: child,
+      transitionDuration: const Duration(milliseconds: 280),
+      reverseTransitionDuration: const Duration(milliseconds: 220),
+      transitionsBuilder: (context, animation, secondary, child) {
+        if (MediaQuery.maybeDisableAnimationsOf(context) ?? false) return child;
+        final curved = CurvedAnimation(parent: animation, curve: Curves.easeOutCubic);
+        return FadeTransition(
+          opacity: curved,
+          child: SlideTransition(
+            position: Tween(begin: const Offset(0, 0.04), end: Offset.zero)
+                .animate(curved),
+            child: child,
+          ),
+        );
+      },
+    );

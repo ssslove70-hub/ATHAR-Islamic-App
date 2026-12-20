@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- الشاشة الافتتاحية في Android 12 وما بعده (SplashScreen API): خلفية الهوية
+     (عاجي)، وأيقونة أثر على دائرة زمردية. النص (الاسم والعبارة) تعرضه
+     شاشة Flutter الافتتاحية التالية مباشرة بالخلفية نفسها. -->
+<resources>
+    <style name="LaunchTheme" parent="@android:style/Theme.Light.NoTitleBar">
+        <item name="android:windowSplashScreenBackground">@color/athar_background</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">@color/athar_emerald</item>
+        <item name="android:windowBackground">@color/athar_background</item>
+    </style>
+    <style name="NormalTheme" parent="@android:style/Theme.Light.NoTitleBar">
+        <item name="android:windowBackground">@color/athar_background</item>
+    </style>
+</resources>

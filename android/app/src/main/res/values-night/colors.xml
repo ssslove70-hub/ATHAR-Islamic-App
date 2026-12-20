@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ألوان هوية أثر (تطابق lib/core/theme/app_colors.dart؛ يتحقق منها test/core/android_resources_test.dart). -->
+<resources>
+    <color name="athar_emerald">#0F6B5C</color>
+    <color name="athar_navy">#14213D</color>
+    <color name="athar_ivory">#FAF7F0</color>
+    <!-- خلفية الشاشة الافتتاحية ونافذة التطبيق: كحلي في الوضع الداكن. -->
+    <color name="athar_background">#14213D</color>
+</resources>
