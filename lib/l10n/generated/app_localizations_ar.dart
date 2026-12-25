@@ -863,4 +863,126 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get quranIndexTitle => 'فهرس المصحف';
+
+  @override
+  String get researchTitle => 'البحث العلمي الموحّد';
+
+  @override
+  String get researchCardDesc =>
+      'افتح المواقع الرسمية للمكتبات والموسوعات الشرعية والمصادر الأكاديمية، وابحث فيها بعبارتك.';
+
+  @override
+  String get researchSubtitle =>
+      'اكتب عبارتك، ثم افتح الموقع الرسمي للمصدر الذي تختاره.';
+
+  @override
+  String get researchNoteTitle => 'بحث خارجي';
+
+  @override
+  String get researchNote =>
+      'يفتح أثر الصفحة الرسمية للمصدر في المتصفح، وقد تحتاج إلى لصق عبارة البحث داخل موقعه. لا يعرض أثر نتائج من هذه المصادر، ولا يحفظ عبارتك ولا يرسلها إلى أي جهة.';
+
+  @override
+  String get researchQueryLabel => 'عبارة البحث';
+
+  @override
+  String get researchQueryHint => 'اكتب الكلمة أو العبارة';
+
+  @override
+  String get researchClear => 'مسح العبارة';
+
+  @override
+  String get researchCopy => 'نسخ العبارة';
+
+  @override
+  String get researchCopied =>
+      'نُسخت العبارة. الصقها في خانة البحث داخل موقع المصدر.';
+
+  @override
+  String get researchOpen => 'فتح الموقع الرسمي';
+
+  @override
+  String researchOpenSemantics(String name) {
+    return 'فتح موقع $name في المتصفح';
+  }
+
+  @override
+  String get researchOpenFailed => 'تعذّر فتح الرابط.';
+
+  @override
+  String get researchCopyLink => 'نسخ الرابط';
+
+  @override
+  String get researchLinkCopied => 'نُسخ الرابط.';
+
+  @override
+  String get researchGroupSharia => 'مصادر شرعية وحديثية';
+
+  @override
+  String get researchGroupBooks => 'مكتبات الكتب والمخطوطات';
+
+  @override
+  String get researchGroupAcademic => 'مصادر بحثية وأكاديمية';
+
+  @override
+  String get researchModeExternal => 'بحث خارجي';
+
+  @override
+  String get researchStatusExternal => 'بحث خارجي فقط';
+
+  @override
+  String get researchStatusNeedsPermission => 'التكامل يحتاج إلى تصريح';
+
+  @override
+  String get researchStatusApiNotIntegrated => 'واجهة API لم تُدمج بعد';
+
+  @override
+  String get researchSrcDorar => 'الدرر السنية';
+
+  @override
+  String get researchSrcDorarDesc => 'موسوعات في الحديث والعلوم الشرعية.';
+
+  @override
+  String get researchSrcAlifta => 'جامع خادم الحرمين الشريفين للسنة النبوية';
+
+  @override
+  String get researchSrcAliftaDesc => 'جامع لمصادر السنة النبوية.';
+
+  @override
+  String get researchSrcShamela => 'المكتبة الشاملة';
+
+  @override
+  String get researchSrcShamelaDesc => 'مكتبة رقمية لكتب التراث الإسلامي.';
+
+  @override
+  String get researchSrcKetab => 'مكتبة الكتاب';
+
+  @override
+  String get researchSrcKetabDesc => 'مكتبة رقمية للكتب الإسلامية.';
+
+  @override
+  String get researchSrcWaqfeya => 'المكتبة الوقفية';
+
+  @override
+  String get researchSrcWaqfeyaDesc => 'مكتبة رقمية للكتب والمخطوطات.';
+
+  @override
+  String get researchSrcTurath => 'تراث';
+
+  @override
+  String get researchSrcTurathDesc => 'منصة لقراءة كتب التراث والبحث فيها.';
+
+  @override
+  String get researchSrcOpenalex => 'OpenAlex';
+
+  @override
+  String get researchSrcOpenalexDesc =>
+      'فهرس مفتوح للأبحاث والمنشورات العلمية.';
+
+  @override
+  String get researchSrcCrossref => 'Crossref';
+
+  @override
+  String get researchSrcCrossrefDesc =>
+      'بحث في البيانات الوصفية للمنشورات العلمية ومعرّفات DOI.';
 }

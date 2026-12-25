@@ -13,6 +13,7 @@ abstract final class AppRoutes {
   // داخل التبويبات.
   static String memorizationTool(String id) => '$memorization/tool/$id';
   static String scienceSection(String id) => '$sciences/section/$id';
+  static const researchSearch = '$sciences/research-search';
 
   // صفحات فوق الإطار.
   static const settings = '/settings';

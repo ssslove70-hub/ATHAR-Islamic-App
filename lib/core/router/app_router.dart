@@ -11,6 +11,7 @@ import '../../features/more/presentation/more_screens.dart';
 import '../../features/prayer/presentation/prayer_screen.dart';
 import '../../features/qibla/presentation/qibla_screens.dart';
 import '../../features/quran/presentation/quran_screen.dart';
+import '../../features/research_search/presentation/research_search_screen.dart';
 import '../../features/sciences/presentation/sciences_screen.dart';
 import '../../features/settings/presentation/settings_screen.dart';
 import '../../features/splash/presentation/splash_screen.dart';
@@ -52,6 +53,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             AppRoutes.sciences,
             (_) => const SciencesScreen(),
             [
+              GoRoute(
+                path: 'research-search',
+                pageBuilder: (context, state) => _page(state, const ResearchSearchScreen()),
+              ),
               GoRoute(
                 path: 'section/:id',
                 pageBuilder: (context, state) => _page(

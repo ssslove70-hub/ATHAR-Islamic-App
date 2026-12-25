@@ -1660,6 +1660,234 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'فهرس المصحف'**
   String get quranIndexTitle;
+
+  /// No description provided for @researchTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'البحث العلمي الموحّد'**
+  String get researchTitle;
+
+  /// No description provided for @researchCardDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'افتح المواقع الرسمية للمكتبات والموسوعات الشرعية والمصادر الأكاديمية، وابحث فيها بعبارتك.'**
+  String get researchCardDesc;
+
+  /// No description provided for @researchSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب عبارتك، ثم افتح الموقع الرسمي للمصدر الذي تختاره.'**
+  String get researchSubtitle;
+
+  /// No description provided for @researchNoteTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'بحث خارجي'**
+  String get researchNoteTitle;
+
+  /// No description provided for @researchNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'يفتح أثر الصفحة الرسمية للمصدر في المتصفح، وقد تحتاج إلى لصق عبارة البحث داخل موقعه. لا يعرض أثر نتائج من هذه المصادر، ولا يحفظ عبارتك ولا يرسلها إلى أي جهة.'**
+  String get researchNote;
+
+  /// No description provided for @researchQueryLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'عبارة البحث'**
+  String get researchQueryLabel;
+
+  /// No description provided for @researchQueryHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب الكلمة أو العبارة'**
+  String get researchQueryHint;
+
+  /// No description provided for @researchClear.
+  ///
+  /// In ar, this message translates to:
+  /// **'مسح العبارة'**
+  String get researchClear;
+
+  /// No description provided for @researchCopy.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسخ العبارة'**
+  String get researchCopy;
+
+  /// No description provided for @researchCopied.
+  ///
+  /// In ar, this message translates to:
+  /// **'نُسخت العبارة. الصقها في خانة البحث داخل موقع المصدر.'**
+  String get researchCopied;
+
+  /// No description provided for @researchOpen.
+  ///
+  /// In ar, this message translates to:
+  /// **'فتح الموقع الرسمي'**
+  String get researchOpen;
+
+  /// No description provided for @researchOpenSemantics.
+  ///
+  /// In ar, this message translates to:
+  /// **'فتح موقع {name} في المتصفح'**
+  String researchOpenSemantics(String name);
+
+  /// No description provided for @researchOpenFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر فتح الرابط.'**
+  String get researchOpenFailed;
+
+  /// No description provided for @researchCopyLink.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسخ الرابط'**
+  String get researchCopyLink;
+
+  /// No description provided for @researchLinkCopied.
+  ///
+  /// In ar, this message translates to:
+  /// **'نُسخ الرابط.'**
+  String get researchLinkCopied;
+
+  /// No description provided for @researchGroupSharia.
+  ///
+  /// In ar, this message translates to:
+  /// **'مصادر شرعية وحديثية'**
+  String get researchGroupSharia;
+
+  /// No description provided for @researchGroupBooks.
+  ///
+  /// In ar, this message translates to:
+  /// **'مكتبات الكتب والمخطوطات'**
+  String get researchGroupBooks;
+
+  /// No description provided for @researchGroupAcademic.
+  ///
+  /// In ar, this message translates to:
+  /// **'مصادر بحثية وأكاديمية'**
+  String get researchGroupAcademic;
+
+  /// No description provided for @researchModeExternal.
+  ///
+  /// In ar, this message translates to:
+  /// **'بحث خارجي'**
+  String get researchModeExternal;
+
+  /// No description provided for @researchStatusExternal.
+  ///
+  /// In ar, this message translates to:
+  /// **'بحث خارجي فقط'**
+  String get researchStatusExternal;
+
+  /// No description provided for @researchStatusNeedsPermission.
+  ///
+  /// In ar, this message translates to:
+  /// **'التكامل يحتاج إلى تصريح'**
+  String get researchStatusNeedsPermission;
+
+  /// No description provided for @researchStatusApiNotIntegrated.
+  ///
+  /// In ar, this message translates to:
+  /// **'واجهة API لم تُدمج بعد'**
+  String get researchStatusApiNotIntegrated;
+
+  /// No description provided for @researchSrcDorar.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدرر السنية'**
+  String get researchSrcDorar;
+
+  /// No description provided for @researchSrcDorarDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'موسوعات في الحديث والعلوم الشرعية.'**
+  String get researchSrcDorarDesc;
+
+  /// No description provided for @researchSrcAlifta.
+  ///
+  /// In ar, this message translates to:
+  /// **'جامع خادم الحرمين الشريفين للسنة النبوية'**
+  String get researchSrcAlifta;
+
+  /// No description provided for @researchSrcAliftaDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'جامع لمصادر السنة النبوية.'**
+  String get researchSrcAliftaDesc;
+
+  /// No description provided for @researchSrcShamela.
+  ///
+  /// In ar, this message translates to:
+  /// **'المكتبة الشاملة'**
+  String get researchSrcShamela;
+
+  /// No description provided for @researchSrcShamelaDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'مكتبة رقمية لكتب التراث الإسلامي.'**
+  String get researchSrcShamelaDesc;
+
+  /// No description provided for @researchSrcKetab.
+  ///
+  /// In ar, this message translates to:
+  /// **'مكتبة الكتاب'**
+  String get researchSrcKetab;
+
+  /// No description provided for @researchSrcKetabDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'مكتبة رقمية للكتب الإسلامية.'**
+  String get researchSrcKetabDesc;
+
+  /// No description provided for @researchSrcWaqfeya.
+  ///
+  /// In ar, this message translates to:
+  /// **'المكتبة الوقفية'**
+  String get researchSrcWaqfeya;
+
+  /// No description provided for @researchSrcWaqfeyaDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'مكتبة رقمية للكتب والمخطوطات.'**
+  String get researchSrcWaqfeyaDesc;
+
+  /// No description provided for @researchSrcTurath.
+  ///
+  /// In ar, this message translates to:
+  /// **'تراث'**
+  String get researchSrcTurath;
+
+  /// No description provided for @researchSrcTurathDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'منصة لقراءة كتب التراث والبحث فيها.'**
+  String get researchSrcTurathDesc;
+
+  /// No description provided for @researchSrcOpenalex.
+  ///
+  /// In ar, this message translates to:
+  /// **'OpenAlex'**
+  String get researchSrcOpenalex;
+
+  /// No description provided for @researchSrcOpenalexDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'فهرس مفتوح للأبحاث والمنشورات العلمية.'**
+  String get researchSrcOpenalexDesc;
+
+  /// No description provided for @researchSrcCrossref.
+  ///
+  /// In ar, this message translates to:
+  /// **'Crossref'**
+  String get researchSrcCrossref;
+
+  /// No description provided for @researchSrcCrossrefDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'بحث في البيانات الوصفية للمنشورات العلمية ومعرّفات DOI.'**
+  String get researchSrcCrossrefDesc;
 }
 
 class _AppLocalizationsDelegate

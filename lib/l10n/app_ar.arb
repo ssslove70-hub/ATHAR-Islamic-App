@@ -305,5 +305,50 @@
   "myLibraryDesc": "الآيات والأحاديث والأذكار المفضلة والملاحظات والفوائد والأسئلة السابقة في مكان واحد، مع البحث والتصنيف والمزامنة.",
   "journeysTitle": "الرحلات",
   "journeysDesc": "رحلات تعليمية وتعبدية مرنة: الحفظ، المراجعة، الصلاة، الفقه، الحديث، الأذكار، القراءة — بخطة تناسب وقتك ومستواك.",
-  "quranIndexTitle": "فهرس المصحف"
+  "quranIndexTitle": "فهرس المصحف",
+  "researchTitle": "البحث العلمي الموحّد",
+  "researchCardDesc": "افتح المواقع الرسمية للمكتبات والموسوعات الشرعية والمصادر الأكاديمية، وابحث فيها بعبارتك.",
+  "researchSubtitle": "اكتب عبارتك، ثم افتح الموقع الرسمي للمصدر الذي تختاره.",
+  "researchNoteTitle": "بحث خارجي",
+  "researchNote": "يفتح أثر الصفحة الرسمية للمصدر في المتصفح، وقد تحتاج إلى لصق عبارة البحث داخل موقعه. لا يعرض أثر نتائج من هذه المصادر، ولا يحفظ عبارتك ولا يرسلها إلى أي جهة.",
+  "researchQueryLabel": "عبارة البحث",
+  "researchQueryHint": "اكتب الكلمة أو العبارة",
+  "researchClear": "مسح العبارة",
+  "researchCopy": "نسخ العبارة",
+  "researchCopied": "نُسخت العبارة. الصقها في خانة البحث داخل موقع المصدر.",
+  "researchOpen": "فتح الموقع الرسمي",
+  "researchOpenSemantics": "فتح موقع {name} في المتصفح",
+  "@researchOpenSemantics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "researchOpenFailed": "تعذّر فتح الرابط.",
+  "researchCopyLink": "نسخ الرابط",
+  "researchLinkCopied": "نُسخ الرابط.",
+  "researchGroupSharia": "مصادر شرعية وحديثية",
+  "researchGroupBooks": "مكتبات الكتب والمخطوطات",
+  "researchGroupAcademic": "مصادر بحثية وأكاديمية",
+  "researchModeExternal": "بحث خارجي",
+  "researchStatusExternal": "بحث خارجي فقط",
+  "researchStatusNeedsPermission": "التكامل يحتاج إلى تصريح",
+  "researchStatusApiNotIntegrated": "واجهة API لم تُدمج بعد",
+  "researchSrcDorar": "الدرر السنية",
+  "researchSrcDorarDesc": "موسوعات في الحديث والعلوم الشرعية.",
+  "researchSrcAlifta": "جامع خادم الحرمين الشريفين للسنة النبوية",
+  "researchSrcAliftaDesc": "جامع لمصادر السنة النبوية.",
+  "researchSrcShamela": "المكتبة الشاملة",
+  "researchSrcShamelaDesc": "مكتبة رقمية لكتب التراث الإسلامي.",
+  "researchSrcKetab": "مكتبة الكتاب",
+  "researchSrcKetabDesc": "مكتبة رقمية للكتب الإسلامية.",
+  "researchSrcWaqfeya": "المكتبة الوقفية",
+  "researchSrcWaqfeyaDesc": "مكتبة رقمية للكتب والمخطوطات.",
+  "researchSrcTurath": "تراث",
+  "researchSrcTurathDesc": "منصة لقراءة كتب التراث والبحث فيها.",
+  "researchSrcOpenalex": "OpenAlex",
+  "researchSrcOpenalexDesc": "فهرس مفتوح للأبحاث والمنشورات العلمية.",
+  "researchSrcCrossref": "Crossref",
+  "researchSrcCrossrefDesc": "بحث في البيانات الوصفية للمنشورات العلمية ومعرّفات DOI."
 }
