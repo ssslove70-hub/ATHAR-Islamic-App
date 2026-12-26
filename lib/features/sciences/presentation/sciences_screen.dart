@@ -56,6 +56,17 @@ class SciencesScreen extends StatelessWidget {
             child: AtharStatusBanner(phase: '4–7', title: l10n.comingSoon, message: l10n.sciencesNote),
           ),
           const SizedBox(height: AtharSpacing.lg),
+          AtharFadeIn(
+            index: i++,
+            child: AtharFeatureCard(
+              key: const Key('science-research-search'),
+              icon: Icons.travel_explore_rounded,
+              title: l10n.researchTitle,
+              description: l10n.researchCardDesc,
+              onTap: () => context.go(AppRoutes.researchSearch),
+            ),
+          ),
+          const SizedBox(height: AtharSpacing.lg),
           LayoutBuilder(
             builder: (context, c) {
               final columns = c.maxWidth >= 560 ? 2 : 1;

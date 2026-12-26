@@ -884,4 +884,130 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get quranIndexTitle => 'Mushaf index';
+
+  @override
+  String get researchTitle => 'Unified research search';
+
+  @override
+  String get researchCardDesc =>
+      'Open the official sites of Islamic libraries, encyclopedias and academic sources, and search them with your phrase.';
+
+  @override
+  String get researchSubtitle =>
+      'Type your phrase, then open the official site of the source you choose.';
+
+  @override
+  String get researchNoteTitle => 'External search';
+
+  @override
+  String get researchNote =>
+      'ATHAR opens the source\'s official page in your browser; you may need to paste your search phrase on that site. ATHAR shows no results from these sources, and does not store or send your phrase anywhere.';
+
+  @override
+  String get researchQueryLabel => 'Search phrase';
+
+  @override
+  String get researchQueryHint => 'Type a word or phrase';
+
+  @override
+  String get researchClear => 'Clear phrase';
+
+  @override
+  String get researchCopy => 'Copy phrase';
+
+  @override
+  String get researchCopied =>
+      'Phrase copied. Paste it into the search box on the source\'s site.';
+
+  @override
+  String get researchOpen => 'Open official site';
+
+  @override
+  String researchOpenSemantics(String name) {
+    return 'Open the $name site in the browser';
+  }
+
+  @override
+  String get researchOpenFailed => 'Couldn\'t open the link.';
+
+  @override
+  String get researchCopyLink => 'Copy link';
+
+  @override
+  String get researchLinkCopied => 'Link copied.';
+
+  @override
+  String get researchGroupSharia => 'Sharia and hadith sources';
+
+  @override
+  String get researchGroupBooks => 'Book and manuscript libraries';
+
+  @override
+  String get researchGroupAcademic => 'Research and academic sources';
+
+  @override
+  String get researchModeExternal => 'External search';
+
+  @override
+  String get researchStatusExternal => 'External search only';
+
+  @override
+  String get researchStatusNeedsPermission => 'Integration needs permission';
+
+  @override
+  String get researchStatusApiNotIntegrated => 'API not integrated yet';
+
+  @override
+  String get researchSrcDorar => 'Dorar Al-Saniyyah';
+
+  @override
+  String get researchSrcDorarDesc =>
+      'Encyclopedias of hadith and Islamic sciences.';
+
+  @override
+  String get researchSrcAlifta =>
+      'Custodian of the Two Holy Mosques\' Sunnah Collection';
+
+  @override
+  String get researchSrcAliftaDesc => 'A collection of Sunnah sources.';
+
+  @override
+  String get researchSrcShamela => 'Al-Maktaba Al-Shamela';
+
+  @override
+  String get researchSrcShamelaDesc =>
+      'A digital library of classical Islamic books.';
+
+  @override
+  String get researchSrcKetab => 'Ketab Online';
+
+  @override
+  String get researchSrcKetabDesc => 'A digital library of Islamic books.';
+
+  @override
+  String get researchSrcWaqfeya => 'Al-Waqfeya Library';
+
+  @override
+  String get researchSrcWaqfeyaDesc =>
+      'A digital library of books and manuscripts.';
+
+  @override
+  String get researchSrcTurath => 'Turath';
+
+  @override
+  String get researchSrcTurathDesc =>
+      'A platform for reading and searching classical books.';
+
+  @override
+  String get researchSrcOpenalex => 'OpenAlex';
+
+  @override
+  String get researchSrcOpenalexDesc => 'An open index of scholarly works.';
+
+  @override
+  String get researchSrcCrossref => 'Crossref';
+
+  @override
+  String get researchSrcCrossrefDesc =>
+      'Search scholarly publication metadata and DOIs.';
 }

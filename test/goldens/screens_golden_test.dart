@@ -24,6 +24,7 @@ const _screens = <String, String>{
   'quran': AppRoutes.quran,
   'memorization': AppRoutes.memorization,
   'sciences': AppRoutes.sciences,
+  'research_search': AppRoutes.researchSearch,
   'assistant': AppRoutes.assistant,
   'calendar': AppRoutes.calendar,
 };
