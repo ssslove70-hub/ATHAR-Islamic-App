@@ -67,6 +67,8 @@ flutter:
     - assets/fonts/OFL-NotoSansArabic.txt
     - assets/fonts/OFL-NotoNaskhArabic.txt
     - assets/fonts/OFL-Amiri.txt
+    # ترخيص MIT لشيفرة adhan-js المنقولة (مواقيت الصلاة).
+    - assets/licenses/MIT-adhan-js.txt
 
   # خطوط عربية مضمّنة محليًا (SIL OFL 1.1) — انظر assets/fonts/README.md.
   fonts:
