@@ -41,6 +41,19 @@ enum PrayerRounding {
   up,
 }
 
+/// مستوى توثيق الطريقة في اختبارات المرجع، كما في
+/// test/fixtures/prayer/README.md. يُعرض للمستخدم بجانب الطريقة.
+enum ReferenceLevel {
+  /// جدول من الجهة الرسمية أو الجهة صاحبة الطريقة، يطابقه الحساب.
+  officialTable,
+
+  /// جدول من مصدر غير رسمي (صحيفة أو تطبيق أو حاسبة أخرى).
+  unofficialSource,
+
+  /// لا جدول مرجعي: الزوايا المنشورة فقط.
+  none,
+}
+
 /// طريقة حساب منشورة: زاويتا الفجر والعشاء أو فاصل العشاء، وتعديلات
 /// الجهة الرسمية. القيم من adhan-js (رخصة MIT)، وهي الزوايا المنشورة لكل جهة.
 ///
@@ -49,6 +62,7 @@ class CalculationMethod {
   const CalculationMethod._({
     required this.id,
     required this.fajrAngle,
+    required this.referenceLevel,
     this.ishaAngle = 0,
     this.ishaInterval = 0,
     this.maghribAngle = 0,
@@ -80,9 +94,13 @@ class CalculationMethod {
   /// حدود موسمية للفجر والعشاء بدل أجزاء الليل (لجنة رؤية الهلال).
   final bool seasonalTwilight;
 
+  /// مستوى توثيق الطريقة في اختبارات المرجع.
+  final ReferenceLevel referenceLevel;
+
   /// رابطة العالم الإسلامي.
   static const muslimWorldLeague = CalculationMethod._(
     id: 'muslim_world_league',
+    referenceLevel: ReferenceLevel.none,
     fajrAngle: 18,
     ishaAngle: 17,
     adjustments: PrayerAdjustments(dhuhr: 1),
@@ -91,6 +109,7 @@ class CalculationMethod {
   /// الهيئة المصرية العامة للمساحة.
   static const egyptian = CalculationMethod._(
     id: 'egyptian',
+    referenceLevel: ReferenceLevel.none,
     fajrAngle: 19.5,
     ishaAngle: 17.5,
     adjustments: PrayerAdjustments(dhuhr: 1),
@@ -99,6 +118,7 @@ class CalculationMethod {
   /// جامعة العلوم الإسلامية، كراتشي.
   static const karachi = CalculationMethod._(
     id: 'karachi',
+    referenceLevel: ReferenceLevel.none,
     fajrAngle: 18,
     ishaAngle: 18,
     adjustments: PrayerAdjustments(dhuhr: 1),
@@ -110,6 +130,7 @@ class CalculationMethod {
   /// يغطي أيام رمضان. يمكن للمستخدم ضبطها بتعديل العشاء.
   static const ummAlQura = CalculationMethod._(
     id: 'umm_al_qura',
+    referenceLevel: ReferenceLevel.officialTable,
     fajrAngle: 18.5,
     ishaInterval: 90,
   );
@@ -117,6 +138,7 @@ class CalculationMethod {
   /// الهيئة العامة للشؤون الإسلامية والأوقاف، الإمارات.
   static const dubai = CalculationMethod._(
     id: 'dubai',
+    referenceLevel: ReferenceLevel.officialTable,
     fajrAngle: 18.2,
     ishaAngle: 18.2,
     adjustments: PrayerAdjustments(sunrise: -3, dhuhr: 3, asr: 1, maghrib: 3),
@@ -125,6 +147,7 @@ class CalculationMethod {
   /// لجنة رؤية الهلال (Moonsighting Committee).
   static const moonsightingCommittee = CalculationMethod._(
     id: 'moonsighting_committee',
+    referenceLevel: ReferenceLevel.officialTable,
     fajrAngle: 18,
     ishaAngle: 18,
     adjustments: PrayerAdjustments(dhuhr: 5, maghrib: 3),
@@ -134,6 +157,7 @@ class CalculationMethod {
   /// الجمعية الإسلامية لأمريكا الشمالية (ISNA).
   static const northAmerica = CalculationMethod._(
     id: 'north_america',
+    referenceLevel: ReferenceLevel.none,
     fajrAngle: 15,
     ishaAngle: 15,
     adjustments: PrayerAdjustments(dhuhr: 1),
@@ -142,6 +166,7 @@ class CalculationMethod {
   /// وزارة الأوقاف، الكويت.
   static const kuwait = CalculationMethod._(
     id: 'kuwait',
+    referenceLevel: ReferenceLevel.unofficialSource,
     fajrAngle: 18,
     ishaAngle: 17.5,
   );
@@ -149,6 +174,7 @@ class CalculationMethod {
   /// وزارة الأوقاف، قطر: العشاء بعد المغرب بـ 90 دقيقة.
   static const qatar = CalculationMethod._(
     id: 'qatar',
+    referenceLevel: ReferenceLevel.officialTable,
     fajrAngle: 18,
     ishaInterval: 90,
   );
@@ -156,6 +182,7 @@ class CalculationMethod {
   /// مجلس الشؤون الإسلامية، سنغافورة.
   static const singapore = CalculationMethod._(
     id: 'singapore',
+    referenceLevel: ReferenceLevel.officialTable,
     fajrAngle: 20,
     ishaAngle: 18,
     adjustments: PrayerAdjustments(dhuhr: 1),
@@ -165,6 +192,7 @@ class CalculationMethod {
   /// رئاسة الشؤون الدينية، تركيا (Diyanet).
   static const turkey = CalculationMethod._(
     id: 'turkey',
+    referenceLevel: ReferenceLevel.unofficialSource,
     fajrAngle: 18,
     ishaAngle: 17,
     adjustments: PrayerAdjustments(sunrise: -7, dhuhr: 5, asr: 4, maghrib: 7),
@@ -173,6 +201,7 @@ class CalculationMethod {
   /// معهد الجيوفيزياء، جامعة طهران.
   static const tehran = CalculationMethod._(
     id: 'tehran',
+    referenceLevel: ReferenceLevel.unofficialSource,
     fajrAngle: 17.7,
     ishaAngle: 14,
     maghribAngle: 4.5,

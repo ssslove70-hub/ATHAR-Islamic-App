@@ -4,6 +4,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../clock/data/time_zone_service.dart';
 import '../../clock/domain/hijri_converter.dart';
+import '../../prayer/domain/calculation_method.dart';
+import '../../prayer/domain/high_latitude_rule.dart';
+import '../../prayer/domain/madhab.dart';
+import '../../prayer/domain/prayer_location.dart';
+import '../../prayer/domain/prayer_settings.dart';
+import '../../prayer/domain/prayer_times.dart';
 import '../domain/app_settings.dart';
 
 final settingsProvider =
@@ -59,4 +65,55 @@ class SettingsController extends Notifier<AppSettings> {
   /// لا واجهة لهذا الإعداد بعد، والحفظ المحلي في المرحلة 3.
   void setScholarlyFont(ScholarlyFont font) =>
       state = state.copyWith(scholarlyFont: font);
+
+  // ── مواقيت الصلاة (في الذاكرة؛ الحفظ الدائم في مرحلة لاحقة) ──
+
+  void _setPrayer(PrayerSettings prayer) =>
+      state = state.copyWith(prayer: prayer);
+
+  void setPrayerMethod(String id) {
+    if (CalculationMethod.byId(id) == null) {
+      throw ArgumentError.value(id, 'id', 'unknown calculation method');
+    }
+    _setPrayer(state.prayer.copyWith(methodId: id));
+  }
+
+  void setAsrMadhab(AsrMadhab madhab) =>
+      _setPrayer(state.prayer.copyWith(madhab: madhab));
+
+  /// null: القاعدة التلقائية الموصى بها.
+  void setHighLatitudeRule(HighLatitudeRule? rule) =>
+      _setPrayer(state.prayer.copyWith(highLatitudeRule: () => rule));
+
+  /// يُقيَّد بين ±[PrayerSettings.maxAdjustmentMinutes].
+  void setPrayerAdjustment(Prayer prayer, int minutes) {
+    const max = PrayerSettings.maxAdjustmentMinutes;
+    final clamped = minutes.clamp(-max, max);
+    _setPrayer(
+      state.prayer.copyWith(
+        adjustments: state.prayer.adjustments.withValue(prayer, clamped),
+      ),
+    );
+  }
+
+  /// يرمي ArgumentError عند قيم غير صالحة، فلا يتغير شيء.
+  void setPrayerLocation({
+    required double latitude,
+    required double longitude,
+    required String timeZoneId,
+    String? label,
+  }) {
+    final location = PrayerLocation(
+      latitude: latitude,
+      longitude: longitude,
+      timeZoneId: timeZoneId,
+      label: label,
+    );
+    _setPrayer(state.prayer.copyWith(location: () => location));
+  }
+
+  void clearPrayerLocation() =>
+      _setPrayer(state.prayer.copyWith(location: () => null));
+
+  void resetPrayerSettings() => _setPrayer(const PrayerSettings());
 }

@@ -82,7 +82,7 @@
   "prayerCardTitle": "مواقيت الصلاة",
   "prayerNext": "الصلاة القادمة",
   "prayerCountdown": "العد التنازلي",
-  "prayerNotActive": "ستُفعَّل مواقيت الصلاة في المرحلة 9 بعد التحقق من الحسابات باختبارات مرجعية موثوقة، ولا تُعرض أي أوقات قبل ذلك.",
+  "prayerNotActive": "لم تُعدّ مواقيت الصلاة بعد، فلا تُعرض أي أوقات.",
   "prayerFajr": "الفجر",
   "prayerSunrise": "الشروق",
   "prayerDhuhr": "الظهر",
@@ -350,5 +350,144 @@
   "researchSrcOpenalex": "OpenAlex",
   "researchSrcOpenalexDesc": "فهرس مفتوح للأبحاث والمنشورات العلمية.",
   "researchSrcCrossref": "Crossref",
-  "researchSrcCrossrefDesc": "بحث في البيانات الوصفية للمنشورات العلمية ومعرّفات DOI."
+  "researchSrcCrossrefDesc": "بحث في البيانات الوصفية للمنشورات العلمية ومعرّفات DOI.",
+  "prayerSetupTitle": "حدّد موقعك وطريقة الحساب",
+  "prayerSetupBody": "لا تُعرض الأوقات حتى تختار طريقة الحساب وتُدخل إحداثيات موقعك ومنطقته الزمنية.",
+  "prayerMissingMethod": "لم تُختر طريقة الحساب",
+  "prayerMissingLocation": "لم يُحدَّد الموقع",
+  "prayerOpenSettings": "إعداد المواقيت",
+  "prayerSettingsTitle": "إعدادات المواقيت",
+  "prayerUnavailableTitle": "تعذّر حساب المواقيت اليوم",
+  "prayerUnavailableBody": "لا يعطي الحساب أوقاتًا صالحة لهذا الموقع في هذا اليوم، مثلًا حين لا تغرب الشمس أو لا تشرق، أو حين تُخل التعديلات بترتيب الأوقات. لا تُعرض أوقات تقريبية.",
+  "prayerRemaining": "بعد {duration}",
+  "@prayerRemaining": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "prayerTomorrow": "غدًا",
+  "prayerCurrent": "الحالية",
+  "prayerNoNext": "لا وقت قادم محسوب",
+  "prayerNotSavedNote": "هذه الإعدادات في الذاكرة فقط، وتُفقد عند إغلاق التطبيق حتى يُضاف الحفظ.",
+  "prayerCoordinates": "{latitude}، {longitude}",
+  "@prayerCoordinates": {
+    "placeholders": {
+      "latitude": {
+        "type": "String"
+      },
+      "longitude": {
+        "type": "String"
+      }
+    }
+  },
+  "prayerTimeZoneValue": "المنطقة الزمنية: {zone}",
+  "@prayerTimeZoneValue": {
+    "placeholders": {
+      "zone": {
+        "type": "String"
+      }
+    }
+  },
+  "prayerRuleValue": "خطوط العرض العالية: {rule}",
+  "@prayerRuleValue": {
+    "placeholders": {
+      "rule": {
+        "type": "String"
+      }
+    }
+  },
+  "prayerRowSemantics": "{prayer}، {time}",
+  "@prayerRowSemantics": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "prayerNextSemantics": "الصلاة القادمة {prayer} الساعة {time}، {remaining}",
+  "@prayerNextSemantics": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "remaining": {
+        "type": "String"
+      }
+    }
+  },
+  "methodMuslimWorldLeague": "رابطة العالم الإسلامي",
+  "methodEgyptian": "الهيئة المصرية العامة للمساحة",
+  "methodKarachi": "جامعة العلوم الإسلامية، كراتشي",
+  "methodUmmAlQura": "أم القرى، مكة المكرمة",
+  "methodDubai": "الإمارات (الهيئة العامة للشؤون الإسلامية والأوقاف)",
+  "methodMoonsightingCommittee": "لجنة رؤية الهلال",
+  "methodNorthAmerica": "أمريكا الشمالية (ISNA)",
+  "methodKuwait": "الكويت",
+  "methodQatar": "قطر",
+  "methodSingapore": "سنغافورة",
+  "methodTurkey": "تركيا (رئاسة الشؤون الدينية)",
+  "methodTehran": "معهد الجيوفيزياء، جامعة طهران",
+  "prayerRefOfficial": "مطابقة في الاختبارات لجدول من الجهة الرسمية",
+  "prayerRefUnofficial": "مطابقة في الاختبارات لجدول من مصدر غير رسمي",
+  "prayerRefNone": "لا جدول مرجعي في الاختبارات: زوايا الطريقة المنشورة فقط",
+  "prayerUmmAlQuraRamadanNote": "العشاء بعد المغرب بـ 90 دقيقة. لا تُطبَّق تلقائيًا الـ 120 دقيقة في رمضان.",
+  "asrStandard": "الجمهور: ظل الشيء مثله",
+  "asrHanafi": "الحنفي: ظل الشيء مثلاه",
+  "prayerHighLatitude": "خطوط العرض العالية",
+  "prayerHighLatitudeHint": "تحدّ الفجر والعشاء حين تطول الليالي أو لا تبلغ الشمس زاويتيهما.",
+  "highLatitudeAuto": "تلقائي (موصى به)",
+  "highLatitudeMiddle": "نصف الليل",
+  "highLatitudeSeventh": "سُبع الليل",
+  "highLatitudeTwilight": "زاوية الشفق",
+  "prayerAdjustments": "تعديلات بالدقائق",
+  "prayerAdjustmentsHint": "من ‎-30 إلى +30 دقيقة لكل وقت.",
+  "prayerAdjustIncrease": "زيادة دقيقة إلى {prayer}",
+  "@prayerAdjustIncrease": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
+  "prayerAdjustDecrease": "إنقاص دقيقة من {prayer}",
+  "@prayerAdjustDecrease": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
+  "prayerAdjustValue": "{prayer}: {minutes} دقيقة",
+  "@prayerAdjustValue": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "locationLabelField": "اسم الموقع (اختياري)",
+  "locationLatitude": "خط العرض",
+  "locationLongitude": "خط الطول",
+  "locationLatitudeHint": "من ‎-90 إلى 90، والجنوب بالسالب",
+  "locationLongitudeHint": "من ‎-180 إلى 180، والغرب بالسالب",
+  "locationTimeZone": "المنطقة الزمنية للموقع",
+  "locationTimeZoneHint": "ابحث بالاسم، مثل Asia/Gaza",
+  "locationSave": "اعتماد الموقع",
+  "locationClear": "مسح الموقع",
+  "locationErrorLatitude": "أدخل رقمًا بين ‎-90 و90",
+  "locationErrorLongitude": "أدخل رقمًا بين ‎-180 و180",
+  "locationErrorTimeZone": "اختر منطقة زمنية من القائمة",
+  "locationAccuracyNote": "أدخل الإحداثيات بدقة: خطأ درجة واحدة في خط الطول يغيّر الأوقات نحو 4 دقائق.",
+  "prayerReset": "إعادة ضبط إعدادات المواقيت"
 }

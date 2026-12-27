@@ -27,6 +27,8 @@ const _screens = <String, String>{
   'research_search': AppRoutes.researchSearch,
   'assistant': AppRoutes.assistant,
   'calendar': AppRoutes.calendar,
+  // قبل الإعداد: حالة فارغة بلا أوقات. الحالة الجاهزة في prayer_golden_test.
+  'prayer': AppRoutes.prayer,
 };
 
 void main() {

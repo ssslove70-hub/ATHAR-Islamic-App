@@ -195,7 +195,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get prayerNotActive =>
-      'Prayer times will be enabled in Phase 9 after the calculations are verified against reliable reference tests. No times are shown before then.';
+      'Prayer times are not set up yet, so no times are shown.';
 
   @override
   String get prayerFajr => 'Fajr';
@@ -1010,4 +1010,216 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get researchSrcCrossrefDesc =>
       'Search scholarly publication metadata and DOIs.';
+
+  @override
+  String get prayerSetupTitle => 'Set your location and calculation method';
+
+  @override
+  String get prayerSetupBody =>
+      'No times are shown until you choose a calculation method and enter your location\'s coordinates and time zone.';
+
+  @override
+  String get prayerMissingMethod => 'No calculation method chosen';
+
+  @override
+  String get prayerMissingLocation => 'No location set';
+
+  @override
+  String get prayerOpenSettings => 'Set up prayer times';
+
+  @override
+  String get prayerSettingsTitle => 'Prayer time settings';
+
+  @override
+  String get prayerUnavailableTitle =>
+      'Prayer times can\'t be calculated today';
+
+  @override
+  String get prayerUnavailableBody =>
+      'The calculation gives no valid times for this location today, for example when the sun does not set or rise, or when adjustments break the order of the times. No approximate times are shown.';
+
+  @override
+  String prayerRemaining(String duration) {
+    return 'in $duration';
+  }
+
+  @override
+  String get prayerTomorrow => 'tomorrow';
+
+  @override
+  String get prayerCurrent => 'current';
+
+  @override
+  String get prayerNoNext => 'No upcoming time calculated';
+
+  @override
+  String get prayerNotSavedNote =>
+      'These settings are kept in memory only and are lost when the app closes, until saving is added.';
+
+  @override
+  String prayerCoordinates(String latitude, String longitude) {
+    return '$latitude, $longitude';
+  }
+
+  @override
+  String prayerTimeZoneValue(String zone) {
+    return 'Time zone: $zone';
+  }
+
+  @override
+  String prayerRuleValue(String rule) {
+    return 'High latitudes: $rule';
+  }
+
+  @override
+  String prayerRowSemantics(String prayer, String time) {
+    return '$prayer, $time';
+  }
+
+  @override
+  String prayerNextSemantics(String prayer, String time, String remaining) {
+    return 'Next prayer $prayer at $time, $remaining';
+  }
+
+  @override
+  String get methodMuslimWorldLeague => 'Muslim World League';
+
+  @override
+  String get methodEgyptian => 'Egyptian General Authority of Survey';
+
+  @override
+  String get methodKarachi => 'University of Islamic Sciences, Karachi';
+
+  @override
+  String get methodUmmAlQura => 'Umm al-Qura, Makkah';
+
+  @override
+  String get methodDubai =>
+      'UAE (General Authority of Islamic Affairs and Endowments)';
+
+  @override
+  String get methodMoonsightingCommittee => 'Moonsighting Committee';
+
+  @override
+  String get methodNorthAmerica => 'North America (ISNA)';
+
+  @override
+  String get methodKuwait => 'Kuwait';
+
+  @override
+  String get methodQatar => 'Qatar';
+
+  @override
+  String get methodSingapore => 'Singapore';
+
+  @override
+  String get methodTurkey => 'Turkey (Diyanet)';
+
+  @override
+  String get methodTehran => 'Institute of Geophysics, University of Tehran';
+
+  @override
+  String get prayerRefOfficial =>
+      'Matches a table from the official body in our tests';
+
+  @override
+  String get prayerRefUnofficial =>
+      'Matches a table from an unofficial source in our tests';
+
+  @override
+  String get prayerRefNone =>
+      'No reference table in our tests: the method\'s published angles only';
+
+  @override
+  String get prayerUmmAlQuraRamadanNote =>
+      'Isha is 90 minutes after Maghrib. The 120 minutes in Ramadan are not applied automatically.';
+
+  @override
+  String get asrStandard => 'Majority: shadow equals length';
+
+  @override
+  String get asrHanafi => 'Hanafi: shadow twice the length';
+
+  @override
+  String get prayerHighLatitude => 'High latitudes';
+
+  @override
+  String get prayerHighLatitudeHint =>
+      'Limits Fajr and Isha when nights are long or the sun does not reach their angles.';
+
+  @override
+  String get highLatitudeAuto => 'Automatic (recommended)';
+
+  @override
+  String get highLatitudeMiddle => 'Middle of the night';
+
+  @override
+  String get highLatitudeSeventh => 'Seventh of the night';
+
+  @override
+  String get highLatitudeTwilight => 'Twilight angle';
+
+  @override
+  String get prayerAdjustments => 'Adjustments in minutes';
+
+  @override
+  String get prayerAdjustmentsHint => 'From -30 to +30 minutes for each time.';
+
+  @override
+  String prayerAdjustIncrease(String prayer) {
+    return 'Add a minute to $prayer';
+  }
+
+  @override
+  String prayerAdjustDecrease(String prayer) {
+    return 'Subtract a minute from $prayer';
+  }
+
+  @override
+  String prayerAdjustValue(String prayer, String minutes) {
+    return '$prayer: $minutes minutes';
+  }
+
+  @override
+  String get locationLabelField => 'Location name (optional)';
+
+  @override
+  String get locationLatitude => 'Latitude';
+
+  @override
+  String get locationLongitude => 'Longitude';
+
+  @override
+  String get locationLatitudeHint => 'From -90 to 90, south is negative';
+
+  @override
+  String get locationLongitudeHint => 'From -180 to 180, west is negative';
+
+  @override
+  String get locationTimeZone => 'Location time zone';
+
+  @override
+  String get locationTimeZoneHint => 'Search by name, e.g. Asia/Gaza';
+
+  @override
+  String get locationSave => 'Use this location';
+
+  @override
+  String get locationClear => 'Clear location';
+
+  @override
+  String get locationErrorLatitude => 'Enter a number from -90 to 90';
+
+  @override
+  String get locationErrorLongitude => 'Enter a number from -180 to 180';
+
+  @override
+  String get locationErrorTimeZone => 'Choose a time zone from the list';
+
+  @override
+  String get locationAccuracyNote =>
+      'Enter the coordinates carefully: an error of one degree in longitude shifts the times by about 4 minutes.';
+
+  @override
+  String get prayerReset => 'Reset prayer time settings';
 }

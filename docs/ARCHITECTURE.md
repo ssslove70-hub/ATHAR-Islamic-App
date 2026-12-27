@@ -80,6 +80,13 @@ docs/
 - لم تُنقل معالجة الدائرة القطبية ولا ارتفاع الراصد عن الأفق: حيث لا تُحسب الأوقات يرجع الحساب `null`، ولا تُعرض أوقات تقريبية.
 - رخصة MIT: نصها في `assets/licenses/MIT-adhan-js.txt`، ويظهر في صفحة التراخيص داخل التطبيق (`lib/core/code_licenses.dart`).
 
+**إعدادات المواقيت وعرضها (P2 وP3):**
+- `PrayerSettings` و`PrayerLocation` في `lib/features/prayer/domain/`، وحقل `prayer` في `AppSettings`. يغيّرها `SettingsController` فقط، ويرفض القيم غير الصالحة بـ `ArgumentError` فلا تُخزَّن.
+- منطقة الموقع الزمنية جزء من `PrayerLocation`، مستقلة عن منطقة الساعة `AppSettings.timeZoneId`: يوم الصلاة المحلي وعرض الأوقات من منطقة الموقع، فلا يتغيران بتغيير منطقة الساعة.
+- `prayerViewProvider` (`lib/features/prayer/presentation/prayer_providers.dart`) يُرجع حالة مغلقة `PrayerView`: `PrayerNotConfigured` (لا أوقات)، أو `PrayerUnavailable` (رجع الحساب `null`)، أو `PrayerReady`. الواجهات تفرّع على الحالة بـ `switch`، فلا تُعرض أوقات بغير `PrayerReady`.
+- أوقات اليوم تُحسب مرة لكل (إعدادات، تاريخ محلي) عبر `prayerTimesForDateProvider`، والنبضة كل ثانية تعيد حساب المتبقي فقط.
+- لا تخزين دائم في هذه المرحلة: الإعدادات في الذاكرة، وتنبيه ظاهر بذلك في الشاشتين.
+
 ## 5. التنقل
 الملفات في `lib/core/router/`: المسارات في `app_router.dart`، وثوابتها في `app_routes.dart`، والإطار في `app_shell.dart`.
 

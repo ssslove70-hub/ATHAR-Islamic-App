@@ -31,11 +31,14 @@ void main() {
   setUpAll(TimeZoneService.ensureInitialized);
 
   group('الصدق في العرض (لا وظائف أو بيانات وهمية)', () {
-    testWidgets('شاشة الصلاة لا تعرض أي وقت صلاة', (tester) async {
+    testWidgets('شاشة الصلاة لا تعرض أي وقت صلاة قبل اختيار الطريقة والموقع',
+        (tester) async {
       await _open(tester, AppRoutes.prayer);
       expect(_texts(tester).where(_timeLike.hasMatch), isEmpty);
-      expect(find.text('--:--'), findsNWidgets(6));
-      expect(find.textContaining('المرحلة 9'), findsWidgets);
+      expect(find.text('حدّد موقعك وطريقة الحساب'), findsOneWidget);
+      expect(find.text('لم تُختر طريقة الحساب'), findsOneWidget);
+      expect(find.text('لم يُحدَّد الموقع'), findsOneWidget);
+      expect(find.byKey(const Key('prayer-open-settings')), findsOneWidget);
     });
 
     testWidgets('بطاقة الصلاة في الرئيسية بلا أوقات مخترعة', (tester) async {

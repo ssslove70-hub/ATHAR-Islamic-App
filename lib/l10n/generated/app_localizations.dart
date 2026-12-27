@@ -446,7 +446,7 @@ abstract class AppLocalizations {
   /// No description provided for @prayerNotActive.
   ///
   /// In ar, this message translates to:
-  /// **'ستُفعَّل مواقيت الصلاة في المرحلة 9 بعد التحقق من الحسابات باختبارات مرجعية موثوقة، ولا تُعرض أي أوقات قبل ذلك.'**
+  /// **'لم تُعدّ مواقيت الصلاة بعد، فلا تُعرض أي أوقات.'**
   String get prayerNotActive;
 
   /// No description provided for @prayerFajr.
@@ -1888,6 +1888,372 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'بحث في البيانات الوصفية للمنشورات العلمية ومعرّفات DOI.'**
   String get researchSrcCrossrefDesc;
+
+  /// No description provided for @prayerSetupTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'حدّد موقعك وطريقة الحساب'**
+  String get prayerSetupTitle;
+
+  /// No description provided for @prayerSetupBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا تُعرض الأوقات حتى تختار طريقة الحساب وتُدخل إحداثيات موقعك ومنطقته الزمنية.'**
+  String get prayerSetupBody;
+
+  /// No description provided for @prayerMissingMethod.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم تُختر طريقة الحساب'**
+  String get prayerMissingMethod;
+
+  /// No description provided for @prayerMissingLocation.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يُحدَّد الموقع'**
+  String get prayerMissingLocation;
+
+  /// No description provided for @prayerOpenSettings.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعداد المواقيت'**
+  String get prayerOpenSettings;
+
+  /// No description provided for @prayerSettingsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعدادات المواقيت'**
+  String get prayerSettingsTitle;
+
+  /// No description provided for @prayerUnavailableTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر حساب المواقيت اليوم'**
+  String get prayerUnavailableTitle;
+
+  /// No description provided for @prayerUnavailableBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يعطي الحساب أوقاتًا صالحة لهذا الموقع في هذا اليوم، مثلًا حين لا تغرب الشمس أو لا تشرق، أو حين تُخل التعديلات بترتيب الأوقات. لا تُعرض أوقات تقريبية.'**
+  String get prayerUnavailableBody;
+
+  /// No description provided for @prayerRemaining.
+  ///
+  /// In ar, this message translates to:
+  /// **'بعد {duration}'**
+  String prayerRemaining(String duration);
+
+  /// No description provided for @prayerTomorrow.
+  ///
+  /// In ar, this message translates to:
+  /// **'غدًا'**
+  String get prayerTomorrow;
+
+  /// No description provided for @prayerCurrent.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحالية'**
+  String get prayerCurrent;
+
+  /// No description provided for @prayerNoNext.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا وقت قادم محسوب'**
+  String get prayerNoNext;
+
+  /// No description provided for @prayerNotSavedNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذه الإعدادات في الذاكرة فقط، وتُفقد عند إغلاق التطبيق حتى يُضاف الحفظ.'**
+  String get prayerNotSavedNote;
+
+  /// No description provided for @prayerCoordinates.
+  ///
+  /// In ar, this message translates to:
+  /// **'{latitude}، {longitude}'**
+  String prayerCoordinates(String latitude, String longitude);
+
+  /// No description provided for @prayerTimeZoneValue.
+  ///
+  /// In ar, this message translates to:
+  /// **'المنطقة الزمنية: {zone}'**
+  String prayerTimeZoneValue(String zone);
+
+  /// No description provided for @prayerRuleValue.
+  ///
+  /// In ar, this message translates to:
+  /// **'خطوط العرض العالية: {rule}'**
+  String prayerRuleValue(String rule);
+
+  /// No description provided for @prayerRowSemantics.
+  ///
+  /// In ar, this message translates to:
+  /// **'{prayer}، {time}'**
+  String prayerRowSemantics(String prayer, String time);
+
+  /// No description provided for @prayerNextSemantics.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصلاة القادمة {prayer} الساعة {time}، {remaining}'**
+  String prayerNextSemantics(String prayer, String time, String remaining);
+
+  /// No description provided for @methodMuslimWorldLeague.
+  ///
+  /// In ar, this message translates to:
+  /// **'رابطة العالم الإسلامي'**
+  String get methodMuslimWorldLeague;
+
+  /// No description provided for @methodEgyptian.
+  ///
+  /// In ar, this message translates to:
+  /// **'الهيئة المصرية العامة للمساحة'**
+  String get methodEgyptian;
+
+  /// No description provided for @methodKarachi.
+  ///
+  /// In ar, this message translates to:
+  /// **'جامعة العلوم الإسلامية، كراتشي'**
+  String get methodKarachi;
+
+  /// No description provided for @methodUmmAlQura.
+  ///
+  /// In ar, this message translates to:
+  /// **'أم القرى، مكة المكرمة'**
+  String get methodUmmAlQura;
+
+  /// No description provided for @methodDubai.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإمارات (الهيئة العامة للشؤون الإسلامية والأوقاف)'**
+  String get methodDubai;
+
+  /// No description provided for @methodMoonsightingCommittee.
+  ///
+  /// In ar, this message translates to:
+  /// **'لجنة رؤية الهلال'**
+  String get methodMoonsightingCommittee;
+
+  /// No description provided for @methodNorthAmerica.
+  ///
+  /// In ar, this message translates to:
+  /// **'أمريكا الشمالية (ISNA)'**
+  String get methodNorthAmerica;
+
+  /// No description provided for @methodKuwait.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكويت'**
+  String get methodKuwait;
+
+  /// No description provided for @methodQatar.
+  ///
+  /// In ar, this message translates to:
+  /// **'قطر'**
+  String get methodQatar;
+
+  /// No description provided for @methodSingapore.
+  ///
+  /// In ar, this message translates to:
+  /// **'سنغافورة'**
+  String get methodSingapore;
+
+  /// No description provided for @methodTurkey.
+  ///
+  /// In ar, this message translates to:
+  /// **'تركيا (رئاسة الشؤون الدينية)'**
+  String get methodTurkey;
+
+  /// No description provided for @methodTehran.
+  ///
+  /// In ar, this message translates to:
+  /// **'معهد الجيوفيزياء، جامعة طهران'**
+  String get methodTehran;
+
+  /// No description provided for @prayerRefOfficial.
+  ///
+  /// In ar, this message translates to:
+  /// **'مطابقة في الاختبارات لجدول من الجهة الرسمية'**
+  String get prayerRefOfficial;
+
+  /// No description provided for @prayerRefUnofficial.
+  ///
+  /// In ar, this message translates to:
+  /// **'مطابقة في الاختبارات لجدول من مصدر غير رسمي'**
+  String get prayerRefUnofficial;
+
+  /// No description provided for @prayerRefNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا جدول مرجعي في الاختبارات: زوايا الطريقة المنشورة فقط'**
+  String get prayerRefNone;
+
+  /// No description provided for @prayerUmmAlQuraRamadanNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'العشاء بعد المغرب بـ 90 دقيقة. لا تُطبَّق تلقائيًا الـ 120 دقيقة في رمضان.'**
+  String get prayerUmmAlQuraRamadanNote;
+
+  /// No description provided for @asrStandard.
+  ///
+  /// In ar, this message translates to:
+  /// **'الجمهور: ظل الشيء مثله'**
+  String get asrStandard;
+
+  /// No description provided for @asrHanafi.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحنفي: ظل الشيء مثلاه'**
+  String get asrHanafi;
+
+  /// No description provided for @prayerHighLatitude.
+  ///
+  /// In ar, this message translates to:
+  /// **'خطوط العرض العالية'**
+  String get prayerHighLatitude;
+
+  /// No description provided for @prayerHighLatitudeHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحدّ الفجر والعشاء حين تطول الليالي أو لا تبلغ الشمس زاويتيهما.'**
+  String get prayerHighLatitudeHint;
+
+  /// No description provided for @highLatitudeAuto.
+  ///
+  /// In ar, this message translates to:
+  /// **'تلقائي (موصى به)'**
+  String get highLatitudeAuto;
+
+  /// No description provided for @highLatitudeMiddle.
+  ///
+  /// In ar, this message translates to:
+  /// **'نصف الليل'**
+  String get highLatitudeMiddle;
+
+  /// No description provided for @highLatitudeSeventh.
+  ///
+  /// In ar, this message translates to:
+  /// **'سُبع الليل'**
+  String get highLatitudeSeventh;
+
+  /// No description provided for @highLatitudeTwilight.
+  ///
+  /// In ar, this message translates to:
+  /// **'زاوية الشفق'**
+  String get highLatitudeTwilight;
+
+  /// No description provided for @prayerAdjustments.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديلات بالدقائق'**
+  String get prayerAdjustments;
+
+  /// No description provided for @prayerAdjustmentsHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'من ‎-30 إلى +30 دقيقة لكل وقت.'**
+  String get prayerAdjustmentsHint;
+
+  /// No description provided for @prayerAdjustIncrease.
+  ///
+  /// In ar, this message translates to:
+  /// **'زيادة دقيقة إلى {prayer}'**
+  String prayerAdjustIncrease(String prayer);
+
+  /// No description provided for @prayerAdjustDecrease.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنقاص دقيقة من {prayer}'**
+  String prayerAdjustDecrease(String prayer);
+
+  /// No description provided for @prayerAdjustValue.
+  ///
+  /// In ar, this message translates to:
+  /// **'{prayer}: {minutes} دقيقة'**
+  String prayerAdjustValue(String prayer, String minutes);
+
+  /// No description provided for @locationLabelField.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم الموقع (اختياري)'**
+  String get locationLabelField;
+
+  /// No description provided for @locationLatitude.
+  ///
+  /// In ar, this message translates to:
+  /// **'خط العرض'**
+  String get locationLatitude;
+
+  /// No description provided for @locationLongitude.
+  ///
+  /// In ar, this message translates to:
+  /// **'خط الطول'**
+  String get locationLongitude;
+
+  /// No description provided for @locationLatitudeHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'من ‎-90 إلى 90، والجنوب بالسالب'**
+  String get locationLatitudeHint;
+
+  /// No description provided for @locationLongitudeHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'من ‎-180 إلى 180، والغرب بالسالب'**
+  String get locationLongitudeHint;
+
+  /// No description provided for @locationTimeZone.
+  ///
+  /// In ar, this message translates to:
+  /// **'المنطقة الزمنية للموقع'**
+  String get locationTimeZone;
+
+  /// No description provided for @locationTimeZoneHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث بالاسم، مثل Asia/Gaza'**
+  String get locationTimeZoneHint;
+
+  /// No description provided for @locationSave.
+  ///
+  /// In ar, this message translates to:
+  /// **'اعتماد الموقع'**
+  String get locationSave;
+
+  /// No description provided for @locationClear.
+  ///
+  /// In ar, this message translates to:
+  /// **'مسح الموقع'**
+  String get locationClear;
+
+  /// No description provided for @locationErrorLatitude.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل رقمًا بين ‎-90 و90'**
+  String get locationErrorLatitude;
+
+  /// No description provided for @locationErrorLongitude.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل رقمًا بين ‎-180 و180'**
+  String get locationErrorLongitude;
+
+  /// No description provided for @locationErrorTimeZone.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر منطقة زمنية من القائمة'**
+  String get locationErrorTimeZone;
+
+  /// No description provided for @locationAccuracyNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل الإحداثيات بدقة: خطأ درجة واحدة في خط الطول يغيّر الأوقات نحو 4 دقائق.'**
+  String get locationAccuracyNote;
+
+  /// No description provided for @prayerReset.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة ضبط إعدادات المواقيت'**
+  String get prayerReset;
 }
 
 class _AppLocalizationsDelegate

@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/app_typography.dart';
 import '../../clock/data/time_zone_service.dart';
+import '../../prayer/domain/prayer_settings.dart';
 
 /// شكل الساعة في شاشة الساعة والتقويم.
 enum ClockFace { digital, analog }
@@ -20,6 +21,7 @@ class AppSettings {
     this.hijriAdjustmentDays = 0,
     this.fontScale = 1.0,
     this.scholarlyFont = ScholarlyFont.amiri,
+    this.prayer = const PrayerSettings(),
   });
 
   final String languageCode;
@@ -42,6 +44,9 @@ class AppSettings {
   /// لخط المصحف: يبقى خطًا عثمانيًا متخصصًا ثابتًا.
   final ScholarlyFont scholarlyFont;
 
+  /// إعدادات مواقيت الصلاة. منطقتها الزمنية في موقعها، لا [timeZoneId].
+  final PrayerSettings prayer;
+
   static const minFontScale = 1.0;
   static const maxFontScale = 2.0;
 
@@ -56,6 +61,7 @@ class AppSettings {
     int? hijriAdjustmentDays,
     double? fontScale,
     ScholarlyFont? scholarlyFont,
+    PrayerSettings? prayer,
   }) {
     return AppSettings(
       languageCode: languageCode ?? this.languageCode,
@@ -68,6 +74,7 @@ class AppSettings {
       hijriAdjustmentDays: hijriAdjustmentDays ?? this.hijriAdjustmentDays,
       fontScale: fontScale ?? this.fontScale,
       scholarlyFont: scholarlyFont ?? this.scholarlyFont,
+      prayer: prayer ?? this.prayer,
     );
   }
 }
