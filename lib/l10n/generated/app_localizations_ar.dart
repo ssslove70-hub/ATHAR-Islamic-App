@@ -297,7 +297,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get quranStatusMessage =>
-      'الواجهة جاهزة للتطوير؛ يُضاف النص القرآني الموثق (Tanzil) والتصفح والبحث في المرحلة 4.';
+      'نص المصحف من Tanzil مضمّن ومحقق البصمة (114 سورة، 6236 آية). عرض الآيات ينتظر اعتماد خط عثماني متخصص، ثم التصفح والبحث في المرحلة 4.';
 
   @override
   String get quranTabSurahs => 'السور';
@@ -1352,4 +1352,176 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get prayerReset => 'إعادة ضبط إعدادات المواقيت';
+
+  @override
+  String get quranMeccan => 'مكية';
+
+  @override
+  String get quranMedinan => 'مدنية';
+
+  @override
+  String quranSurahMeta(String place, String count) {
+    return '$place · عدد الآيات: $count';
+  }
+
+  @override
+  String quranSurahSemantics(
+    String number,
+    String name,
+    String place,
+    String count,
+  ) {
+    return 'سورة $name، رقم $number، $place، عدد الآيات: $count';
+  }
+
+  @override
+  String get quranTextAwaitsFont =>
+      'الفهرس من بيانات Tanzil. فتح السورة وعرض آياتها ينتظر اعتماد خط عثماني متخصص، فلا يُعرض النص القرآني بخط غير متخصص.';
+
+  @override
+  String get quranSourceAttribution =>
+      'نص القرآن الكريم وبياناته من مشروع Tanzil (tanzil.net)، الإصدار 1.1، برخصة CC BY 3.0، دون أي تعديل.';
+
+  @override
+  String get quranOpenTanzil => 'افتح tanzil.net';
+
+  @override
+  String get quranLoadFailedTitle => 'تعذّر تحميل نص المصحف';
+
+  @override
+  String get quranLoadFailedBody =>
+      'الملف لا يطابق المصدر الموثق أو تعذّرت قراءته، فلا يُعرض منه شيء.';
+
+  @override
+  String quranAyahIdentity(String surah, String ayah) {
+    return 'سورة $surah، الآية $ayah';
+  }
+
+  @override
+  String quranAyahOf(String ayah, String count) {
+    return 'الآية $ayah من $count';
+  }
+
+  @override
+  String get quranPrevAyah => 'الآية السابقة';
+
+  @override
+  String get quranNextAyah => 'الآية التالية';
+
+  @override
+  String get quranChooseAyah => 'اختر الآية';
+
+  @override
+  String get quranAyahTextAwaitsFont =>
+      'نص هذه الآية مضمّن ومتحقق من بصمته، ويظهر هنا حين يُعتمد خط المصحف العثماني.';
+
+  @override
+  String get quranSurahNotFound => 'السورة غير موجودة';
+
+  @override
+  String get quranSurahNotFoundBody => 'رقم السورة في الرابط خارج 1–114.';
+
+  @override
+  String get quranContinueTitle => 'متابعة القراءة';
+
+  @override
+  String quranContinueBody(String surah, String ayah) {
+    return 'سورة $surah، الآية $ayah — آخر موضع في هذه الجلسة، ولا يُحفظ بعد إغلاق التطبيق بعد.';
+  }
+
+  @override
+  String tafsirTitle(String ref) {
+    return 'التفسير المختصر للآية $ref';
+  }
+
+  @override
+  String get tafsirSourceName => 'المختصر في تفسير القرآن الكريم';
+
+  @override
+  String get tafsirPublisher => 'إصدار مركز تفسير للدراسات القرآنية';
+
+  @override
+  String get tafsirNotBundled =>
+      'لم يثبت بعد ترخيص يسمح بتضمين نص هذا التفسير في التطبيق، فلا يُعرض منه شيء هنا. يمكنك الرجوع إلى تفسير الآية في الموقع الرسمي للمركز.';
+
+  @override
+  String get tafsirOpenOfficial => 'افتح الموقع الرسمي';
+
+  @override
+  String get recitationTitle => 'الاستماع';
+
+  @override
+  String get recitationUnavailable =>
+      'المشغل جاهز، لكن التلاوات غير متاحة بعد: لم يثبت مصدر تسجيلات يسمح باستخدامها داخل التطبيق.';
+
+  @override
+  String get recitationMurattal => 'مرتل';
+
+  @override
+  String get recitationMujawwad => 'مجود';
+
+  @override
+  String get recitationMuallim => 'معلم';
+
+  @override
+  String recitationSource(String riwaya, String style, String source) {
+    return '$riwaya · $style · المصدر: $source';
+  }
+
+  @override
+  String get recitationSurahUnavailable =>
+      'هذه السورة غير متاحة بصوت هذا القارئ في المصدر.';
+
+  @override
+  String get recitationAyahRepeat => 'تكرار الآية';
+
+  @override
+  String get recitationRangeRepeat => 'تكرار المقطع';
+
+  @override
+  String get recitationPlayAyah => 'استمع للآية';
+
+  @override
+  String get recitationPlayFromHere => 'من هذه الآية إلى آخر السورة';
+
+  @override
+  String recitationNowPlaying(String ref) {
+    return 'تُتلى الآن: الآية $ref';
+  }
+
+  @override
+  String get recitationLoadFailed => 'تعذّر تحميل التسجيل.';
+
+  @override
+  String get recitationInterrupted => 'انقطع التشغيل.';
+
+  @override
+  String get recitationRetry => 'إعادة المحاولة';
+
+  @override
+  String get recitationPause => 'إيقاف مؤقت';
+
+  @override
+  String get recitationResume => 'متابعة';
+
+  @override
+  String get recitationStop => 'إيقاف';
+
+  @override
+  String get recitationPlaySurah => 'السورة كاملة';
+
+  @override
+  String recitationNowPlayingSurah(String surah) {
+    return 'تُتلى الآن: السورة $surah كاملة، دون تحديد الآية (لا توقيتات موثقة لها)';
+  }
+
+  @override
+  String get recitationTimingsUnavailable =>
+      'تعذّر جلب توقيتات الآيات من المصدر، فلا يمكن البدء من آية أو تكرارها الآن. يمكنك تشغيل السورة كاملة أو إعادة المحاولة.';
+
+  @override
+  String get recitationOpenSource => 'صفحة القارئ في المصدر';
+
+  @override
+  String get recitationVolume => 'مستوى الصوت';
 }

@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'app.dart';
 import 'core/code_licenses.dart';
+import 'core/content_licenses.dart';
 import 'core/database/athar_database.dart';
 import 'core/database/database_provider.dart';
 import 'core/font_licenses.dart';
@@ -14,6 +15,7 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   TimeZoneService.ensureInitialized();
   registerFontLicenses();
+  registerContentLicenses();
   registerCodeLicenses();
 
   // قاعدة الجهاز تُفتح مرة واحدة وتُشارك مع كل المزودات.

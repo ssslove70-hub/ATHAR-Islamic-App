@@ -115,7 +115,7 @@
   "todayEmptyBody": "هنا سيظهر وردك القرآني ومهام الحفظ والأذكار من خططك عند بنائها.",
   "quranSubtitle": "المصحف الشريف بالرسم العثماني من مصدر موثق",
   "quranSearchHint": "ابحث في القرآن الكريم",
-  "quranStatusMessage": "الواجهة جاهزة للتطوير؛ يُضاف النص القرآني الموثق (Tanzil) والتصفح والبحث في المرحلة 4.",
+  "quranStatusMessage": "نص المصحف من Tanzil مضمّن ومحقق البصمة (114 سورة، 6236 آية). عرض الآيات ينتظر اعتماد خط عثماني متخصص، ثم التصفح والبحث في المرحلة 4.",
   "quranTabSurahs": "السور",
   "quranTabJuz": "الأجزاء",
   "quranTabHizb": "الأحزاب",
@@ -557,5 +557,142 @@
   "locationErrorLongitude": "أدخل رقمًا بين ‎-180 و180",
   "locationErrorTimeZone": "اختر منطقة زمنية من القائمة",
   "locationAccuracyNote": "أدخل الإحداثيات بدقة: خطأ درجة واحدة في خط الطول يغيّر الأوقات نحو 4 دقائق.",
-  "prayerReset": "إعادة ضبط إعدادات المواقيت"
+  "prayerReset": "إعادة ضبط إعدادات المواقيت",
+  "quranMeccan": "مكية",
+  "quranMedinan": "مدنية",
+  "quranSurahMeta": "{place} · عدد الآيات: {count}",
+  "@quranSurahMeta": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "quranSurahSemantics": "سورة {name}، رقم {number}، {place}، عدد الآيات: {count}",
+  "@quranSurahSemantics": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "quranTextAwaitsFont": "الفهرس من بيانات Tanzil. فتح السورة وعرض آياتها ينتظر اعتماد خط عثماني متخصص، فلا يُعرض النص القرآني بخط غير متخصص.",
+  "quranSourceAttribution": "نص القرآن الكريم وبياناته من مشروع Tanzil (tanzil.net)، الإصدار 1.1، برخصة CC BY 3.0، دون أي تعديل.",
+  "quranOpenTanzil": "افتح tanzil.net",
+  "quranLoadFailedTitle": "تعذّر تحميل نص المصحف",
+  "quranLoadFailedBody": "الملف لا يطابق المصدر الموثق أو تعذّرت قراءته، فلا يُعرض منه شيء.",
+  "quranAyahIdentity": "سورة {surah}، الآية {ayah}",
+  "@quranAyahIdentity": {
+    "placeholders": {
+      "surah": {
+        "type": "String"
+      },
+      "ayah": {
+        "type": "String"
+      }
+    }
+  },
+  "quranAyahOf": "الآية {ayah} من {count}",
+  "@quranAyahOf": {
+    "placeholders": {
+      "ayah": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "quranPrevAyah": "الآية السابقة",
+  "quranNextAyah": "الآية التالية",
+  "quranChooseAyah": "اختر الآية",
+  "quranAyahTextAwaitsFont": "نص هذه الآية مضمّن ومتحقق من بصمته، ويظهر هنا حين يُعتمد خط المصحف العثماني.",
+  "quranSurahNotFound": "السورة غير موجودة",
+  "quranSurahNotFoundBody": "رقم السورة في الرابط خارج 1–114.",
+  "quranContinueTitle": "متابعة القراءة",
+  "quranContinueBody": "سورة {surah}، الآية {ayah} — آخر موضع في هذه الجلسة، ولا يُحفظ بعد إغلاق التطبيق بعد.",
+  "@quranContinueBody": {
+    "placeholders": {
+      "surah": {
+        "type": "String"
+      },
+      "ayah": {
+        "type": "String"
+      }
+    }
+  },
+  "tafsirTitle": "التفسير المختصر للآية {ref}",
+  "@tafsirTitle": {
+    "placeholders": {
+      "ref": {
+        "type": "String"
+      }
+    }
+  },
+  "tafsirSourceName": "المختصر في تفسير القرآن الكريم",
+  "tafsirPublisher": "إصدار مركز تفسير للدراسات القرآنية",
+  "tafsirNotBundled": "لم يثبت بعد ترخيص يسمح بتضمين نص هذا التفسير في التطبيق، فلا يُعرض منه شيء هنا. يمكنك الرجوع إلى تفسير الآية في الموقع الرسمي للمركز.",
+  "tafsirOpenOfficial": "افتح الموقع الرسمي",
+  "recitationTitle": "الاستماع",
+  "recitationUnavailable": "المشغل جاهز، لكن التلاوات غير متاحة بعد: لم يثبت مصدر تسجيلات يسمح باستخدامها داخل التطبيق.",
+  "recitationMurattal": "مرتل",
+  "recitationMujawwad": "مجود",
+  "recitationMuallim": "معلم",
+  "recitationSource": "{riwaya} · {style} · المصدر: {source}",
+  "@recitationSource": {
+    "placeholders": {
+      "riwaya": {
+        "type": "String"
+      },
+      "style": {
+        "type": "String"
+      },
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "recitationSurahUnavailable": "هذه السورة غير متاحة بصوت هذا القارئ في المصدر.",
+  "recitationAyahRepeat": "تكرار الآية",
+  "recitationRangeRepeat": "تكرار المقطع",
+  "recitationPlayAyah": "استمع للآية",
+  "recitationPlayFromHere": "من هذه الآية إلى آخر السورة",
+  "recitationNowPlaying": "تُتلى الآن: الآية {ref}",
+  "@recitationNowPlaying": {
+    "placeholders": {
+      "ref": {
+        "type": "String"
+      }
+    }
+  },
+  "recitationLoadFailed": "تعذّر تحميل التسجيل.",
+  "recitationInterrupted": "انقطع التشغيل.",
+  "recitationRetry": "إعادة المحاولة",
+  "recitationPause": "إيقاف مؤقت",
+  "recitationResume": "متابعة",
+  "recitationStop": "إيقاف",
+  "recitationPlaySurah": "السورة كاملة",
+  "recitationNowPlayingSurah": "تُتلى الآن: السورة {surah} كاملة، دون تحديد الآية (لا توقيتات موثقة لها)",
+  "@recitationNowPlayingSurah": {
+    "placeholders": {
+      "surah": {
+        "type": "String"
+      }
+    }
+  },
+  "recitationTimingsUnavailable": "تعذّر جلب توقيتات الآيات من المصدر، فلا يمكن البدء من آية أو تكرارها الآن. يمكنك تشغيل السورة كاملة أو إعادة المحاولة.",
+  "recitationOpenSource": "صفحة القارئ في المصدر",
+  "recitationVolume": "مستوى الصوت"
 }

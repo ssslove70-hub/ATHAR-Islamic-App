@@ -12,6 +12,7 @@ import '../../features/prayer/presentation/prayer_screen.dart';
 import '../../features/prayer/presentation/prayer_settings_screen.dart';
 import '../../features/qibla/presentation/qibla_screens.dart';
 import '../../features/quran/presentation/quran_screen.dart';
+import '../../features/quran/presentation/surah_reader_screen.dart';
 import '../../features/research_search/presentation/research_search_screen.dart';
 import '../../features/sciences/presentation/sciences_screen.dart';
 import '../../features/settings/presentation/settings_screen.dart';
@@ -36,7 +37,24 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             FadingBranchContainer(currentIndex: shell.currentIndex, children: children),
         branches: [
           _branch(AppRoutes.home, (_) => const HomeScreen()),
-          _branch(AppRoutes.quran, (_) => const QuranScreen()),
+          _branch(
+            AppRoutes.quran,
+            (_) => const QuranScreen(),
+            [
+              GoRoute(
+                path: 'surah/:n',
+                pageBuilder: (context, state) => _page(
+                  state,
+                  SurahReaderScreen(
+                    surah: int.tryParse(state.pathParameters['n']!) ?? 0,
+                    initialAyah: int.tryParse(
+                      state.uri.queryParameters['ayah'] ?? '',
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
           _branch(
             AppRoutes.memorization,
             (_) => const MemorizationScreen(),

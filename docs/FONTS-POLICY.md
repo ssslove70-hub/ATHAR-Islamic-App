@@ -72,3 +72,19 @@
   - تغطية Amiri.
   - منع كتابة أسماء الخطوط نصًّا صريحًا.
 - `test/goldens/fonts_golden_test.dart`: نص نثري محايد مشكول، ليس آية ولا حديثًا، بخطَّي Amiri وNoto Naskh، على الهاتف واللوحي، بالمقياس ×1 و×2، من اليمين إلى اليسار.
+
+## 8. نتيجة فحص ترخيص KFGQPC HAFS 3.0 (2026-12-28)
+- **المصدر الرسمي:** https://qurancomplex.gov.sa/fonts/hafs (أحدث إصدار: 3.0).
+  - بصمة الحزمة `hafs-3.0.zip` (SHA-256): `DB6329E457B912E012160EC1EAA5CF15BD2116F47EA0F466A6C8951EA5F95C29`، وتطابق المنشورة في الصفحة.
+  - بصمة ملف الخط `KFGQPC Hafs V30.ttf`: `c9dd7e71a454565b13d89e5e6f2663a918acb0a20a23eea31eccb32a3aeec47a`.
+- **نصان متعارضان في ملف الخط نفسه:**
+  - اتفاقية الاستخدام (name ID 13): *"Permission is hereby granted, Free of Cost, to any person obtaining a copy of this Font accompanying this license, the rights to Use, Copy, Distribute, subject to the following conditions: 1. The Font Software cannot be Sold, Modified, Altered, Translated, Reverse Engineered, Decompiled, Disassembled, Reproduced or Attempted to discover the Source Code of this Font in no means."*
+  - بيان الحقوق (name ID 0): *"All rights reserved. This Font is the property of King Fahd Glorious Quran Printing Complex, and may not be reproduced, modified without the express written approval of King Fahd Glorious Quran Printing Complex."*
+- **الموقع:** في إطلاق تجريبي، بلا صفحة «حقوق استخدام» منفصلة، وفي آخر كل صفحة «جميع الحقوق محفوظة».
+- **التغطية:** يغطي المحارف الـ69 كلها المستخدمة في نص Tanzil.
+- **الفحص البصري:** نص Tanzil بهذا الخط يختلف عن رسم مصحف المدينة في موضعين:
+  - السكون: Tanzil يستخدم السكون الدائري، والمصحف يستخدم رأس الخاء الصغيرة.
+  - الكشيدة: Tanzil يضع كشيدة قبل الألف الخنجرية.
+
+  أما نص المجمع المرفق بالخط (وثيقة Word) فيطابق الرسم.
+- **الحالة:** بانتظار إذن كتابي من المجمع لتضمين الخط، ولاستخدام نصه المرفق. لا يُضمَّن الخط، ويبقى `AtharFonts.familyFor(ContentKind.quran)` يرمي الخطأ.

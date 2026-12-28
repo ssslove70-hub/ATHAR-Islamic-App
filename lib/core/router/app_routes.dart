@@ -15,6 +15,10 @@ abstract final class AppRoutes {
   static String scienceSection(String id) => '$sciences/section/$id';
   static const researchSearch = '$sciences/research-search';
 
+  /// السورة [surah]، مع آية مختارة اختياريًا.
+  static String quranSurah(int surah, {int? ayah}) =>
+      '$quran/surah/$surah${ayah == null ? '' : '?ayah=$ayah'}';
+
   // صفحات فوق الإطار.
   static const settings = '/settings';
   static const more = '/more';

@@ -1,4 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- بث التلاوات من خوادم MP3Quran (بإذن الموقع المعلن في صفحة الحقوق). -->
+    <uses-permission android:name="android.permission.INTERNET" />
     <application
         android:usesCleartextTraffic="false"
         android:label="أَثَر"
