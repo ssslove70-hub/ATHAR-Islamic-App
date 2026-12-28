@@ -30,6 +30,7 @@ environment:
 dependencies:
   crypto: ^3.0.8
   cupertino_ui: ^1.1.8
+  drift: ^2.36.0
   flutter:
     sdk: flutter
   flutter_localizations:
@@ -40,6 +41,9 @@ dependencies:
   intl: ^0.20.2
   just_audio: ^0.10.6
   material_ui: ^1.14.0
+  path: ^1.9.1
+  path_provider: ^2.1.7
+  sqlite3: ^3.9.4
   timezone: ^0.11.2
   url_launcher: ^6.3.3
 dev_dependencies:
@@ -52,6 +56,8 @@ dev_dependencies:
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
+  drift_dev: ^2.36.0
+  build_runner: ^2.17.2
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -72,6 +78,8 @@ flutter:
     # نص القرآن وبياناته من Tanzil كما نُزّلا — انظر assets/quran/README.md.
     - assets/quran/quran-uthmani.txt
     - assets/quran/quran-data.xml
+    # ترخيص MIT لشيفرة adhan-js المنقولة (مواقيت الصلاة).
+    - assets/licenses/MIT-adhan-js.txt
 
   # خطوط عربية مضمّنة محليًا (SIL OFL 1.1) — انظر assets/fonts/README.md.
   fonts:

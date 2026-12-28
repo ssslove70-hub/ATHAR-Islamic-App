@@ -7,6 +7,9 @@ import 'package:athar/features/quran/audio/recitation_player.dart';
 import 'package:athar/features/quran/data/tanzil_quran.dart';
 import 'package:athar/features/quran/domain/quran_models.dart';
 import 'package:athar/features/quran/presentation/quran_providers.dart';
+import 'package:athar/features/prayer/data/prayer_settings_codec.dart';
+import 'package:athar/features/prayer/data/prayer_settings_store.dart';
+import 'package:athar/features/prayer/domain/prayer_settings.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
@@ -62,3 +65,19 @@ QuranText tanzilFromFiles() => _tanzil ??= verifyAndParseTanzil(
   textBytes: File(TanzilAssets.text).readAsBytesSync(),
   metadataBytes: File(TanzilAssets.metadata).readAsBytesSync(),
 );
+
+/// مخزن إعدادات صلاة في الذاكرة يكتمل فورًا، لصور Golden: تظهر حالة
+/// «محفوظ» كما يراها المستخدم، دون قاعدة على القرص.
+class InstantPrayerStore implements PrayerSettingsStore {
+  Map<String, String> rows = const {};
+
+  @override
+  Future<DecodedPrayerSettings> load() async => decodePrayerSettings(rows);
+
+  @override
+  Future<void> save(PrayerSettings settings) async =>
+      rows = encodePrayerSettings(settings);
+
+  @override
+  Future<void> clear() async => rows = const {};
+}

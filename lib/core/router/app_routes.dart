@@ -23,6 +23,7 @@ abstract final class AppRoutes {
   static const settings = '/settings';
   static const more = '/more';
   static const prayer = '/prayer';
+  static const prayerSettings = '$prayer/settings';
   static const adhkar = '/adhkar';
   static String adhkarCategory(String id) => '$adhkar/$id';
   static const qibla = '/qibla';

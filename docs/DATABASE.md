@@ -3,6 +3,8 @@
 قاعدتان: **محلية** (SQLite عبر Drift — مصدر الحقيقة دون إنترنت) و**سحابية** (Supabase Postgres — الحسابات والمزامنة والمحتوى المعتمد وAI).
 التنفيذ الفعلي في المرحلة 3؛ هذه الوثيقة هي المخطط المرجعي.
 
+**المنفذ حتى الآن (فرع `claude/athar-prayer-times`، بانتظار المراجعة):** قاعدة SQLite محلية بـ Drift، schemaVersion 1، في الملف `athar.sqlite`، فيها ثلاثة جداول فقط: `tasbeeh_sessions` و`tasbeeh_day_counts` (أساس المسبحة من `35c16ee`، غير مستخدمين بعد) و`user_settings`. الجداول الأخرى أدناه مخطط لم يُنفذ. لا قاعدة سحابية بعد.
+
 ## 1. القاعدة المحلية (SQLite / Drift)
 
 ### محتوى للقراءة فقط (يُحمَّل من الأصول/الحزم)
@@ -33,9 +35,27 @@
 | `quiz_results` | نتائج «اختبر حفظي» |
 | `journeys`, `journey_tasks` | الرحلات التعليمية |
 | `tasbih_counters` | السبحة |
-| `user_settings` | مفتاح/قيمة (المنطقة الزمنية، تعديل الهجري، طريقة الحساب، المذهب...) |
-| `saved_location` | `lat`, `lng`, `label`, `source` (gps/manual), `saved_at` |
+| `user_settings` | مفتاح/قيمة نصيان، المفتاح أساسي. **منفذ.** يحوي اليوم إعدادات الصلاة فقط (§1.1)؛ الإعدادات العامة لاحقًا |
+| `saved_location` | `lat`, `lng`, `label`, `source` (gps/manual), `saved_at`. **مؤجل إلى مرحلة المزامنة:** موقع الصلاة اليدوي محفوظ حاليًا في `user_settings` (§1.1) |
 | `sync_outbox` | `table`, `row_id`, `op`, `payload`, `attempts` |
+
+### 1.1 إعدادات الصلاة في `user_settings` (الصيغة 1)
+كل القيم نصية. الغياب يعني القيمة الافتراضية، والإعدادات الافتراضية لا تكتب أي صف.
+
+| المفتاح | القيمة | الغياب يعني |
+|---|---|---|
+| `prayer.format` | `1` | لا إعدادات محفوظة |
+| `prayer.method` | معرّف الطريقة، مثل `umm_al_qura` | لا طريقة |
+| `prayer.madhab` | `standard` / `hanafi` | `standard` (الجمهور) |
+| `prayer.high_latitude_rule` | `middle_of_the_night` / `seventh_of_the_night` / `twilight_angle` | تلقائي |
+| `prayer.adjust.<fajr…isha>` | عدد صحيح بين −30 و30، ويُحفظ غير الصفر فقط | 0 |
+| `prayer.location.latitude` / `.longitude` | بأربع منازل عشرية (نحو 11 م) | لا موقع |
+| `prayer.location.time_zone` | معرّف IANA | لا موقع |
+| `prayer.location.label` | اسم يكتبه المستخدم | بلا اسم |
+
+- **الكتابة:** معاملة واحدة تحذف `prayer.%` ثم تُدرج الحالة الكاملة، فلا تبقى حالة نصف محفوظة، ولا تُمس مفاتيح أخرى (مثل `tasbeeh.*`).
+- **القراءة:** متسامحة. المفتاح المجهول يُتجاهل. القيمة غير الصالحة تُسقط حقلها وحده، ويُبلَّغ المستخدم بلافتة. الموقع كله أو لا شيء: إن فسد أحد حقوله، أو صارت المنطقة الزمنية مجهولة بعد تحديث قاعدة المناطق، يُسقط الموقع كله.
+- **صيغة أحدث** (`prayer.format` أكبر من 1، بعد الرجوع إلى إصدار أقدم): يُقرأ ما يفهمه هذا الإصدار من المفاتيح، ويُتجاهل الباقي، ويُبلَّغ المستخدم. **رقم صيغة مفقود أو غير مقروء:** القراءة نفسها مع تنبيه.
 
 ## 2. القاعدة السحابية (Postgres / Supabase)
 
@@ -114,4 +134,7 @@ create policy approve_only_sharia on approvals for insert
 
 ## 5. الترحيل (Migrations)
 - محليًا: `schemaVersion` في Drift مع `MigrationStrategy` واختبار لكل ترقية.
+  - لقطة المخطط v1 في `drift_schemas/athar_database/drift_schema_v1.json`، ومساعداتها المولّدة في `test/generated_migrations/`. يختبر `test/core/database/schema_test.dart` أن آخر لقطة تساوي `schemaVersion`، وأن القاعدة الجديدة تطابق اللقطة، وأن بيانات v1 تبقى عند فتحها بالكود الحالي.
+  - عند أي رفع للإصدار: `dart run drift_dev schema dump lib/core/database/athar_database.dart drift_schemas/athar_database/` ثم `dart run drift_dev schema generate --data-classes --companions drift_schemas/athar_database/ test/generated_migrations/`، ثم اختبار ترقية لكل إصدار سابق.
+  - إعدادات الصلاة لا تحتاج ترقية مخطط: صيغتها رقم داخل الجدول (`prayer.format`).
 - سحابيًا: ملفات `supabase/migrations/<timestamp>_<name>.sql` تُراجع في PR.

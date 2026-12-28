@@ -195,7 +195,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get prayerNotActive =>
-      'Prayer times will be enabled in Phase 9 after the calculations are verified against reliable reference tests. No times are shown before then.';
+      'Prayer times are not set up yet, so no times are shown.';
 
   @override
   String get prayerFajr => 'Fajr';
@@ -737,13 +737,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get qiblaDistance => 'Distance to the Kaaba';
 
   @override
-  String get qiblaAccuracy => 'Accuracy';
-
-  @override
-  String get qiblaNotActive =>
-      'The qibla direction is not calculated in this build. It will be enabled in Phase 9 after verification against reference tests; no direction is shown before then.';
-
-  @override
   String get compassPreview =>
       'Design preview — not connected to the device sensor';
 
@@ -760,7 +753,116 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get qiblaArrowLegend =>
-      'The qibla arrow appears only with a location and sufficiently accurate sensor.';
+      'The line shows the calculated direction relative to true north at the top of the dial.';
+
+  @override
+  String get qiblaComputedTitle => 'Calculated direction, not a live compass';
+
+  @override
+  String get qiblaComputedBody =>
+      'The direction is calculated from the coordinates you entered. The dial does not read any sensor and does not turn with your phone; true north is always at the top.';
+
+  @override
+  String get qiblaNoLocationTitle => 'No location set';
+
+  @override
+  String get qiblaNoLocationBody =>
+      'Enter your location\'s coordinates in the prayer time settings to calculate the qibla. The same location is used for prayer times.';
+
+  @override
+  String get qiblaSetLocation => 'Set location';
+
+  @override
+  String get qiblaChangeLocation => 'Change location';
+
+  @override
+  String qiblaAngleValue(String angle) {
+    return '$angle° from true north';
+  }
+
+  @override
+  String qiblaDistanceValue(String km) {
+    return 'About $km km';
+  }
+
+  @override
+  String get qiblaDirection => 'Direction';
+
+  @override
+  String get qiblaLocationSource => 'Location source';
+
+  @override
+  String get qiblaLocationManual => 'Entered manually';
+
+  @override
+  String get qiblaAtKaabaTitle => 'You are at the Kaaba';
+
+  @override
+  String get qiblaAtKaabaBody =>
+      'Within about 1 km of the Kaaba, a direction calculated from coordinates is not useful, so none is shown.';
+
+  @override
+  String get qiblaAntipodeTitle => 'No single direction here';
+
+  @override
+  String get qiblaAntipodeBody =>
+      'This location is on the opposite side of the Earth from the Kaaba, so every direction leads to it over about the same distance. No direction is shown.';
+
+  @override
+  String get qiblaSensitiveNote =>
+      'This location is more than 19,000 km from the Kaaba, where a small error in the coordinates can change the direction noticeably. Check your coordinates.';
+
+  @override
+  String get qiblaLimitsTitle => 'Accuracy limits';
+
+  @override
+  String get qiblaLimitTrueNorth =>
+      'The angle is measured from true north. A magnetic compass points to magnetic north; the difference (magnetic declination) depends on place and year and can exceed 10°.';
+
+  @override
+  String get qiblaLimitSphere =>
+      'The Earth is treated as a sphere. In tested cities this differs from the exact ellipsoid by less than 0.2° in direction and 0.5% in distance.';
+
+  @override
+  String get qiblaLimitCoordinates =>
+      'The result is only as accurate as the coordinates entered.';
+
+  @override
+  String get qiblaLimitInterference =>
+      'If you use a compass, keep it away from metal, magnets and electronic devices.';
+
+  @override
+  String qiblaDialSemantics(String angle, String direction) {
+    return 'Static dial, true north at the top. Qibla line at $angle degrees, $direction.';
+  }
+
+  @override
+  String get qiblaDialNoLine =>
+      'Static dial, true north at the top. No qibla line without a location.';
+
+  @override
+  String get compassPointNorth => 'North';
+
+  @override
+  String get compassPointNorthEast => 'North-east';
+
+  @override
+  String get compassPointEast => 'East';
+
+  @override
+  String get compassPointSouthEast => 'South-east';
+
+  @override
+  String get compassPointSouth => 'South';
+
+  @override
+  String get compassPointSouthWest => 'South-west';
+
+  @override
+  String get compassPointWest => 'West';
+
+  @override
+  String get compassPointNorthWest => 'North-west';
 
   @override
   String get northNote =>
@@ -1010,6 +1112,275 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get researchSrcCrossrefDesc =>
       'Search scholarly publication metadata and DOIs.';
+
+  @override
+  String get prayerSetupTitle => 'Set your location and calculation method';
+
+  @override
+  String get prayerSetupBody =>
+      'No times are shown until you choose a calculation method and enter your location\'s coordinates and time zone.';
+
+  @override
+  String get prayerMissingMethod => 'No calculation method chosen';
+
+  @override
+  String get prayerMissingLocation => 'No location set';
+
+  @override
+  String get prayerOpenSettings => 'Set up prayer times';
+
+  @override
+  String get prayerSettingsTitle => 'Prayer time settings';
+
+  @override
+  String get prayerUnavailableTitle =>
+      'Prayer times can\'t be calculated today';
+
+  @override
+  String get prayerUnavailableBody =>
+      'The calculation gives no valid times for this location today, for example when the sun does not set or rise, or when adjustments break the order of the times. No approximate times are shown.';
+
+  @override
+  String prayerRemaining(String duration) {
+    return 'in $duration';
+  }
+
+  @override
+  String get prayerTomorrow => 'tomorrow';
+
+  @override
+  String get prayerCurrent => 'current';
+
+  @override
+  String get prayerNoNext => 'No upcoming time calculated';
+
+  @override
+  String get prayerNotSavedNote =>
+      'These settings are kept in memory only and are lost when the app closes, until saving is added.';
+
+  @override
+  String get prayerSavedNote =>
+      'Saved on this device. Coordinates are kept to 4 decimal places (about 11 m).';
+
+  @override
+  String get prayerSavingNote => 'Saving on this device…';
+
+  @override
+  String get prayerSaveFailedNote =>
+      'Couldn\'t save on this device. Your latest changes will be lost when the app closes.';
+
+  @override
+  String get prayerSaveRetry => 'Try again';
+
+  @override
+  String get prayerRestoreTitle =>
+      'Some saved prayer settings weren\'t restored';
+
+  @override
+  String get prayerReadFailed =>
+      'The saved prayer settings couldn\'t be read. Nothing saved is overwritten until you change a setting.';
+
+  @override
+  String get prayerRestoreNewerFormat =>
+      'They were saved by a newer version of the app; only what this version understands was restored.';
+
+  @override
+  String get prayerRestoreInvalidFormat =>
+      'The saved data had no valid format number; what could be read was restored.';
+
+  @override
+  String get prayerRestoreUnknownMethod =>
+      'The saved calculation method is no longer available. Choose a method again.';
+
+  @override
+  String get prayerRestoreInvalidMadhab =>
+      'The saved Asr setting was invalid and was reset to the majority view.';
+
+  @override
+  String get prayerRestoreInvalidRule =>
+      'The saved high-latitude rule was invalid and was reset to automatic.';
+
+  @override
+  String get prayerRestoreInvalidAdjustment =>
+      'One or more saved adjustments were invalid and were reset to 0.';
+
+  @override
+  String get prayerRestoreInvalidLocation =>
+      'The saved location was incomplete or invalid and was removed. Enter it again.';
+
+  @override
+  String get prayerRestoreUnknownTimeZone =>
+      'The saved location\'s time zone is no longer recognised, so the location was removed. Enter it again.';
+
+  @override
+  String get prayerRestoreDismiss => 'Dismiss';
+
+  @override
+  String prayerCoordinates(String latitude, String longitude) {
+    return '$latitude, $longitude';
+  }
+
+  @override
+  String prayerTimeZoneValue(String zone) {
+    return 'Time zone: $zone';
+  }
+
+  @override
+  String prayerRuleValue(String rule) {
+    return 'High latitudes: $rule';
+  }
+
+  @override
+  String prayerRowSemantics(String prayer, String time) {
+    return '$prayer, $time';
+  }
+
+  @override
+  String prayerNextSemantics(String prayer, String time, String remaining) {
+    return 'Next prayer $prayer at $time, $remaining';
+  }
+
+  @override
+  String get methodMuslimWorldLeague => 'Muslim World League';
+
+  @override
+  String get methodEgyptian => 'Egyptian General Authority of Survey';
+
+  @override
+  String get methodKarachi => 'University of Islamic Sciences, Karachi';
+
+  @override
+  String get methodUmmAlQura => 'Umm al-Qura, Makkah';
+
+  @override
+  String get methodDubai =>
+      'UAE (General Authority of Islamic Affairs and Endowments)';
+
+  @override
+  String get methodMoonsightingCommittee => 'Moonsighting Committee';
+
+  @override
+  String get methodNorthAmerica => 'North America (ISNA)';
+
+  @override
+  String get methodKuwait => 'Kuwait';
+
+  @override
+  String get methodQatar => 'Qatar';
+
+  @override
+  String get methodSingapore => 'Singapore';
+
+  @override
+  String get methodTurkey => 'Turkey (Diyanet)';
+
+  @override
+  String get methodTehran => 'Institute of Geophysics, University of Tehran';
+
+  @override
+  String get prayerRefOfficial =>
+      'Matches a table from the official body in our tests';
+
+  @override
+  String get prayerRefUnofficial =>
+      'Matches a table from an unofficial source in our tests';
+
+  @override
+  String get prayerRefNone =>
+      'No reference table in our tests: the method\'s published angles only';
+
+  @override
+  String get prayerUmmAlQuraRamadanNote =>
+      'Isha is 90 minutes after Maghrib. The 120 minutes in Ramadan are not applied automatically.';
+
+  @override
+  String get asrStandard => 'Majority: shadow equals length';
+
+  @override
+  String get asrHanafi => 'Hanafi: shadow twice the length';
+
+  @override
+  String get prayerHighLatitude => 'High latitudes';
+
+  @override
+  String get prayerHighLatitudeHint =>
+      'Limits Fajr and Isha when nights are long or the sun does not reach their angles.';
+
+  @override
+  String get highLatitudeAuto => 'Automatic (recommended)';
+
+  @override
+  String get highLatitudeMiddle => 'Middle of the night';
+
+  @override
+  String get highLatitudeSeventh => 'Seventh of the night';
+
+  @override
+  String get highLatitudeTwilight => 'Twilight angle';
+
+  @override
+  String get prayerAdjustments => 'Adjustments in minutes';
+
+  @override
+  String get prayerAdjustmentsHint => 'From -30 to +30 minutes for each time.';
+
+  @override
+  String prayerAdjustIncrease(String prayer) {
+    return 'Add a minute to $prayer';
+  }
+
+  @override
+  String prayerAdjustDecrease(String prayer) {
+    return 'Subtract a minute from $prayer';
+  }
+
+  @override
+  String prayerAdjustValue(String prayer, String minutes) {
+    return '$prayer: $minutes minutes';
+  }
+
+  @override
+  String get locationLabelField => 'Location name (optional)';
+
+  @override
+  String get locationLatitude => 'Latitude';
+
+  @override
+  String get locationLongitude => 'Longitude';
+
+  @override
+  String get locationLatitudeHint => 'From -90 to 90, south is negative';
+
+  @override
+  String get locationLongitudeHint => 'From -180 to 180, west is negative';
+
+  @override
+  String get locationTimeZone => 'Location time zone';
+
+  @override
+  String get locationTimeZoneHint => 'Search by name, e.g. Asia/Gaza';
+
+  @override
+  String get locationSave => 'Use this location';
+
+  @override
+  String get locationClear => 'Clear location';
+
+  @override
+  String get locationErrorLatitude => 'Enter a number from -90 to 90';
+
+  @override
+  String get locationErrorLongitude => 'Enter a number from -180 to 180';
+
+  @override
+  String get locationErrorTimeZone => 'Choose a time zone from the list';
+
+  @override
+  String get locationAccuracyNote =>
+      'Enter the coordinates carefully: an error of one degree in longitude shifts the times by about 4 minutes.';
+
+  @override
+  String get prayerReset => 'Reset prayer time settings';
 
   @override
   String get quranMeccan => 'Meccan';

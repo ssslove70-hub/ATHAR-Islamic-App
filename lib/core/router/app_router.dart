@@ -9,6 +9,7 @@ import '../../features/home/presentation/home_screen.dart';
 import '../../features/memorization/presentation/memorization_screen.dart';
 import '../../features/more/presentation/more_screens.dart';
 import '../../features/prayer/presentation/prayer_screen.dart';
+import '../../features/prayer/presentation/prayer_settings_screen.dart';
 import '../../features/qibla/presentation/qibla_screens.dart';
 import '../../features/quran/presentation/quran_screen.dart';
 import '../../features/quran/presentation/surah_reader_screen.dart';
@@ -89,7 +90,17 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       ),
       _route(AppRoutes.settings, (_) => const SettingsScreen()),
       _route(AppRoutes.more, (_) => const MoreScreen()),
-      _route(AppRoutes.prayer, (_) => const PrayerScreen()),
+      GoRoute(
+        path: AppRoutes.prayer,
+        pageBuilder: (context, state) => _page(state, const PrayerScreen()),
+        routes: [
+          GoRoute(
+            path: 'settings',
+            pageBuilder: (context, state) =>
+                _page(state, const PrayerSettingsScreen()),
+          ),
+        ],
+      ),
       GoRoute(
         path: AppRoutes.adhkar,
         pageBuilder: (context, state) => _page(state, const AdhkarScreen()),
