@@ -55,6 +55,10 @@ Future<PrayerStartupLoad> loadPrayerSettingsSafely(
 enum PrayerSaveStatus {
   /// لا مخزن: الإعدادات في الذاكرة فقط.
   memoryOnly,
+
+  /// تعذّرت قراءة المحفوظ عند التشغيل، ولم يُكتب شيء بعد: المعروض ليس
+  /// ما في القاعدة. أول حفظ ناجح يجعلها [saved].
+  notLoaded,
   saved,
   saving,
 
@@ -106,6 +110,8 @@ class PrayerPersistence extends Notifier<PrayerPersistenceState> {
     return PrayerPersistenceState(
       status: store == null
           ? PrayerSaveStatus.memoryOnly
+          : load.readFailed
+          ? PrayerSaveStatus.notLoaded
           : PrayerSaveStatus.saved,
       issues: load.issues,
       readFailed: load.readFailed,

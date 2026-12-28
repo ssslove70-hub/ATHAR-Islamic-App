@@ -115,7 +115,10 @@ void main() {
     expect(await _subtitle(tester, const Key('qibla-direction')), 'South-east');
     final km = NumberFormat.decimalPattern('en')
         .format(roundedQiblaKm(g.distanceKm));
-    expect(await _subtitle(tester, const Key('qibla-distance')), 'About $km km');
+    expect(
+      await _subtitle(tester, const Key('qibla-distance')),
+      'About $km km',
+    );
     await _reveal(tester, find.byType(CompassDial));
     final dial = tester.widget<CompassDial>(find.byType(CompassDial));
     expect(dial.qiblaBearing, g.bearing);
@@ -147,6 +150,11 @@ void main() {
     await tester.tap(button);
     await tester.pumpAndSettle();
     expect(find.byType(PrayerSettingsScreen), findsOneWidget);
+    // الرجوع يعيد إلى شاشة القبلة.
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.byType(QiblaScreen), findsOneWidget);
+    expect(find.byType(PrayerSettingsScreen), findsNothing);
   });
 
   testWidgets('عند الكعبة: رسالة، ولا خط ولا زاوية', (tester) async {
@@ -167,7 +175,10 @@ void main() {
     expect(find.byKey(const Key('qibla-antipode')), findsOneWidget);
     expect(find.byKey(const Key('qibla-line')), findsNothing);
     expect(await _subtitle(tester, const Key('qibla-angle')), '—');
-    expect(await _subtitle(tester, const Key('qibla-distance')), 'About 20,020 km');
+    expect(
+      await _subtitle(tester, const Key('qibla-distance')),
+      'About 20,020 km',
+    );
   });
 
   testWidgets('أبعد من 19,000 كم: تنبيه الحساسية مع الخط', (tester) async {

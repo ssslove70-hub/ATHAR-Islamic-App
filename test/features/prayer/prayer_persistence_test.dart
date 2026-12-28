@@ -221,9 +221,18 @@ void main() {
 
       final c = container(withStore: _BrokenReadStore(db), load: load);
       expect(c.read(prayerPersistenceProvider).readFailed, isTrue);
+      // لا يُقال «محفوظ» عن إعدادات فارغة لم تُقرأ من القاعدة.
+      expect(status(c), PrayerSaveStatus.notLoaded);
       c.read(settingsProvider);
       await persistence(c).flush();
       expect(await _rows(db), before, reason: 'nothing overwritten');
+      expect(status(c), PrayerSaveStatus.notLoaded);
+
+      // أول تغيير صريح يُحفظ، فتصير الحالة «محفوظ».
+      c.read(settingsProvider.notifier).setPrayerMethod('egyptian');
+      await persistence(c).flush();
+      expect(status(c), PrayerSaveStatus.saved);
+      expect(await _rows(db), isNot(before));
     });
 
     test('قراءة لا تكتمل تنتهي بالمهلة ولا تعطّل التشغيل', () async {

@@ -94,7 +94,7 @@ docs/
 - `lib/features/prayer/data/prayer_settings_store.dart`: `load()` و`save()` و`clear()`. الحفظ معاملة واحدة تحذف `prayer.%` ثم تُدرج الحالة الكاملة، ولا يمس مفاتيح غيرها.
 - `lib/features/prayer/presentation/prayer_persistence.dart`:
   - `loadPrayerSettingsSafely`: قراءة قبل `runApp` بمهلة 3 ثوانٍ. عند الخطأ أو انتهاء المهلة: إعدادات فارغة مع `readFailed`، ولا يُكتب فوق المحفوظ إلا بتغيير صريح من المستخدم.
-  - `PrayerPersistence`: حالة الحفظ (`memoryOnly` بلا مخزن، و`saved`، و`saving`، و`failed`). الكتابات متسلسلة والأخيرة تفوز، ومعها `retry()` و`flush()` و`dismissIssues()`.
+  - `PrayerPersistence`: حالة الحفظ (`memoryOnly` بلا مخزن، و`notLoaded` بعد فشل القراءة حتى أول حفظ ناجح، و`saved`، و`saving`، و`failed`). الكتابات متسلسلة والأخيرة تفوز، ومعها `retry()` و`flush()` و`dismissIssues()`.
 - `lib/features/prayer/presentation/prayer_save_status.dart`: سطر حالة الحفظ مع زر «إعادة المحاولة»، ولافتة لمرة واحدة بما أُسقط عند الاستعادة.
 - `SettingsController.build()` يبدأ من `initialPrayerLoadProvider`، وكل تغيير في إعدادات الصلاة يطلب الحفظ. `lib/main.dart` يفتح القاعدة ويقرأ ويمرر القيم عبر `ProviderScope.overrides`.
 - الإعدادات العامة (اللغة، المظهر، منطقة الساعة...) ما زالت في الذاكرة، خارج نطاق P4.

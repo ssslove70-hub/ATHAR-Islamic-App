@@ -24,6 +24,8 @@ class PrayerSaveStatusNote extends ConsumerWidget {
         l10n.prayerNotSavedNote,
         style: muted,
       ),
+      // لا يُقال «محفوظة» عن إعدادات لم تُقرأ من القاعدة.
+      PrayerSaveStatus.notLoaded => Text(l10n.prayerReadFailed, style: muted),
       PrayerSaveStatus.saved => Text(l10n.prayerSavedNote, style: muted),
       PrayerSaveStatus.saving => Text(l10n.prayerSavingNote, style: muted),
       PrayerSaveStatus.failed => Semantics(

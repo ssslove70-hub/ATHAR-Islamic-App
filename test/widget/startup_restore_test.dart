@@ -174,9 +174,31 @@ void main() {
       lang: 'ar',
       load: const PrayerStartupLoad(readFailed: true),
     );
-    expect(find.byKey(const Key('prayer-restore-banner')), findsOneWidget);
+    final banner = find.byKey(const Key('prayer-restore-banner'));
+    expect(banner, findsOneWidget);
     expect(
-      find.textContaining('تعذّرت قراءة إعدادات الصلاة المحفوظة'),
+      find.descendant(
+        of: banner,
+        matching: find.textContaining('تعذّرت قراءة إعدادات الصلاة المحفوظة'),
+      ),
+      findsOneWidget,
+    );
+    // سطر الحالة في الإعدادات لا يقول «محفوظة» عن إعدادات لم تُقرأ،
+    // بل يكرر السبب.
+    final c = ProviderScope.containerOf(tester.element(banner));
+    c.read(appRouterProvider).go(AppRoutes.prayerSettings);
+    await tester.pumpAndSettle();
+    final note = find.byKey(
+      const Key('prayer-settings-not-saved'),
+      skipOffstage: false,
+    );
+    await _reveal(tester, note);
+    expect(find.textContaining('محفوظة على هذا الجهاز'), findsNothing);
+    expect(
+      find.descendant(
+        of: note,
+        matching: find.textContaining('تعذّرت قراءة إعدادات الصلاة المحفوظة'),
+      ),
       findsOneWidget,
     );
     final rows = await tester.runAsync(() => db.select(db.userSettings).get());
