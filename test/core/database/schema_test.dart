@@ -160,7 +160,9 @@ void main() {
   });
 
   test(
-    'قاعدة من إصدار أحدث تُفتح دون حذف أو تعديل (الرجوع إلى نسخة أقدم)',
+    // Drift يعيد كتابة رقم الإصدار المخزّن إلى schemaVersion الحالي عند
+    // الفتح؛ المهم أن البيانات لا تُحذف ولا تُعدّل.
+    'قاعدة من إصدار أحدث تُفتح وتبقى بياناتها (الرجوع إلى نسخة أقدم)',
     () async {
       final schema = await verifier.schemaAt(2);
       final db1 = AtharDatabase(schema.newConnection());
@@ -190,4 +192,64 @@ void main() {
       await db.close();
     },
   );
+
+  test('ترقية مكررة بعد الرجوع إلى v1 لا تفشل ولا تمس البيانات', () async {
+    // تثبيت v1 فوق v2 يعيد user_version إلى 1 دون حذف جداول v2، فيُعيد
+    // الإصدار الحالي خطوة v1→v2 على مخطط موجود. يجب أن تمر دون خطأ.
+    final schema = await verifier.schemaAt(2);
+    final v2db = v2.DatabaseAtV2(schema.newConnection());
+    final t0 = DateTime.utc(2026, 12, 28, 12).millisecondsSinceEpoch ~/ 1000;
+    await v2db
+        .into(v2db.bookmarks)
+        .insert(
+          v2.BookmarksCompanion.insert(
+            id: '2b7f2a1c-3d4e-4f5a-8b6c-7d8e9f0a1b2c',
+            ownerId: 'owner-a',
+            createdAt: t0,
+            updatedAt: t0,
+            refType: 'ayah',
+            refKey: '2:255',
+          ),
+        );
+    await v2db
+        .into(v2db.notes)
+        .insert(
+          v2.NotesCompanion.insert(
+            id: '3b7f2a1c-3d4e-4f5a-8b6c-7d8e9f0a1b2c',
+            ownerId: 'owner-a',
+            createdAt: t0,
+            updatedAt: t0,
+            refType: 'ayah',
+            refKey: '2:255',
+            body: 'تبقى',
+          ),
+        );
+    await v2db
+        .into(v2db.tasbeehSessions)
+        .insert(
+          v2.TasbeehSessionsCompanion.insert(
+            count: const Value(33),
+            startedAt: t0,
+            updatedAt: t0,
+          ),
+        );
+    await v2db
+        .into(v2db.userSettings)
+        .insert(
+          v2.UserSettingsCompanion.insert(
+            key: 'prayer.method',
+            value: 'umm_al_qura',
+          ),
+        );
+    await v2db.customStatement('PRAGMA user_version = 1');
+    await v2db.close();
+
+    final db = AtharDatabase(schema.newConnection());
+    await verifier.migrateAndValidate(db, 2);
+    expect((await db.select(db.bookmarks).getSingle()).refKey, '2:255');
+    expect((await db.select(db.notes).getSingle()).body, 'تبقى');
+    expect((await db.select(db.tasbeehSessions).getSingle()).count, 33);
+    expect((await db.select(db.userSettings).getSingle()).value, 'umm_al_qura');
+    await db.close();
+  });
 }

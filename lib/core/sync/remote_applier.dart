@@ -88,6 +88,9 @@ class RemoteApplier {
       await (db.delete(
         db.syncOutbox,
       )..where((o) => o.entity.equals(entity) & o.rowId.equals(id))).go();
+      // سجل حي آخر بالمرجع نفسه (أو النطاق نفسه) يمنع الكتابة بالفهرس الفريد
+      // الجزئي، فيُحذف منطقيًا كما في حالة السجل الجديد.
+      await _dropLiveDuplicate(entity, remote);
       await _write(entity, remote);
       return outcome;
     });
@@ -122,25 +125,40 @@ class RemoteApplier {
     return row?.toJson();
   }
 
+  // toCompanion(false): القيم الفارغة تُكتب فارغة. بدونها يُسقط التحديث
+  // `deleted_at = NULL` فيبقى السجل الذي أعاده الخادم حيًا محذوفًا محليًا.
   Future<void> _write(String entity, Map<String, dynamic> j) =>
       switch (entity) {
         SyncEntity.bookmarks =>
-          db.into(db.bookmarks).insertOnConflictUpdate(Bookmark.fromJson(j)),
+          db
+              .into(db.bookmarks)
+              .insertOnConflictUpdate(Bookmark.fromJson(j).toCompanion(false)),
         SyncEntity.favorites =>
-          db.into(db.favorites).insertOnConflictUpdate(Favorite.fromJson(j)),
+          db
+              .into(db.favorites)
+              .insertOnConflictUpdate(Favorite.fromJson(j).toCompanion(false)),
         SyncEntity.notes =>
-          db.into(db.notes).insertOnConflictUpdate(Note.fromJson(j)),
+          db
+              .into(db.notes)
+              .insertOnConflictUpdate(Note.fromJson(j).toCompanion(false)),
         SyncEntity.readingPositions =>
           db
               .into(db.readingPositions)
-              .insertOnConflictUpdate(ReadingPosition.fromJson(j)),
-        _ => db.into(db.userPlans).insertOnConflictUpdate(UserPlan.fromJson(j)),
+              .insertOnConflictUpdate(
+                ReadingPosition.fromJson(j).toCompanion(false),
+              ),
+        _ =>
+          db
+              .into(db.userPlans)
+              .insertOnConflictUpdate(UserPlan.fromJson(j).toCompanion(false)),
       };
 
-  /// سجل حي محلي بمعرّف آخر للمرجع نفسه (علامة أُضيفت على جهازين قبل
-  /// المزامنة): يُحذف منطقيًا كي يبقى مرجع حي واحد، ويُسجل حذفه للدفع.
+  /// سجلات حية محلية بمعرّف غير معرّف السجل الوارد وبالمرجع نفسه (علامة
+  /// أُضيفت على جهازين قبل المزامنة، أو سجل أعاده الخادم حيًا): تُحذف منطقيًا
+  /// كي يبقى سجل حي واحد، ويُسجل حذفها للدفع. السجل الوارد نفسه لا يُمس.
   Future<void> _dropLiveDuplicate(String entity, Map<String, dynamic> j) async {
     if (j['deletedAt'] != null) return;
+    final id = j['id'] as String;
     final t = _stamp();
     switch (entity) {
       case SyncEntity.bookmarks:
@@ -150,7 +168,8 @@ class RemoteApplier {
                       r.ownerId.equals(ownerId) &
                       r.refType.equals(j['refType'] as String) &
                       r.refKey.equals(j['refKey'] as String) &
-                      r.deletedAt.isNull(),
+                      r.deletedAt.isNull() &
+                      r.id.isNotValue(id),
                 ))
                 .writeReturning(
                   BookmarksCompanion.custom(
@@ -169,7 +188,8 @@ class RemoteApplier {
                       r.ownerId.equals(ownerId) &
                       r.refType.equals(j['refType'] as String) &
                       r.refKey.equals(j['refKey'] as String) &
-                      r.deletedAt.isNull(),
+                      r.deletedAt.isNull() &
+                      r.id.isNotValue(id),
                 ))
                 .writeReturning(
                   FavoritesCompanion.custom(
@@ -187,7 +207,8 @@ class RemoteApplier {
                   (r) =>
                       r.ownerId.equals(ownerId) &
                       r.scope.equals(j['scope'] as String) &
-                      r.deletedAt.isNull(),
+                      r.deletedAt.isNull() &
+                      r.id.isNotValue(id),
                 ))
                 .writeReturning(
                   ReadingPositionsCompanion.custom(

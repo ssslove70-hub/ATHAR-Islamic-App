@@ -25,7 +25,7 @@ mixin SyncedRecord on Table {
 
 /// علامات المستخدم: مرجع واحد حي لكل مستخدم ونوع ومفتاح.
 @TableIndex.sql(
-  'CREATE UNIQUE INDEX bookmarks_owner_ref ON bookmarks '
+  'CREATE UNIQUE INDEX IF NOT EXISTS bookmarks_owner_ref ON bookmarks '
   '(owner_id, ref_type, ref_key) WHERE deleted_at IS NULL',
 )
 class Bookmarks extends Table with SyncedRecord {
@@ -40,7 +40,7 @@ class Bookmarks extends Table with SyncedRecord {
 
 /// المفضلة: البنية نفسها، منفصلة عن العلامات في الاستعمال.
 @TableIndex.sql(
-  'CREATE UNIQUE INDEX favorites_owner_ref ON favorites '
+  'CREATE UNIQUE INDEX IF NOT EXISTS favorites_owner_ref ON favorites '
   '(owner_id, ref_type, ref_key) WHERE deleted_at IS NULL',
 )
 class Favorites extends Table with SyncedRecord {
@@ -56,7 +56,7 @@ class Favorites extends Table with SyncedRecord {
 /// ملاحظات خاصة على مرجع. [conflictOf] يشير إلى الملاحظة الأصل حين تُحفظ
 /// نسخة ثانية عند تعارض المزامنة، فلا يضيع نص المستخدم.
 @TableIndex.sql(
-  'CREATE INDEX notes_owner_ref ON notes (owner_id, ref_type, ref_key)',
+  'CREATE INDEX IF NOT EXISTS notes_owner_ref ON notes (owner_id, ref_type, ref_key)',
 )
 class Notes extends Table with SyncedRecord {
   TextColumn get refType => text()();
@@ -72,7 +72,7 @@ class Notes extends Table with SyncedRecord {
 
 /// آخر موضع قراءة لكل نطاق محتوى (مثل `quran`) ولكل مستخدم.
 @TableIndex.sql(
-  'CREATE UNIQUE INDEX reading_positions_owner_scope ON reading_positions '
+  'CREATE UNIQUE INDEX IF NOT EXISTS reading_positions_owner_scope ON reading_positions '
   '(owner_id, scope) WHERE deleted_at IS NULL',
 )
 class ReadingPositions extends Table with SyncedRecord {
@@ -83,7 +83,7 @@ class ReadingPositions extends Table with SyncedRecord {
 /// خطط المستخدم (حفظ، قراءة، مراجعة). [payload] JSON بصيغة يحددها [kind]
 /// ويتحقق منها مستهلكها؛ الجدول لا يفترض محتوى شرعيًا.
 @TableIndex.sql(
-  'CREATE INDEX user_plans_owner ON user_plans (owner_id, status)',
+  'CREATE INDEX IF NOT EXISTS user_plans_owner ON user_plans (owner_id, status)',
 )
 class UserPlans extends Table with SyncedRecord {
   TextColumn get kind => text().withLength(min: 1, max: 40)();
@@ -102,7 +102,7 @@ class UserPlans extends Table with SyncedRecord {
 /// سجل التغييرات المحلية بانتظار الدفع إلى الخادم. يُكتب في معاملة التغيير
 /// نفسها، فلا يوجد تغيير بلا سجل ولا سجل بلا تغيير.
 @TableIndex.sql(
-  'CREATE INDEX sync_outbox_due ON sync_outbox (next_attempt_at, id)',
+  'CREATE INDEX IF NOT EXISTS sync_outbox_due ON sync_outbox (next_attempt_at, id)',
 )
 class SyncOutbox extends Table {
   IntColumn get id => integer().autoIncrement()();

@@ -1036,7 +1036,7 @@
       "data": {
         "on": 3,
         "name": "bookmarks_owner_ref",
-        "sql": "CREATE UNIQUE INDEX bookmarks_owner_ref ON bookmarks (owner_id, ref_type, ref_key) WHERE deleted_at IS NULL",
+        "sql": "CREATE UNIQUE INDEX IF NOT EXISTS bookmarks_owner_ref ON bookmarks (owner_id, ref_type, ref_key) WHERE deleted_at IS NULL",
         "unique": true,
         "columns": []
       }
@@ -1050,7 +1050,7 @@
       "data": {
         "on": 4,
         "name": "favorites_owner_ref",
-        "sql": "CREATE UNIQUE INDEX favorites_owner_ref ON favorites (owner_id, ref_type, ref_key) WHERE deleted_at IS NULL",
+        "sql": "CREATE UNIQUE INDEX IF NOT EXISTS favorites_owner_ref ON favorites (owner_id, ref_type, ref_key) WHERE deleted_at IS NULL",
         "unique": true,
         "columns": []
       }
@@ -1064,7 +1064,7 @@
       "data": {
         "on": 5,
         "name": "notes_owner_ref",
-        "sql": "CREATE INDEX notes_owner_ref ON notes (owner_id, ref_type, ref_key)",
+        "sql": "CREATE INDEX IF NOT EXISTS notes_owner_ref ON notes (owner_id, ref_type, ref_key)",
         "unique": false,
         "columns": []
       }
@@ -1078,7 +1078,7 @@
       "data": {
         "on": 6,
         "name": "reading_positions_owner_scope",
-        "sql": "CREATE UNIQUE INDEX reading_positions_owner_scope ON reading_positions (owner_id, scope) WHERE deleted_at IS NULL",
+        "sql": "CREATE UNIQUE INDEX IF NOT EXISTS reading_positions_owner_scope ON reading_positions (owner_id, scope) WHERE deleted_at IS NULL",
         "unique": true,
         "columns": []
       }
@@ -1092,7 +1092,7 @@
       "data": {
         "on": 7,
         "name": "user_plans_owner",
-        "sql": "CREATE INDEX user_plans_owner ON user_plans (owner_id, status)",
+        "sql": "CREATE INDEX IF NOT EXISTS user_plans_owner ON user_plans (owner_id, status)",
         "unique": false,
         "columns": []
       }
@@ -1106,7 +1106,7 @@
       "data": {
         "on": 8,
         "name": "sync_outbox_due",
-        "sql": "CREATE INDEX sync_outbox_due ON sync_outbox (next_attempt_at, id)",
+        "sql": "CREATE INDEX IF NOT EXISTS sync_outbox_due ON sync_outbox (next_attempt_at, id)",
         "unique": false,
         "columns": []
       }
@@ -1208,7 +1208,7 @@
       "sql": [
         {
           "dialect": "sqlite",
-          "sql": "CREATE UNIQUE INDEX bookmarks_owner_ref ON bookmarks (owner_id, ref_type, ref_key) WHERE deleted_at IS NULL"
+          "sql": "CREATE UNIQUE INDEX IF NOT EXISTS bookmarks_owner_ref ON bookmarks (owner_id, ref_type, ref_key) WHERE deleted_at IS NULL"
         }
       ]
     },
@@ -1217,7 +1217,7 @@
       "sql": [
         {
           "dialect": "sqlite",
-          "sql": "CREATE UNIQUE INDEX favorites_owner_ref ON favorites (owner_id, ref_type, ref_key) WHERE deleted_at IS NULL"
+          "sql": "CREATE UNIQUE INDEX IF NOT EXISTS favorites_owner_ref ON favorites (owner_id, ref_type, ref_key) WHERE deleted_at IS NULL"
         }
       ]
     },
@@ -1226,7 +1226,7 @@
       "sql": [
         {
           "dialect": "sqlite",
-          "sql": "CREATE INDEX notes_owner_ref ON notes (owner_id, ref_type, ref_key)"
+          "sql": "CREATE INDEX IF NOT EXISTS notes_owner_ref ON notes (owner_id, ref_type, ref_key)"
         }
       ]
     },
@@ -1235,7 +1235,7 @@
       "sql": [
         {
           "dialect": "sqlite",
-          "sql": "CREATE UNIQUE INDEX reading_positions_owner_scope ON reading_positions (owner_id, scope) WHERE deleted_at IS NULL"
+          "sql": "CREATE UNIQUE INDEX IF NOT EXISTS reading_positions_owner_scope ON reading_positions (owner_id, scope) WHERE deleted_at IS NULL"
         }
       ]
     },
@@ -1244,7 +1244,7 @@
       "sql": [
         {
           "dialect": "sqlite",
-          "sql": "CREATE INDEX user_plans_owner ON user_plans (owner_id, status)"
+          "sql": "CREATE INDEX IF NOT EXISTS user_plans_owner ON user_plans (owner_id, status)"
         }
       ]
     },
@@ -1253,7 +1253,7 @@
       "sql": [
         {
           "dialect": "sqlite",
-          "sql": "CREATE INDEX sync_outbox_due ON sync_outbox (next_attempt_at, id)"
+          "sql": "CREATE INDEX IF NOT EXISTS sync_outbox_due ON sync_outbox (next_attempt_at, id)"
         }
       ]
     }

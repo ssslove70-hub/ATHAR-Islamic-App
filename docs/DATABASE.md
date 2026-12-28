@@ -152,7 +152,8 @@ user_sync_<table>  -- نسخ سحابية لجداول المستخدم مع upd
   - لقطة المخطط v1 في `drift_schemas/athar_database/drift_schema_v1.json`، ومساعداتها المولّدة في `test/generated_migrations/`. يختبر `test/core/database/schema_test.dart` أن آخر لقطة تساوي `schemaVersion`، وأن القاعدة الجديدة تطابق اللقطة، وأن بيانات v1 تبقى عند فتحها بالكود الحالي.
   - عند أي رفع للإصدار: `dart run drift_dev schema dump lib/core/database/athar_database.dart drift_schemas/athar_database/` ثم `dart run drift_dev schema generate --data-classes --companions drift_schemas/athar_database/ test/generated_migrations/`، ثم اختبار ترقية لكل إصدار سابق.
   - إعدادات الصلاة لا تحتاج ترقية مخطط: صيغتها رقم داخل الجدول (`prayer.format`).
-  - **v2 (المرحلة 3):** إضافة فقط؛ جداول v1 (المسبحة و`user_settings`) لا تُمس. قاعدة من إصدار أحدث تُفتح دون أي تغيير (لا ترقية عكسية تحذف شيئًا).
+  - **v2 (المرحلة 3):** إضافة فقط؛ جداول v1 (المسبحة و`user_settings`) لا تُمس. قاعدة من إصدار أحدث تُفتح وتبقى بياناتها كما هي (لا ترقية عكسية تحذف شيئًا).
+  - **قاعدة إلزامية لكل ترحيل:** Drift يعيد كتابة `user_version` إلى `schemaVersion` الحالي عند فتح قاعدة بإصدار مختلف. فبعد تثبيت نسخة أقدم ثم العودة إلى الأحدث تُعاد خطوات الترقية على مخطط موجود. لذلك كل خطوة يجب أن تكون قابلة للتكرار: الجداول بـ `IF NOT EXISTS` (يفعله `createTable`)، والفهارس بـ `CREATE INDEX IF NOT EXISTS`، وإضافة عمود بعد التحقق من وجوده. يختبر ذلك «ترقية مكررة بعد الرجوع إلى v1» في `schema_test.dart`.
 - سحابيًا: ملفات `supabase/migrations/<timestamp>_<name>.sql` تُراجع في PR.
   - تُختبر محليًا بـ `supabase/tests/run_local.sh`: خادم PostgreSQL مؤقت (15 أو أحدث) يُنشأ في مجلد مؤقت ويُحذف بعده، مع بديل لمخطط `auth` (`stub_auth.sql`)، ثم `rls_test.sql`. لا اتصال خارجي.
   - هذا ضمان جزئي: يُعاد التشغيل على مشروع Supabase الفعلي عند إنشائه.

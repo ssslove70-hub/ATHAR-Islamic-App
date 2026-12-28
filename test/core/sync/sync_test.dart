@@ -258,6 +258,96 @@ void main() {
       );
     });
 
+    test(
+      'سجل أعاده الخادم حيًا وعند الجهاز علامة حية أخرى بالمرجع نفسه',
+      () async {
+        final bm = RefCollectionRepository.bookmarks(
+          db,
+          _owner,
+          clock: clock.call,
+        );
+        final x = await bm.add(_ayah);
+        clock.tick();
+        await bm.remove(_ayah);
+        clock.tick();
+        final y = await bm.add(_ayah);
+        await db.delete(db.syncOutbox).go(); // كأنها دُفعت
+        final xRow = await (db.select(
+          db.bookmarks,
+        )..where((t) => t.id.equals(x.id))).getSingle();
+        clock.tick();
+        // جهاز آخر أعاد X حيًا بإصدار أعلى.
+        final remote = {
+          ...xRow.toJson(),
+          'deletedAt': null,
+          'version': xRow.version + 1,
+          'updatedAt': clock.t.millisecondsSinceEpoch,
+        };
+        expect(
+          await applier.apply(SyncEntity.bookmarks, remote),
+          RemoteOutcome.replaced,
+        );
+        expect((await bm.all()).single.id, x.id);
+        final yRow = await (db.select(
+          db.bookmarks,
+        )..where((t) => t.id.equals(y.id))).getSingle();
+        expect(yRow.deletedAt, isNotNull);
+        final log = await outbox();
+        expect(log.map((o) => (o.rowId, o.op)), [(y.id, SyncOp.delete)]);
+      },
+    );
+
+    test('تحديث من الخادم لسجل حي لا يحذفه هو نفسه', () async {
+      final bm = RefCollectionRepository.bookmarks(
+        db,
+        _owner,
+        clock: clock.call,
+      );
+      final x = await bm.add(_ayah);
+      await db.delete(db.syncOutbox).go();
+      final row = await (db.select(
+        db.bookmarks,
+      )..where((t) => t.id.equals(x.id))).getSingle();
+      clock.tick();
+      await applier.apply(SyncEntity.bookmarks, {
+        ...row.toJson(),
+        'version': 2,
+        'updatedAt': clock.t.millisecondsSinceEpoch,
+      });
+      final after = await (db.select(
+        db.bookmarks,
+      )..where((t) => t.id.equals(x.id))).getSingle();
+      expect((after.deletedAt, after.version), (null, 2));
+      expect(await outbox(), isEmpty);
+    });
+
+    test(
+      'موضع أعاده الخادم حيًا وعند الجهاز موضع حي آخر للنطاق نفسه',
+      () async {
+        final pos = ReadingPositionRepository(db, _owner, clock: clock.call);
+        await pos.set('quran', '1:1');
+        final old = await db.select(db.readingPositions).getSingle();
+        clock.tick();
+        await pos.clear('quran');
+        clock.tick();
+        await pos.set('quran', '2:1');
+        await db.delete(db.syncOutbox).go();
+        clock.tick();
+        await applier.apply(SyncEntity.readingPositions, {
+          ...old.toJson(),
+          'refKey': '18:1',
+          'deletedAt': null,
+          'version': old.version + 5,
+          'updatedAt': clock.t.millisecondsSinceEpoch,
+        });
+        expect(await pos.get('quran'), '18:1');
+        final live = await (db.select(
+          db.readingPositions,
+        )..where((t) => t.deletedAt.isNull())).get();
+        expect(live.single.id, old.id);
+      },
+    );
+
     test('موضع قراءة من جهاز آخر يحل محل الموضع الحي المحلي', () async {
       final pos = ReadingPositionRepository(db, _owner, clock: clock.call);
       await pos.set('quran', '1:1');

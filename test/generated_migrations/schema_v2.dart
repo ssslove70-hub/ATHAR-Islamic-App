@@ -3667,27 +3667,27 @@ class DatabaseAtV2 extends GeneratedDatabase {
   );
   late final Index bookmarksOwnerRef = Index(
     'bookmarks_owner_ref',
-    'CREATE UNIQUE INDEX bookmarks_owner_ref ON bookmarks (owner_id, ref_type, ref_key) WHERE deleted_at IS NULL',
+    'CREATE UNIQUE INDEX IF NOT EXISTS bookmarks_owner_ref ON bookmarks (owner_id, ref_type, ref_key) WHERE deleted_at IS NULL',
   );
   late final Index favoritesOwnerRef = Index(
     'favorites_owner_ref',
-    'CREATE UNIQUE INDEX favorites_owner_ref ON favorites (owner_id, ref_type, ref_key) WHERE deleted_at IS NULL',
+    'CREATE UNIQUE INDEX IF NOT EXISTS favorites_owner_ref ON favorites (owner_id, ref_type, ref_key) WHERE deleted_at IS NULL',
   );
   late final Index notesOwnerRef = Index(
     'notes_owner_ref',
-    'CREATE INDEX notes_owner_ref ON notes (owner_id, ref_type, ref_key)',
+    'CREATE INDEX IF NOT EXISTS notes_owner_ref ON notes (owner_id, ref_type, ref_key)',
   );
   late final Index readingPositionsOwnerScope = Index(
     'reading_positions_owner_scope',
-    'CREATE UNIQUE INDEX reading_positions_owner_scope ON reading_positions (owner_id, scope) WHERE deleted_at IS NULL',
+    'CREATE UNIQUE INDEX IF NOT EXISTS reading_positions_owner_scope ON reading_positions (owner_id, scope) WHERE deleted_at IS NULL',
   );
   late final Index userPlansOwner = Index(
     'user_plans_owner',
-    'CREATE INDEX user_plans_owner ON user_plans (owner_id, status)',
+    'CREATE INDEX IF NOT EXISTS user_plans_owner ON user_plans (owner_id, status)',
   );
   late final Index syncOutboxDue = Index(
     'sync_outbox_due',
-    'CREATE INDEX sync_outbox_due ON sync_outbox (next_attempt_at, id)',
+    'CREATE INDEX IF NOT EXISTS sync_outbox_due ON sync_outbox (next_attempt_at, id)',
   );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
