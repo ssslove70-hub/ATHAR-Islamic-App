@@ -28,6 +28,7 @@ environment:
 # the latest version available on pub.dev. To see which dependencies have newer
 # versions available, run `flutter pub outdated`.
 dependencies:
+  crypto: ^3.0.8
   cupertino_ui: ^1.1.8
   flutter:
     sdk: flutter
@@ -67,6 +68,9 @@ flutter:
     - assets/fonts/OFL-NotoSansArabic.txt
     - assets/fonts/OFL-NotoNaskhArabic.txt
     - assets/fonts/OFL-Amiri.txt
+    # نص القرآن وبياناته من Tanzil كما نُزّلا — انظر assets/quran/README.md.
+    - assets/quran/quran-uthmani.txt
+    - assets/quran/quran-data.xml
 
   # خطوط عربية مضمّنة محليًا (SIL OFL 1.1) — انظر assets/fonts/README.md.
   fonts:

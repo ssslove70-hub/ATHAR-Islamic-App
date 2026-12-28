@@ -644,7 +644,7 @@ abstract class AppLocalizations {
   /// No description provided for @quranStatusMessage.
   ///
   /// In ar, this message translates to:
-  /// **'الواجهة جاهزة للتطوير؛ يُضاف النص القرآني الموثق (Tanzil) والتصفح والبحث في المرحلة 4.'**
+  /// **'نص المصحف من Tanzil مضمّن ومحقق البصمة (114 سورة، 6236 آية). عرض الآيات ينتظر اعتماد خط عثماني متخصص، ثم التصفح والبحث في المرحلة 4.'**
   String get quranStatusMessage;
 
   /// No description provided for @quranTabSurahs.
@@ -1888,6 +1888,167 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'بحث في البيانات الوصفية للمنشورات العلمية ومعرّفات DOI.'**
   String get researchSrcCrossrefDesc;
+
+  /// No description provided for @quranMeccan.
+  ///
+  /// In ar, this message translates to:
+  /// **'مكية'**
+  String get quranMeccan;
+
+  /// No description provided for @quranMedinan.
+  ///
+  /// In ar, this message translates to:
+  /// **'مدنية'**
+  String get quranMedinan;
+
+  /// No description provided for @quranSurahMeta.
+  ///
+  /// In ar, this message translates to:
+  /// **'{place} · عدد الآيات: {count}'**
+  String quranSurahMeta(String place, String count);
+
+  /// No description provided for @quranSurahSemantics.
+  ///
+  /// In ar, this message translates to:
+  /// **'سورة {name}، رقم {number}، {place}، عدد الآيات: {count}'**
+  String quranSurahSemantics(
+    String number,
+    String name,
+    String place,
+    String count,
+  );
+
+  /// No description provided for @quranTextAwaitsFont.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفهرس من بيانات Tanzil. فتح السورة وعرض آياتها ينتظر اعتماد خط عثماني متخصص، فلا يُعرض النص القرآني بخط غير متخصص.'**
+  String get quranTextAwaitsFont;
+
+  /// No description provided for @quranSourceAttribution.
+  ///
+  /// In ar, this message translates to:
+  /// **'نص القرآن الكريم وبياناته من مشروع Tanzil (tanzil.net)، الإصدار 1.1، برخصة CC BY 3.0، دون أي تعديل.'**
+  String get quranSourceAttribution;
+
+  /// No description provided for @quranOpenTanzil.
+  ///
+  /// In ar, this message translates to:
+  /// **'افتح tanzil.net'**
+  String get quranOpenTanzil;
+
+  /// No description provided for @quranLoadFailedTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر تحميل نص المصحف'**
+  String get quranLoadFailedTitle;
+
+  /// No description provided for @quranLoadFailedBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'الملف لا يطابق المصدر الموثق أو تعذّرت قراءته، فلا يُعرض منه شيء.'**
+  String get quranLoadFailedBody;
+
+  /// No description provided for @quranAyahIdentity.
+  ///
+  /// In ar, this message translates to:
+  /// **'سورة {surah}، الآية {ayah}'**
+  String quranAyahIdentity(String surah, String ayah);
+
+  /// No description provided for @quranAyahOf.
+  ///
+  /// In ar, this message translates to:
+  /// **'الآية {ayah} من {count}'**
+  String quranAyahOf(String ayah, String count);
+
+  /// No description provided for @quranPrevAyah.
+  ///
+  /// In ar, this message translates to:
+  /// **'الآية السابقة'**
+  String get quranPrevAyah;
+
+  /// No description provided for @quranNextAyah.
+  ///
+  /// In ar, this message translates to:
+  /// **'الآية التالية'**
+  String get quranNextAyah;
+
+  /// No description provided for @quranChooseAyah.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر الآية'**
+  String get quranChooseAyah;
+
+  /// No description provided for @quranAyahTextAwaitsFont.
+  ///
+  /// In ar, this message translates to:
+  /// **'نص هذه الآية مضمّن ومتحقق من بصمته، ويظهر هنا حين يُعتمد خط المصحف العثماني.'**
+  String get quranAyahTextAwaitsFont;
+
+  /// No description provided for @quranSurahNotFound.
+  ///
+  /// In ar, this message translates to:
+  /// **'السورة غير موجودة'**
+  String get quranSurahNotFound;
+
+  /// No description provided for @quranSurahNotFoundBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم السورة في الرابط خارج 1–114.'**
+  String get quranSurahNotFoundBody;
+
+  /// No description provided for @quranContinueTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'متابعة القراءة'**
+  String get quranContinueTitle;
+
+  /// No description provided for @quranContinueBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'سورة {surah}، الآية {ayah} — آخر موضع في هذه الجلسة، ولا يُحفظ بعد إغلاق التطبيق بعد.'**
+  String quranContinueBody(String surah, String ayah);
+
+  /// No description provided for @tafsirTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'التفسير المختصر للآية {ref}'**
+  String tafsirTitle(String ref);
+
+  /// No description provided for @tafsirSourceName.
+  ///
+  /// In ar, this message translates to:
+  /// **'المختصر في تفسير القرآن الكريم'**
+  String get tafsirSourceName;
+
+  /// No description provided for @tafsirPublisher.
+  ///
+  /// In ar, this message translates to:
+  /// **'إصدار مركز تفسير للدراسات القرآنية'**
+  String get tafsirPublisher;
+
+  /// No description provided for @tafsirNotBundled.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يثبت بعد ترخيص يسمح بتضمين نص هذا التفسير في التطبيق، فلا يُعرض منه شيء هنا. يمكنك الرجوع إلى تفسير الآية في الموقع الرسمي للمركز.'**
+  String get tafsirNotBundled;
+
+  /// No description provided for @tafsirOpenOfficial.
+  ///
+  /// In ar, this message translates to:
+  /// **'افتح الموقع الرسمي'**
+  String get tafsirOpenOfficial;
+
+  /// No description provided for @recitationTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاستماع'**
+  String get recitationTitle;
+
+  /// No description provided for @recitationUnavailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'التلاوات غير متاحة بعد: لم يثبت مصدر تسجيلات يسمح باستخدامها داخل التطبيق، ويحتاج المشغل إلى حزمة صوت لم تُعتمد بعد.'**
+  String get recitationUnavailable;
 }
 
 class _AppLocalizationsDelegate

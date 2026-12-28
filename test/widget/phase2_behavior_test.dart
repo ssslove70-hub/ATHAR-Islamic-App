@@ -74,11 +74,20 @@ void main() {
       expect(find.byKey(const Key('hifz-progress')), findsOneWidget);
     });
 
-    testWidgets('القرآن: البحث معطل ولا توجد قائمة سور مخترعة', (tester) async {
+    // تغيّر عمدًا مع تضمين Tanzil: قائمة السور صارت من البيانات المحققة،
+    // فلا يُشترط غياب «الفاتحة»، بل أن يكون اسمها داخل الفهرس المحقق فقط،
+    // وألا تُعرض آيات قبل اعتماد الخط العثماني.
+    testWidgets('القرآن: البحث معطل، والسور من بيانات Tanzil فقط، ولا آيات', (tester) async {
       await _open(tester, AppRoutes.quran);
       final search = tester.widget<TextField>(find.byKey(const Key('quran-search')));
       expect(search.enabled, isFalse);
-      expect(find.text('الفاتحة'), findsNothing);
+      final fatiha = find.text('الفاتحة', skipOffstage: false);
+      expect(
+        find.descendant(of: find.byKey(const Key('surah-1'), skipOffstage: false), matching: fatiha),
+        findsNWidgets(fatiha.evaluate().length),
+      );
+      final ayah = tanzilFromFiles().ayahs[1].text;
+      expect(find.textContaining(ayah, skipOffstage: false), findsNothing);
       expect(find.textContaining('المرحلة 4'), findsOneWidget);
     });
 

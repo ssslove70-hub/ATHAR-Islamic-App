@@ -299,7 +299,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get quranStatusMessage =>
-      'The interface is ready; the verified Quran text (Tanzil), browsing and search are added in Phase 4.';
+      'The Tanzil Quran text is bundled and its fingerprint verified (114 surahs, 6236 verses). Showing the verses awaits approval of a specialised Uthmani font; browsing and search follow in Phase 4.';
 
   @override
   String get quranTabSurahs => 'Surahs';
@@ -1010,4 +1010,107 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get researchSrcCrossrefDesc =>
       'Search scholarly publication metadata and DOIs.';
+
+  @override
+  String get quranMeccan => 'Meccan';
+
+  @override
+  String get quranMedinan => 'Medinan';
+
+  @override
+  String quranSurahMeta(String place, String count) {
+    return '$place · Verses: $count';
+  }
+
+  @override
+  String quranSurahSemantics(
+    String number,
+    String name,
+    String place,
+    String count,
+  ) {
+    return 'Surah $name, number $number, $place, verses: $count';
+  }
+
+  @override
+  String get quranTextAwaitsFont =>
+      'The index comes from Tanzil data. Opening a surah and showing its verses awaits approval of a specialised Uthmani font, so the Quran text is never shown in a non-specialised font.';
+
+  @override
+  String get quranSourceAttribution =>
+      'The Quran text and data are from the Tanzil Project (tanzil.net), version 1.1, under CC BY 3.0, unchanged.';
+
+  @override
+  String get quranOpenTanzil => 'Open tanzil.net';
+
+  @override
+  String get quranLoadFailedTitle => 'The Quran text could not be loaded';
+
+  @override
+  String get quranLoadFailedBody =>
+      'The file does not match the verified source or could not be read, so nothing from it is shown.';
+
+  @override
+  String quranAyahIdentity(String surah, String ayah) {
+    return 'Surah $surah, verse $ayah';
+  }
+
+  @override
+  String quranAyahOf(String ayah, String count) {
+    return 'Verse $ayah of $count';
+  }
+
+  @override
+  String get quranPrevAyah => 'Previous verse';
+
+  @override
+  String get quranNextAyah => 'Next verse';
+
+  @override
+  String get quranChooseAyah => 'Choose a verse';
+
+  @override
+  String get quranAyahTextAwaitsFont =>
+      'This verse\'s text is bundled and its fingerprint verified; it appears here once the Uthmani mushaf font is approved.';
+
+  @override
+  String get quranSurahNotFound => 'Surah not found';
+
+  @override
+  String get quranSurahNotFoundBody =>
+      'The surah number in the link is outside 1–114.';
+
+  @override
+  String get quranContinueTitle => 'Continue reading';
+
+  @override
+  String quranContinueBody(String surah, String ayah) {
+    return 'Surah $surah, verse $ayah — last position in this session; it is not yet kept after the app closes.';
+  }
+
+  @override
+  String tafsirTitle(String ref) {
+    return 'Al-Mukhtasar tafsir of verse $ref';
+  }
+
+  @override
+  String get tafsirSourceName => 'Al-Mukhtasar fi Tafsir al-Qur\'an al-Karim';
+
+  @override
+  String get tafsirPublisher =>
+      'Published by the Tafsir Center for Quranic Studies';
+
+  @override
+  String get tafsirNotBundled =>
+      'No license yet permits including this tafsir\'s text in the app, so none of it is shown here. You can read the verse\'s tafsir on the Center\'s official website.';
+
+  @override
+  String get tafsirOpenOfficial => 'Open the official site';
+
+  @override
+  String get recitationTitle => 'Listening';
+
+  @override
+  String get recitationUnavailable =>
+      'Recitations are not available yet: no recording source has been confirmed to permit use inside the app, and the player needs an audio package that is not yet approved.';
 }
