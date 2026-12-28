@@ -14,12 +14,13 @@ import '../domain/madhab.dart';
 import '../domain/prayer_settings.dart';
 import '../domain/prayer_times.dart';
 import 'prayer_labels.dart';
+import 'prayer_save_status.dart';
 
 /// عرض المحتوى الذي يبدأ عنده التخطيط بعمودين.
 const _twoColumnWidth = 760.0;
 
 /// إعدادات المواقيت: الطريقة، والعصر، وخطوط العرض العالية، والتعديلات،
-/// والموقع اليدوي. كلها في الذاكرة حتى يُضاف الحفظ.
+/// والموقع اليدوي. تُحفظ على الجهاز بعد كل تغيير (انظر prayer_persistence.dart).
 class PrayerSettingsScreen extends ConsumerWidget {
   const PrayerSettingsScreen({super.key});
 
@@ -28,17 +29,10 @@ class PrayerSettingsScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final prayer = ref.watch(settingsProvider.select((s) => s.prayer));
     final controller = ref.read(settingsProvider.notifier);
-    final theme = Theme.of(context);
 
-    final note = Padding(
-      padding: const EdgeInsets.only(top: AtharSpacing.sm),
-      child: Text(
-        l10n.prayerNotSavedNote,
-        key: const Key('prayer-settings-not-saved'),
-        style: theme.textTheme.bodySmall?.copyWith(
-          color: theme.colorScheme.onSurfaceVariant,
-        ),
-      ),
+    const note = Padding(
+      padding: EdgeInsets.only(top: AtharSpacing.sm),
+      child: PrayerSaveStatusNote(key: Key('prayer-settings-not-saved')),
     );
     final method = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -114,6 +108,7 @@ class PrayerSettingsScreen extends ConsumerWidget {
       title: l10n.prayerSettingsTitle,
       body: AtharListView(
         children: [
+          const PrayerRestoreBanner(),
           note,
           LayoutBuilder(
             builder: (context, constraints) {

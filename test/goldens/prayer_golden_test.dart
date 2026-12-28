@@ -3,6 +3,7 @@ library;
 
 import 'package:athar/core/router/app_router.dart';
 import 'package:athar/features/clock/data/time_zone_service.dart';
+import 'package:athar/features/prayer/presentation/prayer_persistence.dart';
 import 'package:athar/features/settings/presentation/settings_controller.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -54,6 +55,7 @@ const _screens = <String, String>{
   'prayer_ready': AppRoutes.prayer,
   'home_prayer_ready': AppRoutes.home,
   'prayer_settings': AppRoutes.prayerSettings,
+  'qibla_ready': AppRoutes.qibla,
 };
 
 void main() {
@@ -67,11 +69,26 @@ void main() {
           tester.view.devicePixelRatio = config.dpr;
           addTearDown(tester.view.reset);
 
-          final c = makeContainer();
+          // مخزن فوري: الصور تُظهر حالة الحفظ الفعلية «محفوظ».
+          final c = makeContainer(
+            overrides: [
+              prayerSettingsStoreProvider.overrideWithValue(
+                InstantPrayerStore(),
+              ),
+            ],
+          );
           final ctrl = c.read(settingsProvider.notifier)
             ..setLanguage(config.lang)
             ..setThemeMode(config.mode);
-          if (screen != 'prayer_settings') {
+          if (screen == 'qibla_ready') {
+            // لندن للاختبار فقط: موقع بعيد يُظهر خط الاتجاه بوضوح.
+            ctrl.setPrayerLocation(
+              latitude: 51.5074,
+              longitude: -0.1278,
+              timeZoneId: 'Europe/London',
+              label: config.lang == 'ar' ? 'لندن' : 'London',
+            );
+          } else if (screen != 'prayer_settings') {
             ctrl
               ..setPrayerMethod('umm_al_qura')
               ..setPrayerLocation(

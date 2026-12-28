@@ -1409,18 +1409,6 @@ abstract class AppLocalizations {
   /// **'المسافة إلى الكعبة'**
   String get qiblaDistance;
 
-  /// No description provided for @qiblaAccuracy.
-  ///
-  /// In ar, this message translates to:
-  /// **'دقة الاتجاه'**
-  String get qiblaAccuracy;
-
-  /// No description provided for @qiblaNotActive.
-  ///
-  /// In ar, this message translates to:
-  /// **'لا يُحسب اتجاه القبلة في هذه النسخة. تُفعَّل الخدمة في المرحلة 9 بعد التحقق من الحساب باختبارات مرجعية، ولن يُعرض أي اتجاه قبل ذلك.'**
-  String get qiblaNotActive;
-
   /// No description provided for @compassPreview.
   ///
   /// In ar, this message translates to:
@@ -1448,8 +1436,194 @@ abstract class AppLocalizations {
   /// No description provided for @qiblaArrowLegend.
   ///
   /// In ar, this message translates to:
-  /// **'سهم القبلة يظهر فقط عند توفر موقع ومستشعر بدقة كافية.'**
+  /// **'يُظهر الخط الاتجاه المحسوب نسبةً إلى الشمال الحقيقي في أعلى القرص.'**
   String get qiblaArrowLegend;
+
+  /// No description provided for @qiblaComputedTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتجاه محسوب، لا بوصلة حية'**
+  String get qiblaComputedTitle;
+
+  /// No description provided for @qiblaComputedBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'يُحسب الاتجاه من الإحداثيات التي أدخلتها. القرص لا يقرأ أي مستشعر ولا يدور مع الهاتف، والشمال الحقيقي في أعلاه دائمًا.'**
+  String get qiblaComputedBody;
+
+  /// No description provided for @qiblaNoLocationTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يُحدَّد موقع'**
+  String get qiblaNoLocationTitle;
+
+  /// No description provided for @qiblaNoLocationBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل إحداثيات موقعك في إعدادات المواقيت لحساب القبلة. الموقع نفسه يُستعمل لمواقيت الصلاة.'**
+  String get qiblaNoLocationBody;
+
+  /// No description provided for @qiblaSetLocation.
+  ///
+  /// In ar, this message translates to:
+  /// **'حدّد الموقع'**
+  String get qiblaSetLocation;
+
+  /// No description provided for @qiblaChangeLocation.
+  ///
+  /// In ar, this message translates to:
+  /// **'غيّر الموقع'**
+  String get qiblaChangeLocation;
+
+  /// No description provided for @qiblaAngleValue.
+  ///
+  /// In ar, this message translates to:
+  /// **'{angle}° من الشمال الحقيقي'**
+  String qiblaAngleValue(String angle);
+
+  /// No description provided for @qiblaDistanceValue.
+  ///
+  /// In ar, this message translates to:
+  /// **'نحو {km} كم'**
+  String qiblaDistanceValue(String km);
+
+  /// No description provided for @qiblaDirection.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاتجاه'**
+  String get qiblaDirection;
+
+  /// No description provided for @qiblaLocationSource.
+  ///
+  /// In ar, this message translates to:
+  /// **'مصدر الموقع'**
+  String get qiblaLocationSource;
+
+  /// No description provided for @qiblaLocationManual.
+  ///
+  /// In ar, this message translates to:
+  /// **'إدخال يدوي'**
+  String get qiblaLocationManual;
+
+  /// No description provided for @qiblaAtKaabaTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أنت عند الكعبة'**
+  String get qiblaAtKaabaTitle;
+
+  /// No description provided for @qiblaAtKaabaBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'على بعد نحو كيلومتر من الكعبة لا يفيد اتجاه محسوب من الإحداثيات، فلا يُعرض اتجاه.'**
+  String get qiblaAtKaabaBody;
+
+  /// No description provided for @qiblaAntipodeTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا اتجاه واحد هنا'**
+  String get qiblaAntipodeTitle;
+
+  /// No description provided for @qiblaAntipodeBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا الموقع في الجهة المقابلة للكعبة من الأرض، فكل الاتجاهات تصل إليها بمسافة متقاربة. لا يُعرض اتجاه.'**
+  String get qiblaAntipodeBody;
+
+  /// No description provided for @qiblaSensitiveNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا الموقع يبعد أكثر من 19,000 كم عن الكعبة، وهنا يغيّر خطأ صغير في الإحداثيات الاتجاه بوضوح. تحقّق من إحداثياتك.'**
+  String get qiblaSensitiveNote;
+
+  /// No description provided for @qiblaLimitsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'حدود الدقة'**
+  String get qiblaLimitsTitle;
+
+  /// No description provided for @qiblaLimitTrueNorth.
+  ///
+  /// In ar, this message translates to:
+  /// **'تُقاس الزاوية من الشمال الحقيقي. البوصلة المغناطيسية تشير إلى الشمال المغناطيسي، والفرق بينهما (الانحراف المغناطيسي) يختلف بالمكان والسنة وقد يتجاوز 10°.'**
+  String get qiblaLimitTrueNorth;
+
+  /// No description provided for @qiblaLimitSphere.
+  ///
+  /// In ar, this message translates to:
+  /// **'تُعامل الأرض ككرة. في المدن المختبرة يختلف هذا عن الشكل الإهليلجي الدقيق بأقل من 0.2° في الاتجاه و0.5% في المسافة.'**
+  String get qiblaLimitSphere;
+
+  /// No description provided for @qiblaLimitCoordinates.
+  ///
+  /// In ar, this message translates to:
+  /// **'دقة النتيجة من دقة الإحداثيات المدخلة.'**
+  String get qiblaLimitCoordinates;
+
+  /// No description provided for @qiblaLimitInterference.
+  ///
+  /// In ar, this message translates to:
+  /// **'إن استعملت بوصلة فأبعدها عن المعادن والمغانط والأجهزة الإلكترونية.'**
+  String get qiblaLimitInterference;
+
+  /// No description provided for @qiblaDialSemantics.
+  ///
+  /// In ar, this message translates to:
+  /// **'قرص ثابت، الشمال الحقيقي في أعلاه. خط القبلة عند {angle} درجة، {direction}.'**
+  String qiblaDialSemantics(String angle, String direction);
+
+  /// No description provided for @qiblaDialNoLine.
+  ///
+  /// In ar, this message translates to:
+  /// **'قرص ثابت، الشمال الحقيقي في أعلاه. لا خط قبلة بلا موقع.'**
+  String get qiblaDialNoLine;
+
+  /// No description provided for @compassPointNorth.
+  ///
+  /// In ar, this message translates to:
+  /// **'شمال'**
+  String get compassPointNorth;
+
+  /// No description provided for @compassPointNorthEast.
+  ///
+  /// In ar, this message translates to:
+  /// **'شمال شرق'**
+  String get compassPointNorthEast;
+
+  /// No description provided for @compassPointEast.
+  ///
+  /// In ar, this message translates to:
+  /// **'شرق'**
+  String get compassPointEast;
+
+  /// No description provided for @compassPointSouthEast.
+  ///
+  /// In ar, this message translates to:
+  /// **'جنوب شرق'**
+  String get compassPointSouthEast;
+
+  /// No description provided for @compassPointSouth.
+  ///
+  /// In ar, this message translates to:
+  /// **'جنوب'**
+  String get compassPointSouth;
+
+  /// No description provided for @compassPointSouthWest.
+  ///
+  /// In ar, this message translates to:
+  /// **'جنوب غرب'**
+  String get compassPointSouthWest;
+
+  /// No description provided for @compassPointWest.
+  ///
+  /// In ar, this message translates to:
+  /// **'غرب'**
+  String get compassPointWest;
+
+  /// No description provided for @compassPointNorthWest.
+  ///
+  /// In ar, this message translates to:
+  /// **'شمال غرب'**
+  String get compassPointNorthWest;
 
   /// No description provided for @northNote.
   ///
@@ -1966,6 +2140,96 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'هذه الإعدادات في الذاكرة فقط، وتُفقد عند إغلاق التطبيق حتى يُضاف الحفظ.'**
   String get prayerNotSavedNote;
+
+  /// No description provided for @prayerSavedNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'محفوظة على هذا الجهاز. تُحفظ الإحداثيات بأربع منازل عشرية (نحو 11 م).'**
+  String get prayerSavedNote;
+
+  /// No description provided for @prayerSavingNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'جارٍ الحفظ على هذا الجهاز…'**
+  String get prayerSavingNote;
+
+  /// No description provided for @prayerSaveFailedNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر الحفظ على هذا الجهاز. ستُفقد آخر التغييرات عند إغلاق التطبيق.'**
+  String get prayerSaveFailedNote;
+
+  /// No description provided for @prayerSaveRetry.
+  ///
+  /// In ar, this message translates to:
+  /// **'أعد المحاولة'**
+  String get prayerSaveRetry;
+
+  /// No description provided for @prayerRestoreTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم تُستعد بعض إعدادات الصلاة المحفوظة'**
+  String get prayerRestoreTitle;
+
+  /// No description provided for @prayerReadFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّرت قراءة إعدادات الصلاة المحفوظة. لا يُكتب فوق المحفوظ حتى تغيّر أحد الإعدادات.'**
+  String get prayerReadFailed;
+
+  /// No description provided for @prayerRestoreNewerFormat.
+  ///
+  /// In ar, this message translates to:
+  /// **'حُفظت بإصدار أحدث من التطبيق، فاستُعيد ما يفهمه هذا الإصدار فقط.'**
+  String get prayerRestoreNewerFormat;
+
+  /// No description provided for @prayerRestoreInvalidFormat.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يكن للبيانات المحفوظة رقم صيغة صالح، فاستُعيد ما أمكنت قراءته.'**
+  String get prayerRestoreInvalidFormat;
+
+  /// No description provided for @prayerRestoreUnknownMethod.
+  ///
+  /// In ar, this message translates to:
+  /// **'طريقة الحساب المحفوظة لم تعد متاحة. اختر طريقة من جديد.'**
+  String get prayerRestoreUnknownMethod;
+
+  /// No description provided for @prayerRestoreInvalidMadhab.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعداد العصر المحفوظ غير صالح، فأُعيد إلى الجمهور.'**
+  String get prayerRestoreInvalidMadhab;
+
+  /// No description provided for @prayerRestoreInvalidRule.
+  ///
+  /// In ar, this message translates to:
+  /// **'قاعدة خطوط العرض العالية المحفوظة غير صالحة، فأُعيدت إلى التلقائي.'**
+  String get prayerRestoreInvalidRule;
+
+  /// No description provided for @prayerRestoreInvalidAdjustment.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل محفوظ أو أكثر غير صالح، فأُعيد إلى 0.'**
+  String get prayerRestoreInvalidAdjustment;
+
+  /// No description provided for @prayerRestoreInvalidLocation.
+  ///
+  /// In ar, this message translates to:
+  /// **'الموقع المحفوظ ناقص أو غير صالح، فأُزيل. أدخله من جديد.'**
+  String get prayerRestoreInvalidLocation;
+
+  /// No description provided for @prayerRestoreUnknownTimeZone.
+  ///
+  /// In ar, this message translates to:
+  /// **'المنطقة الزمنية للموقع المحفوظ لم تعد معروفة، فأُزيل الموقع. أدخله من جديد.'**
+  String get prayerRestoreUnknownTimeZone;
+
+  /// No description provided for @prayerRestoreDismiss.
+  ///
+  /// In ar, this message translates to:
+  /// **'إغلاق'**
+  String get prayerRestoreDismiss;
 
   /// No description provided for @prayerCoordinates.
   ///

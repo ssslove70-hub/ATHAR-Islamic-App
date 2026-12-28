@@ -29,6 +29,8 @@ const _screens = <String, String>{
   'calendar': AppRoutes.calendar,
   // قبل الإعداد: حالة فارغة بلا أوقات. الحالة الجاهزة في prayer_golden_test.
   'prayer': AppRoutes.prayer,
+  // بلا موقع: لا خط ولا زاوية. الحالة الجاهزة في prayer_golden_test.
+  'qibla': AppRoutes.qibla,
 };
 
 void main() {

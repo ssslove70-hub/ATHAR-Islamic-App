@@ -60,7 +60,7 @@ docs/
 | التنسيق والترجمة | `intl`, `flutter_localizations` | 0.20.x / SDK | 1 |
 | التقويم الهجري (أم القرى) | `hijri` | 3.0.1 | 1 |
 | المناطق الزمنية | `timezone` | 0.11.2 | 1 |
-| SQLite | `drift` (+ `drift_flutter`) | 2.36.0 | 3 |
+| SQLite | `drift` و`sqlite3` و`path_provider` و`path` (للتطوير: `drift_dev` و`build_runner`) | 2.36.0 / 3.9.4 / 2.1.7 / 1.9.1 (2.36.0 / 2.17.2) | 3، ودخلت فرع الصلاة مع P4 من `35c16ee` كما هي |
 | الخادم | `supabase_flutter` | 2.18.5 | 3 |
 | التخزين الآمن | `flutter_secure_storage` | 11.2.0 | 3 |
 | الاتصال | `connectivity_plus` | 7.3.2 | 3 |
@@ -85,7 +85,29 @@ docs/
 - منطقة الموقع الزمنية جزء من `PrayerLocation`، مستقلة عن منطقة الساعة `AppSettings.timeZoneId`: يوم الصلاة المحلي وعرض الأوقات من منطقة الموقع، فلا يتغيران بتغيير منطقة الساعة.
 - `prayerViewProvider` (`lib/features/prayer/presentation/prayer_providers.dart`) يُرجع حالة مغلقة `PrayerView`: `PrayerNotConfigured` (لا أوقات)، أو `PrayerUnavailable` (رجع الحساب `null`)، أو `PrayerReady`. الواجهات تفرّع على الحالة بـ `switch`، فلا تُعرض أوقات بغير `PrayerReady`.
 - أوقات اليوم تُحسب مرة لكل (إعدادات، تاريخ محلي) عبر `prayerTimesForDateProvider`، والنبضة كل ثانية تعيد حساب المتبقي فقط.
-- لا تخزين دائم في هذه المرحلة: الإعدادات في الذاكرة، وتنبيه ظاهر بذلك في الشاشتين.
+- الحفظ الدائم في P4 أدناه.
+
+**حفظ إعدادات الصلاة (P4):**
+- أساس القاعدة من Commit `35c16ee` في فرع المسبحة، كما هو: `lib/core/database/` (`AtharDatabase` بـ schemaVersion 1، والجداول `tasbeeh_sessions` و`tasbeeh_day_counts` و`user_settings`)، و`openAtharConnection()` بملف `athar.sqlite` في مجلد دعم التطبيق. جداول المسبحة فارغة وغير مستخدمة في هذا الفرع.
+- لا تغيير في المخطط: الإعدادات صفوف نصية في `user_settings` بمفاتيح `prayer.*`، وصيغتها مرقّمة (`prayer.format = 1`). التفاصيل في `docs/DATABASE.md`.
+- `lib/features/prayer/data/prayer_settings_codec.dart`: دالتان خالصتان. `encodePrayerSettings` تكتب القيم غير الافتراضية فقط، والإحداثيات بأربع منازل عشرية. `decodePrayerSettings` متسامحة: المفتاح المجهول يُتجاهل، والقيمة غير الصالحة تُسقط حقلها وحده وتُسجَّل في `PrayerRestoreIssue`، والموقع كله أو لا شيء.
+- `lib/features/prayer/data/prayer_settings_store.dart`: `load()` و`save()` و`clear()`. الحفظ معاملة واحدة تحذف `prayer.%` ثم تُدرج الحالة الكاملة، ولا يمس مفاتيح غيرها.
+- `lib/features/prayer/presentation/prayer_persistence.dart`:
+  - `loadPrayerSettingsSafely`: قراءة قبل `runApp` بمهلة 3 ثوانٍ. عند الخطأ أو انتهاء المهلة: إعدادات فارغة مع `readFailed`، ولا يُكتب فوق المحفوظ إلا بتغيير صريح من المستخدم.
+  - `PrayerPersistence`: حالة الحفظ (`memoryOnly` بلا مخزن، و`saved`، و`saving`، و`failed`). الكتابات متسلسلة والأخيرة تفوز، ومعها `retry()` و`flush()` و`dismissIssues()`.
+- `lib/features/prayer/presentation/prayer_save_status.dart`: سطر حالة الحفظ مع زر «إعادة المحاولة»، ولافتة لمرة واحدة بما أُسقط عند الاستعادة.
+- `SettingsController.build()` يبدأ من `initialPrayerLoadProvider`، وكل تغيير في إعدادات الصلاة يطلب الحفظ. `lib/main.dart` يفتح القاعدة ويقرأ ويمرر القيم عبر `ProviderScope.overrides`.
+- الإعدادات العامة (اللغة، المظهر، منطقة الساعة...) ما زالت في الذاكرة، خارج نطاق P4.
+
+**القبلة (P5):**
+- `lib/features/qibla/domain/qibla_calculator.dart`: دوال خالصة بلا Flutter.
+  - إحداثيات الكعبة 21.4225241، 39.8261818 (كما في adhan-js، MIT).
+  - الزاوية بصيغة الدائرة العظمى على كرة، من الشمال الحقيقي مع عقارب الساعة في [0, 360). المسافة بصيغة haversine بنصف القطر المتوسط 6371.0088 كم (GRS80).
+  - `QiblaGeometry.of` يجمعهما مع `isAtKaaba` (أقل من 1 كم)، و`isNearAntipode` (ضمن 1 كم من النقطة المقابلة)، و`isDirectionSensitive` (أبعد من 19,000 كم)، والاتجاه بثماني جهات.
+  - الإحداثيات غير الصالحة ترمي `ArgumentError`.
+- `lib/features/qibla/presentation/qibla_providers.dart`: `qiblaViewProvider` يقرأ موقع الصلاة فقط، ويُرجع حالة مغلقة: `QiblaNoLocation`، أو `QiblaAtKaaba`، أو `QiblaNearAntipode`، أو `QiblaReady`. لا موقع خاص بالقبلة.
+- `CompassDial` قرص ثابت (الشمال للأعلى) لا يقرأ أي مستشعر. الوسيط الاختياري `qiblaBearing` يرسم خط الاتجاه، ويُرسم في `QiblaReady` فقط. شاشة البوصلة `/compass` معاينة كما كانت.
+- التقريب الكروي مقيس بمرجع جيوديسي: أكبر فرق عن GeographicLib (إهليلج WGS84) في 22 مدينة 0.18° في الزاوية و0.47% في المسافة. التفاصيل في `test/fixtures/qibla/README.md`.
 
 ## 5. التنقل
 الملفات في `lib/core/router/`: المسارات في `app_router.dart`، وثوابتها في `app_routes.dart`، والإطار في `app_shell.dart`.
@@ -120,7 +142,7 @@ docs/
 | التفسير/الكتب/التلاوات | حزم قابلة للتنزيل مع manifest + checksum |
 | الملاحظات/المفضلة/خطط الحفظ | SQLite محلي + `sync_outbox` |
 | الساعة والتاريخ | ساعة الجهاز + `timezone` + `hijri` محليًا |
-| القبلة | حساب رياضي من آخر موقع محفوظ |
+| القبلة | حساب رياضي على الجهاز من موقع الصلاة المحفوظ |
 | المواقيت | حساب فلكي محلي من الإعدادات المحفوظة |
 | اختبارات الحفظ المحلية | منطق محلي بالكامل |
 | رفيق أثر والمزامنة | تتطلب الإنترنت؛ تظهر رسالة واضحة دون اتصال |

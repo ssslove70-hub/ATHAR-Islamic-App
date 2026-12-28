@@ -720,13 +720,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get qiblaDistance => 'المسافة إلى الكعبة';
 
   @override
-  String get qiblaAccuracy => 'دقة الاتجاه';
-
-  @override
-  String get qiblaNotActive =>
-      'لا يُحسب اتجاه القبلة في هذه النسخة. تُفعَّل الخدمة في المرحلة 9 بعد التحقق من الحساب باختبارات مرجعية، ولن يُعرض أي اتجاه قبل ذلك.';
-
-  @override
   String get compassPreview => 'معاينة تصميم — غير مرتبطة بمستشعر الجهاز';
 
   @override
@@ -742,7 +735,115 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get qiblaArrowLegend =>
-      'سهم القبلة يظهر فقط عند توفر موقع ومستشعر بدقة كافية.';
+      'يُظهر الخط الاتجاه المحسوب نسبةً إلى الشمال الحقيقي في أعلى القرص.';
+
+  @override
+  String get qiblaComputedTitle => 'اتجاه محسوب، لا بوصلة حية';
+
+  @override
+  String get qiblaComputedBody =>
+      'يُحسب الاتجاه من الإحداثيات التي أدخلتها. القرص لا يقرأ أي مستشعر ولا يدور مع الهاتف، والشمال الحقيقي في أعلاه دائمًا.';
+
+  @override
+  String get qiblaNoLocationTitle => 'لم يُحدَّد موقع';
+
+  @override
+  String get qiblaNoLocationBody =>
+      'أدخل إحداثيات موقعك في إعدادات المواقيت لحساب القبلة. الموقع نفسه يُستعمل لمواقيت الصلاة.';
+
+  @override
+  String get qiblaSetLocation => 'حدّد الموقع';
+
+  @override
+  String get qiblaChangeLocation => 'غيّر الموقع';
+
+  @override
+  String qiblaAngleValue(String angle) {
+    return '$angle° من الشمال الحقيقي';
+  }
+
+  @override
+  String qiblaDistanceValue(String km) {
+    return 'نحو $km كم';
+  }
+
+  @override
+  String get qiblaDirection => 'الاتجاه';
+
+  @override
+  String get qiblaLocationSource => 'مصدر الموقع';
+
+  @override
+  String get qiblaLocationManual => 'إدخال يدوي';
+
+  @override
+  String get qiblaAtKaabaTitle => 'أنت عند الكعبة';
+
+  @override
+  String get qiblaAtKaabaBody =>
+      'على بعد نحو كيلومتر من الكعبة لا يفيد اتجاه محسوب من الإحداثيات، فلا يُعرض اتجاه.';
+
+  @override
+  String get qiblaAntipodeTitle => 'لا اتجاه واحد هنا';
+
+  @override
+  String get qiblaAntipodeBody =>
+      'هذا الموقع في الجهة المقابلة للكعبة من الأرض، فكل الاتجاهات تصل إليها بمسافة متقاربة. لا يُعرض اتجاه.';
+
+  @override
+  String get qiblaSensitiveNote =>
+      'هذا الموقع يبعد أكثر من 19,000 كم عن الكعبة، وهنا يغيّر خطأ صغير في الإحداثيات الاتجاه بوضوح. تحقّق من إحداثياتك.';
+
+  @override
+  String get qiblaLimitsTitle => 'حدود الدقة';
+
+  @override
+  String get qiblaLimitTrueNorth =>
+      'تُقاس الزاوية من الشمال الحقيقي. البوصلة المغناطيسية تشير إلى الشمال المغناطيسي، والفرق بينهما (الانحراف المغناطيسي) يختلف بالمكان والسنة وقد يتجاوز 10°.';
+
+  @override
+  String get qiblaLimitSphere =>
+      'تُعامل الأرض ككرة. في المدن المختبرة يختلف هذا عن الشكل الإهليلجي الدقيق بأقل من 0.2° في الاتجاه و0.5% في المسافة.';
+
+  @override
+  String get qiblaLimitCoordinates => 'دقة النتيجة من دقة الإحداثيات المدخلة.';
+
+  @override
+  String get qiblaLimitInterference =>
+      'إن استعملت بوصلة فأبعدها عن المعادن والمغانط والأجهزة الإلكترونية.';
+
+  @override
+  String qiblaDialSemantics(String angle, String direction) {
+    return 'قرص ثابت، الشمال الحقيقي في أعلاه. خط القبلة عند $angle درجة، $direction.';
+  }
+
+  @override
+  String get qiblaDialNoLine =>
+      'قرص ثابت، الشمال الحقيقي في أعلاه. لا خط قبلة بلا موقع.';
+
+  @override
+  String get compassPointNorth => 'شمال';
+
+  @override
+  String get compassPointNorthEast => 'شمال شرق';
+
+  @override
+  String get compassPointEast => 'شرق';
+
+  @override
+  String get compassPointSouthEast => 'جنوب شرق';
+
+  @override
+  String get compassPointSouth => 'جنوب';
+
+  @override
+  String get compassPointSouthWest => 'جنوب غرب';
+
+  @override
+  String get compassPointWest => 'غرب';
+
+  @override
+  String get compassPointNorthWest => 'شمال غرب';
 
   @override
   String get northNote =>
@@ -1029,6 +1130,62 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get prayerNotSavedNote =>
       'هذه الإعدادات في الذاكرة فقط، وتُفقد عند إغلاق التطبيق حتى يُضاف الحفظ.';
+
+  @override
+  String get prayerSavedNote =>
+      'محفوظة على هذا الجهاز. تُحفظ الإحداثيات بأربع منازل عشرية (نحو 11 م).';
+
+  @override
+  String get prayerSavingNote => 'جارٍ الحفظ على هذا الجهاز…';
+
+  @override
+  String get prayerSaveFailedNote =>
+      'تعذّر الحفظ على هذا الجهاز. ستُفقد آخر التغييرات عند إغلاق التطبيق.';
+
+  @override
+  String get prayerSaveRetry => 'أعد المحاولة';
+
+  @override
+  String get prayerRestoreTitle => 'لم تُستعد بعض إعدادات الصلاة المحفوظة';
+
+  @override
+  String get prayerReadFailed =>
+      'تعذّرت قراءة إعدادات الصلاة المحفوظة. لا يُكتب فوق المحفوظ حتى تغيّر أحد الإعدادات.';
+
+  @override
+  String get prayerRestoreNewerFormat =>
+      'حُفظت بإصدار أحدث من التطبيق، فاستُعيد ما يفهمه هذا الإصدار فقط.';
+
+  @override
+  String get prayerRestoreInvalidFormat =>
+      'لم يكن للبيانات المحفوظة رقم صيغة صالح، فاستُعيد ما أمكنت قراءته.';
+
+  @override
+  String get prayerRestoreUnknownMethod =>
+      'طريقة الحساب المحفوظة لم تعد متاحة. اختر طريقة من جديد.';
+
+  @override
+  String get prayerRestoreInvalidMadhab =>
+      'إعداد العصر المحفوظ غير صالح، فأُعيد إلى الجمهور.';
+
+  @override
+  String get prayerRestoreInvalidRule =>
+      'قاعدة خطوط العرض العالية المحفوظة غير صالحة، فأُعيدت إلى التلقائي.';
+
+  @override
+  String get prayerRestoreInvalidAdjustment =>
+      'تعديل محفوظ أو أكثر غير صالح، فأُعيد إلى 0.';
+
+  @override
+  String get prayerRestoreInvalidLocation =>
+      'الموقع المحفوظ ناقص أو غير صالح، فأُزيل. أدخله من جديد.';
+
+  @override
+  String get prayerRestoreUnknownTimeZone =>
+      'المنطقة الزمنية للموقع المحفوظ لم تعد معروفة، فأُزيل الموقع. أدخله من جديد.';
+
+  @override
+  String get prayerRestoreDismiss => 'إغلاق';
 
   @override
   String prayerCoordinates(String latitude, String longitude) {

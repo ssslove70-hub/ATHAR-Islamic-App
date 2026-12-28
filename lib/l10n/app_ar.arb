@@ -257,13 +257,66 @@
   "compassTitle": "البوصلة",
   "qiblaAngle": "زاوية القبلة",
   "qiblaDistance": "المسافة إلى الكعبة",
-  "qiblaAccuracy": "دقة الاتجاه",
-  "qiblaNotActive": "لا يُحسب اتجاه القبلة في هذه النسخة. تُفعَّل الخدمة في المرحلة 9 بعد التحقق من الحساب باختبارات مرجعية، ولن يُعرض أي اتجاه قبل ذلك.",
   "compassPreview": "معاينة تصميم — غير مرتبطة بمستشعر الجهاز",
   "compassNotActive": "تُفعَّل البوصلة الحية ودقة المستشعر ومعالجة التشويش في المرحلة 9.",
   "calibrationTitle": "معايرة البوصلة",
   "calibrationBody": "عند التفعيل: أبعد الهاتف عن المعادن والمغناطيس، ثم حرّكه في الهواء على شكل الرقم 8 عدة مرات حتى تتحسن الدقة.",
-  "qiblaArrowLegend": "سهم القبلة يظهر فقط عند توفر موقع ومستشعر بدقة كافية.",
+  "qiblaArrowLegend": "يُظهر الخط الاتجاه المحسوب نسبةً إلى الشمال الحقيقي في أعلى القرص.",
+  "qiblaComputedTitle": "اتجاه محسوب، لا بوصلة حية",
+  "qiblaComputedBody": "يُحسب الاتجاه من الإحداثيات التي أدخلتها. القرص لا يقرأ أي مستشعر ولا يدور مع الهاتف، والشمال الحقيقي في أعلاه دائمًا.",
+  "qiblaNoLocationTitle": "لم يُحدَّد موقع",
+  "qiblaNoLocationBody": "أدخل إحداثيات موقعك في إعدادات المواقيت لحساب القبلة. الموقع نفسه يُستعمل لمواقيت الصلاة.",
+  "qiblaSetLocation": "حدّد الموقع",
+  "qiblaChangeLocation": "غيّر الموقع",
+  "qiblaAngleValue": "{angle}° من الشمال الحقيقي",
+  "@qiblaAngleValue": {
+    "placeholders": {
+      "angle": {
+        "type": "String"
+      }
+    }
+  },
+  "qiblaDistanceValue": "نحو {km} كم",
+  "@qiblaDistanceValue": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "qiblaDirection": "الاتجاه",
+  "qiblaLocationSource": "مصدر الموقع",
+  "qiblaLocationManual": "إدخال يدوي",
+  "qiblaAtKaabaTitle": "أنت عند الكعبة",
+  "qiblaAtKaabaBody": "على بعد نحو كيلومتر من الكعبة لا يفيد اتجاه محسوب من الإحداثيات، فلا يُعرض اتجاه.",
+  "qiblaAntipodeTitle": "لا اتجاه واحد هنا",
+  "qiblaAntipodeBody": "هذا الموقع في الجهة المقابلة للكعبة من الأرض، فكل الاتجاهات تصل إليها بمسافة متقاربة. لا يُعرض اتجاه.",
+  "qiblaSensitiveNote": "هذا الموقع يبعد أكثر من 19,000 كم عن الكعبة، وهنا يغيّر خطأ صغير في الإحداثيات الاتجاه بوضوح. تحقّق من إحداثياتك.",
+  "qiblaLimitsTitle": "حدود الدقة",
+  "qiblaLimitTrueNorth": "تُقاس الزاوية من الشمال الحقيقي. البوصلة المغناطيسية تشير إلى الشمال المغناطيسي، والفرق بينهما (الانحراف المغناطيسي) يختلف بالمكان والسنة وقد يتجاوز 10°.",
+  "qiblaLimitSphere": "تُعامل الأرض ككرة. في المدن المختبرة يختلف هذا عن الشكل الإهليلجي الدقيق بأقل من 0.2° في الاتجاه و0.5% في المسافة.",
+  "qiblaLimitCoordinates": "دقة النتيجة من دقة الإحداثيات المدخلة.",
+  "qiblaLimitInterference": "إن استعملت بوصلة فأبعدها عن المعادن والمغانط والأجهزة الإلكترونية.",
+  "qiblaDialSemantics": "قرص ثابت، الشمال الحقيقي في أعلاه. خط القبلة عند {angle} درجة، {direction}.",
+  "@qiblaDialSemantics": {
+    "placeholders": {
+      "angle": {
+        "type": "String"
+      },
+      "direction": {
+        "type": "String"
+      }
+    }
+  },
+  "qiblaDialNoLine": "قرص ثابت، الشمال الحقيقي في أعلاه. لا خط قبلة بلا موقع.",
+  "compassPointNorth": "شمال",
+  "compassPointNorthEast": "شمال شرق",
+  "compassPointEast": "شرق",
+  "compassPointSouthEast": "جنوب شرق",
+  "compassPointSouth": "جنوب",
+  "compassPointSouthWest": "جنوب غرب",
+  "compassPointWest": "غرب",
+  "compassPointNorthWest": "شمال غرب",
   "northNote": "سيُميَّز الشمال الحقيقي عن المغناطيسي مع مراعاة الانحراف المغناطيسي.",
   "dirNorth": "ش",
   "dirEast": "ق",
@@ -371,6 +424,21 @@
   "prayerCurrent": "الحالية",
   "prayerNoNext": "لا وقت قادم محسوب",
   "prayerNotSavedNote": "هذه الإعدادات في الذاكرة فقط، وتُفقد عند إغلاق التطبيق حتى يُضاف الحفظ.",
+  "prayerSavedNote": "محفوظة على هذا الجهاز. تُحفظ الإحداثيات بأربع منازل عشرية (نحو 11 م).",
+  "prayerSavingNote": "جارٍ الحفظ على هذا الجهاز…",
+  "prayerSaveFailedNote": "تعذّر الحفظ على هذا الجهاز. ستُفقد آخر التغييرات عند إغلاق التطبيق.",
+  "prayerSaveRetry": "أعد المحاولة",
+  "prayerRestoreTitle": "لم تُستعد بعض إعدادات الصلاة المحفوظة",
+  "prayerReadFailed": "تعذّرت قراءة إعدادات الصلاة المحفوظة. لا يُكتب فوق المحفوظ حتى تغيّر أحد الإعدادات.",
+  "prayerRestoreNewerFormat": "حُفظت بإصدار أحدث من التطبيق، فاستُعيد ما يفهمه هذا الإصدار فقط.",
+  "prayerRestoreInvalidFormat": "لم يكن للبيانات المحفوظة رقم صيغة صالح، فاستُعيد ما أمكنت قراءته.",
+  "prayerRestoreUnknownMethod": "طريقة الحساب المحفوظة لم تعد متاحة. اختر طريقة من جديد.",
+  "prayerRestoreInvalidMadhab": "إعداد العصر المحفوظ غير صالح، فأُعيد إلى الجمهور.",
+  "prayerRestoreInvalidRule": "قاعدة خطوط العرض العالية المحفوظة غير صالحة، فأُعيدت إلى التلقائي.",
+  "prayerRestoreInvalidAdjustment": "تعديل محفوظ أو أكثر غير صالح، فأُعيد إلى 0.",
+  "prayerRestoreInvalidLocation": "الموقع المحفوظ ناقص أو غير صالح، فأُزيل. أدخله من جديد.",
+  "prayerRestoreUnknownTimeZone": "المنطقة الزمنية للموقع المحفوظ لم تعد معروفة، فأُزيل الموقع. أدخله من جديد.",
+  "prayerRestoreDismiss": "إغلاق",
   "prayerCoordinates": "{latitude}، {longitude}",
   "@prayerCoordinates": {
     "placeholders": {

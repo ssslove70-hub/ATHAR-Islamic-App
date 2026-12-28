@@ -36,6 +36,18 @@ class ClockFormat {
   /// (مثلًا ١١ مارس و ١ رمضان معًا)، حتى لا تختلط الأرقام في البطاقة الواحدة.
   String number(int n) => _digits(n.toString());
 
+  /// عدد عشري بعدد منازل ثابت، بأرقام اللغة وفاصلها العشري (١١٩٫٠).
+  String decimal(double v, int fractionDigits) {
+    final text = _digits(v.toStringAsFixed(fractionDigits));
+    return _zero == 0x30 ? text : text.replaceAll('.', '\u066B');
+  }
+
+  /// عدد صحيح بفاصل الآلاف، بأرقام اللغة وفاصلها (٤٬٧٩٠ أو 4,790).
+  String grouped(int n) {
+    final text = _digits(NumberFormat.decimalPattern('en').format(n));
+    return _zero == 0x30 ? text : text.replaceAll(',', '\u066C');
+  }
+
   /// السنوات تُعرض دون فاصل آلاف (1445 لا 1,445).
   String year(int y) => _digits(y.toString());
 

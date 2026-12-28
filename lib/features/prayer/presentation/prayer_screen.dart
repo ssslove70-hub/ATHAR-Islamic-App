@@ -17,6 +17,7 @@ import '../domain/prayer_settings.dart';
 import '../domain/prayer_times.dart';
 import 'prayer_labels.dart';
 import 'prayer_providers.dart';
+import 'prayer_save_status.dart';
 import 'prayer_widgets.dart';
 
 /// مواقيت الصلاة. لا أوقات قبل اختيار طريقة الحساب والموقع.
@@ -44,7 +45,9 @@ class PrayerScreen extends ConsumerWidget {
         ),
       ],
       body: AtharListView(
-        children: switch (view) {
+        children: [
+          const PrayerRestoreBanner(),
+          ...switch (view) {
           PrayerReady() => [
               AtharCard(
                 child: SizedBox(
@@ -110,7 +113,8 @@ class PrayerScreen extends ConsumerWidget {
                 ),
               ],
             ],
-        },
+          },
+        ],
       ),
     );
   }
@@ -186,9 +190,6 @@ class _Details extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final theme = Theme.of(context);
-    final muted = theme.textTheme.bodySmall
-        ?.copyWith(color: theme.colorScheme.onSurfaceVariant);
     final coordinates = l10n.prayerCoordinates(
       location.latitude.toStringAsFixed(4),
       location.longitude.toStringAsFixed(4),
@@ -245,18 +246,14 @@ class _Details extends StatelessWidget {
               ].join('\n'),
             ),
           ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(
+          const Padding(
+            padding: EdgeInsets.fromLTRB(
               AtharSpacing.lg,
               AtharSpacing.xs,
               AtharSpacing.lg,
               AtharSpacing.sm,
             ),
-            child: Text(
-              l10n.prayerNotSavedNote,
-              key: const Key('prayer-not-saved'),
-              style: muted,
-            ),
+            child: PrayerSaveStatusNote(key: Key('prayer-not-saved')),
           ),
         ],
       ),

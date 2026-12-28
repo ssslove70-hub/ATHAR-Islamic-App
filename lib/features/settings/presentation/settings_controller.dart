@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -10,6 +12,7 @@ import '../../prayer/domain/madhab.dart';
 import '../../prayer/domain/prayer_location.dart';
 import '../../prayer/domain/prayer_settings.dart';
 import '../../prayer/domain/prayer_times.dart';
+import '../../prayer/presentation/prayer_persistence.dart';
 import '../domain/app_settings.dart';
 
 final settingsProvider =
@@ -17,7 +20,8 @@ final settingsProvider =
 
 class SettingsController extends Notifier<AppSettings> {
   @override
-  AppSettings build() => const AppSettings();
+  AppSettings build() =>
+      AppSettings(prayer: ref.read(initialPrayerLoadProvider).settings);
 
   void setLanguage(String code) {
     if (code != 'ar' && code != 'en') {
@@ -68,8 +72,11 @@ class SettingsController extends Notifier<AppSettings> {
 
   // ── مواقيت الصلاة (في الذاكرة؛ الحفظ الدائم في مرحلة لاحقة) ──
 
-  void _setPrayer(PrayerSettings prayer) =>
-      state = state.copyWith(prayer: prayer);
+  /// كل تغيير في إعدادات الصلاة يمر من هنا، ثم يُحفظ على الجهاز إن وُجد مخزن.
+  void _setPrayer(PrayerSettings prayer) {
+    state = state.copyWith(prayer: prayer);
+    unawaited(ref.read(prayerPersistenceProvider.notifier).save(prayer));
+  }
 
   void setPrayerMethod(String id) {
     if (CalculationMethod.byId(id) == null) {

@@ -1,6 +1,7 @@
 import 'package:athar/core/router/app_router.dart';
 import 'package:athar/core/widgets/athar_motion.dart';
 import 'package:athar/features/clock/data/time_zone_service.dart';
+import 'package:athar/features/qibla/domain/qibla_calculator.dart';
 import 'package:athar/features/qibla/presentation/compass_dial.dart';
 import 'package:athar/features/settings/domain/app_settings.dart';
 import 'package:athar/features/settings/presentation/settings_controller.dart';
@@ -51,12 +52,35 @@ void main() {
       expect(times, isEmpty);
     });
 
-    testWidgets('القبلة: البوصلة معاينة ثابتة دون سهم قبلة أو زاوية', (tester) async {
+    // تغيير مقصود في P5: القبلة صارت تُحسب، فالصدق هنا أن لا زاوية بلا موقع،
+    // وأن الزاوية المعروضة بموقع هي قيمة المحرك نفسها.
+    testWidgets('القبلة: بلا موقع لا زاوية ولا خط، والقرص ثابت لا يقرأ مستشعرًا', (tester) async {
       await _open(tester, AppRoutes.qibla);
       expect(find.byType(CompassDial), findsOneWidget);
+      expect(tester.widget<CompassDial>(find.byType(CompassDial)).qiblaBearing, isNull);
+      expect(find.byKey(const Key('qibla-line')), findsNothing);
       expect(find.byIcon(Icons.navigation_rounded), findsNothing);
       expect(_texts(tester).where((t) => RegExp(r'[0-9٠-٩]+\s*°').hasMatch(t)), isEmpty);
-      expect(find.textContaining('المرحلة 9'), findsWidgets);
+      expect(find.byKey(const Key('qibla-no-location')), findsOneWidget);
+      expect(find.text('اتجاه محسوب، لا بوصلة حية'), findsOneWidget);
+    });
+
+    testWidgets('القبلة: بموقع تُعرض زاوية المحرك نفسها، لا قيمة ثابتة', (tester) async {
+      final c = await _open(tester, AppRoutes.qibla);
+      c.read(settingsProvider.notifier).setPrayerLocation(
+            latitude: 51.5074,
+            longitude: -0.1278,
+            timeZoneId: 'Europe/London',
+          );
+      await tester.pumpAndSettle();
+      final expected = qiblaBearing(51.5074, -0.1278);
+      final dial = tester.widget<CompassDial>(find.byType(CompassDial));
+      expect(dial.qiblaBearing, expected);
+      final digits = expected.toStringAsFixed(1).split('').map((ch) {
+        final d = int.tryParse(ch);
+        return d == null ? '٫' : String.fromCharCode(0x0660 + d);
+      }).join();
+      expect(find.textContaining('$digits°'), findsOneWidget);
     });
 
     testWidgets('المساعد غير متصل: الإدخال والإرسال والصوت معطلة', (tester) async {
