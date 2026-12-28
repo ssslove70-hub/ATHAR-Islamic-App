@@ -87,11 +87,11 @@ user_roles(user_id uuid, role app_role, granted_by uuid, granted_at, PRIMARY KEY
 ```sql
 sources(id, title, author, editor, publisher, edition, pub_year, source_type,
         license, license_url, url, notes, created_by, created_at)
-content_items(id, kind, ref_key, current_version_id, status, created_at)
+content_items(id, kind, ref_key, current_version_id, status, created_at)   -- المنفذ: revision بدل current_version_id (§4.1)
   -- kind: tafsir | dhikr | hadith | fiqh_issue | tajweed_lesson | book_excerpt
   -- status: draft | in_review | approved | rejected | retired
 content_versions(id, item_id, body jsonb, source_id, volume, page, author_id, created_at)
-approvals(id, version_id, reviewer_id, decision, comment, decided_at)
+approvals(id, version_id, reviewer_id, decision, comment, decided_at)   -- المنفذ: item_id + item_revision وseq للترتيب (§4.1)
 fiqh_issues(id, chapter, title, tahrir, mahal_niza, created_at)
 fiqh_opinions(id, issue_id, madhab, opinion, evidence, istidlal, source_id, volume, page)
 books(id, source_id, title, volumes, license)
@@ -144,6 +144,35 @@ user_sync_<table>  -- نسخ سحابية لجداول المستخدم مع upd
 - `content_items`: المعتمد للجميع، وغيره للمراجع والمعتمد. المراجع لا يجعل الحالة «معتمد»؛ ذلك للمعتمد وحده.
 - `approvals`: يكتبها `sharia_approver` باسمه فقط.
 - `has_role(role)`: `security definer` يقرأ أدوار المستخدم الحالي فقط.
+
+### 4.1 حماية الاعتماد الشرعي والأدوار (`supabase/migrations/20261228010000_content_approval_guard.sql`)
+RLS لا يُطبَّق على ما يتجاوزه (service_role ومالك القاعدة). لذلك تُطبَّق قواعد الاعتماد بمشغّلات `BEFORE` تعمل مع كل كتابة أيًا كان الدور. دوالها `security definer` بمسار بحث فارغ، ولا يملك العميل تعطيلها: ليس مالك الجداول، وسُحبت منه صلاحية `TRIGGER`.
+
+**دورة المحتوى (`content_items`):**
+- يُنشأ مسودة أو قيد المراجعة فقط، ورقم المراجعة `revision = 1` يحدده الخادم ولا يقبله من العميل.
+- تعديل `kind` أو `ref_key` يرفع `revision`، فيسقط أي قرار اعتماد سابق.
+- **الاعتماد:** لا تصير الحالة `approved` إلا بشرطين:
+  - المنفِّذ يحمل `sharia_approver`.
+  - آخر قرار في `approvals` لهذه المراجعة نفسها هو `approved`، من حامل `sharia_approver` حاليًا.
+  - قرار `changes_requested` أو `rejected` لاحق يلغي موافقة سابقة.
+- **المحتوى المعتمد لا يُعدَّل في مكانه، حتى من المعتمد:**
+  - سحب الاعتماد (إعادته إلى مسودة أو مراجعة أو رفض أو تقاعد) لـ `sharia_approver` وحده.
+  - السحب يرفع `revision`، فيحتاج الاعتماد التالي قرارًا جديدًا.
+- **المراجع (`sharia_reviewer`):** يعدّل المسودات وما قيد المراجعة فقط. لا يصل إلى المعتمد (RLS والمشغّل معًا)، ولا يعتمد، ولا يسجل قرارًا.
+- المحتوى لا يُحذف بل يُقاعد (`retired`).
+
+**قرارات الاعتماد (`approvals`):**
+- سجل إلحاقي: لا تعديل ولا حذف ولا `TRUNCATE`، حتى من الخادم.
+- المشغّل يربط القرار بالمراجعة الحالية (`item_revision`) ووقت الخادم (`decided_at`)، ويرفض قرارًا من غير `sharia_approver` أو باسم غيره.
+
+**الأدوار (`user_roles`):**
+- لا يغيّر أحد أدواره بنفسه.
+- طلبات المستخدمين من التطبيق (`auth.uid()` معروف) لا تمنح ولا تسحب `sharia_reviewer` أو `sharia_approver` أو `tech_admin`، ولو تعطّل RLS.
+- الأدوار المميزة تُمنح من الخادم فقط (service_role)، بقرار موثق.
+- الأدوار تُمنح أو تُسحب، ولا تُعدَّل في مكانها.
+- فصل المهام: `tech_admin` لا يجتمع مع دور شرعي، حتى بمنح من الخادم.
+
+**صلاحيات العميل:** سُحبت `TRUNCATE` و`TRIGGER` و`REFERENCES` من `anon` و`authenticated`، لأن Supabase يمنحها افتراضيًا وRLS لا يمنع `TRUNCATE`.
 
 الاختبار محليًا دون مشروع سحابي: `supabase/tests/run_local.sh` (§5).
 

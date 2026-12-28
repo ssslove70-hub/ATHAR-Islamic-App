@@ -195,4 +195,187 @@ select pg_temp.expect_count('select * from public.content_items', 1, 'user sees 
 select pg_temp.expect_count('select * from public.approvals', 0, 'user does not see approvals');
 reset role;
 
+-- ======================================== حماية الاعتماد الشرعي
+-- أدوار للاختبار: e3 مراجع ومعتمد معًا؛ لا حاجة لها إلا لحالة العزل أدناه.
+-- «خدمة» = مالك القاعدة دون مستخدم (auth.uid() فارغ)، أي ما يتجاوز RLS
+-- مثل service_role: يثبت أن القواعد لا تُتجاوز باستدعاء SQL مباشر.
+create function pg_temp.as_service() returns void language plpgsql as $$
+begin
+  execute 'reset role';
+  perform set_config('request.jwt.claim.sub', '', false);
+end $$;
+
+create function pg_temp.expect_status(item text, st text, label text) returns void
+language plpgsql as $$
+declare cur text;
+begin
+  select status into cur from public.content_items where id = item::uuid;
+  if cur is distinct from st then raise exception 'FAIL %: status %, expected %', label, cur, st; end if;
+  raise notice 'ok: %', label;
+end $$;
+grant execute on all functions in schema pg_temp to authenticated, anon;
+
+-- العنصر 1 معتمد من الأقسام السابقة (المراجعة 1).
+select pg_temp.as_service();
+select pg_temp.expect_count($$select * from public.content_items
+  where id = '60000000-0000-4000-8000-000000000001' and status = 'approved' and revision = 1$$,
+  1, 'item 1 approved at revision 1 with a recorded decision');
+
+-- --- المراجع والمحتوى المعتمد
+select pg_temp.as_user('00000000-0000-4000-8000-0000000000e1');
+select pg_temp.expect_affected($$update public.content_items set ref_key = '9:9'
+  where id = '60000000-0000-4000-8000-000000000001'$$, 0, 'reviewer cannot edit approved content');
+select pg_temp.expect_affected($$update public.content_items set status = 'in_review'
+  where id = '60000000-0000-4000-8000-000000000001'$$, 0, 'reviewer cannot withdraw approval');
+select pg_temp.expect_affected($$delete from public.content_items
+  where id = '60000000-0000-4000-8000-000000000001'$$, 0, 'reviewer cannot delete content');
+reset role;
+select pg_temp.expect_status('60000000-0000-4000-8000-000000000001', 'approved', 'approved item unchanged by reviewer');
+
+-- --- المعتمد أيضًا لا يعدّل المعتمد مباشرة
+select pg_temp.as_user('00000000-0000-4000-8000-0000000000e2');
+select pg_temp.expect_denied($$update public.content_items set ref_key = '9:9'
+  where id = '60000000-0000-4000-8000-000000000001'$$, 'approver cannot edit approved content in place');
+reset role;
+
+-- --- الاعتماد يشترط قرارًا مسجلًا للمراجعة الحالية
+select pg_temp.as_user('00000000-0000-4000-8000-0000000000e1');
+insert into public.content_items (id, kind, ref_key, status, revision)
+  values ('60000000-0000-4000-8000-000000000002', 'tafsir', '2:1', 'in_review', 50);
+select pg_temp.expect_count($$select * from public.content_items
+  where id = '60000000-0000-4000-8000-000000000002' and revision = 1$$, 1, 'client cannot choose the revision');
+reset role;
+
+select pg_temp.as_user('00000000-0000-4000-8000-0000000000e2');
+select pg_temp.expect_denied($$update public.content_items set status = 'approved'
+  where id = '60000000-0000-4000-8000-000000000002'$$, 'approver cannot approve without a recorded decision');
+insert into public.approvals (item_id, decision, item_revision)
+  values ('60000000-0000-4000-8000-000000000002', 'approved', 99);
+select pg_temp.expect_count($$select * from public.approvals
+  where item_id = '60000000-0000-4000-8000-000000000002' and item_revision = 1$$, 1,
+  'decision is bound to the current revision by the server');
+reset role;
+
+-- المراجع يعدّل المحتوى بعد القرار: يتغير رقم المراجعة فيسقط القرار السابق.
+select pg_temp.as_user('00000000-0000-4000-8000-0000000000e1');
+update public.content_items set ref_key = '2:2' where id = '60000000-0000-4000-8000-000000000002';
+select pg_temp.expect_count($$select * from public.content_items
+  where id = '60000000-0000-4000-8000-000000000002' and revision = 2$$, 1, 'editing content bumps the revision');
+select pg_temp.expect_affected($$update public.content_items set revision = 1
+  where id = '60000000-0000-4000-8000-000000000002' and revision = 2$$, 1, 'revision write is accepted but ignored');
+select pg_temp.expect_count($$select * from public.content_items
+  where id = '60000000-0000-4000-8000-000000000002' and revision = 2$$, 1, 'revision cannot be rolled back by a client');
+reset role;
+
+select pg_temp.as_user('00000000-0000-4000-8000-0000000000e2');
+select pg_temp.expect_denied($$update public.content_items set status = 'approved'
+  where id = '60000000-0000-4000-8000-000000000002'$$, 'a decision on an older revision does not count');
+-- آخر قرار هو الحاكم: طلب تعديل بعد موافقة يلغيها.
+insert into public.approvals (item_id, decision) values ('60000000-0000-4000-8000-000000000002', 'approved');
+insert into public.approvals (item_id, decision, comment)
+  values ('60000000-0000-4000-8000-000000000002', 'changes_requested', 'مراجعة العزو');
+select pg_temp.expect_denied($$update public.content_items set status = 'approved'
+  where id = '60000000-0000-4000-8000-000000000002'$$, 'a later changes_requested overrides an earlier approval');
+insert into public.approvals (item_id, decision) values ('60000000-0000-4000-8000-000000000002', 'approved');
+update public.content_items set status = 'approved' where id = '60000000-0000-4000-8000-000000000002';
+reset role;
+select pg_temp.expect_status('60000000-0000-4000-8000-000000000002', 'approved', 'approver approves with a current decision');
+
+-- --- سحب الاعتماد للمعتمد وحده، ويحتاج الاعتماد التالي قرارًا جديدًا
+select pg_temp.as_user('00000000-0000-4000-8000-0000000000e2');
+update public.content_items set status = 'in_review' where id = '60000000-0000-4000-8000-000000000002';
+select pg_temp.expect_count($$select * from public.content_items
+  where id = '60000000-0000-4000-8000-000000000002' and status = 'in_review' and revision = 3$$, 1,
+  'approver can withdraw approval, which bumps the revision');
+select pg_temp.expect_denied($$update public.content_items set status = 'approved'
+  where id = '60000000-0000-4000-8000-000000000002'$$, 're-approval needs a new decision');
+reset role;
+
+-- --- المراجع لا يعتمد ولا يسجل قرارًا
+select pg_temp.as_user('00000000-0000-4000-8000-0000000000e1');
+select pg_temp.expect_denied($$update public.content_items set status = 'approved'
+  where id = '60000000-0000-4000-8000-000000000002'$$, 'reviewer cannot approve even with decisions on record');
+reset role;
+
+-- --- لا تجاوز بصلاحية الخادم (تتجاوز RLS)
+select pg_temp.as_service();
+select pg_temp.expect_denied($$insert into public.content_items (kind, ref_key, status, created_by)
+  values ('tafsir', '3:1', 'approved', '00000000-0000-4000-8000-0000000000e1')$$,
+  'service role cannot insert approved content');
+select pg_temp.expect_denied($$update public.content_items set status = 'approved'
+  where id = '60000000-0000-4000-8000-000000000002'$$, 'service role cannot approve without an approver');
+select pg_temp.expect_denied($$update public.content_items set ref_key = '9:9'
+  where id = '60000000-0000-4000-8000-000000000001'$$, 'service role cannot edit approved content');
+select pg_temp.expect_denied($$update public.content_items set status = 'draft'
+  where id = '60000000-0000-4000-8000-000000000001'$$, 'service role cannot withdraw approval');
+select pg_temp.expect_denied($$delete from public.content_items
+  where id = '60000000-0000-4000-8000-000000000001'$$, 'service role cannot delete content');
+select pg_temp.expect_denied($$insert into public.approvals (item_id, reviewer_id, decision)
+  values ('60000000-0000-4000-8000-000000000002', '00000000-0000-4000-8000-0000000000e1', 'approved')$$,
+  'service role cannot record a decision for a non-approver');
+select pg_temp.expect_denied($$update public.approvals set decision = 'rejected'$$, 'approvals cannot be edited');
+select pg_temp.expect_denied($$delete from public.approvals$$, 'approvals cannot be deleted');
+select pg_temp.expect_denied($$truncate public.approvals$$, 'approvals cannot be truncated');
+select pg_temp.expect_denied($$truncate public.content_items cascade$$, 'content cannot be truncated');
+select pg_temp.expect_denied($$truncate public.user_roles$$, 'roles cannot be truncated');
+select pg_temp.expect_count('select * from public.approvals', 5, 'all decisions kept');
+
+-- --- صلاحيات العميل الخطرة مسحوبة
+select pg_temp.as_user('00000000-0000-4000-8000-0000000000e2');
+select pg_temp.expect_denied($$truncate public.bookmarks$$, 'client cannot truncate (bypassing RLS)');
+select pg_temp.expect_denied($$create trigger x before insert on public.notes
+  for each row execute function public.forbid_truncate()$$, 'client cannot create triggers');
+select pg_temp.expect_affected($$update public.approvals set comment = 'x'$$, 0, 'approver cannot edit decisions');
+reset role;
+
+-- ================================================ منح الأدوار
+select pg_temp.as_user('00000000-0000-4000-8000-0000000000e1');
+select pg_temp.expect_denied($$insert into public.user_roles (user_id, role, granted_by)
+  values (auth.uid(), 'sharia_approver', auth.uid())$$, 'reviewer cannot grant self sharia_approver');
+select pg_temp.expect_denied($$insert into public.user_roles (user_id, role, granted_by)
+  values ('00000000-0000-4000-8000-00000000000a', 'sharia_reviewer', auth.uid())$$, 'reviewer cannot grant roles to others');
+reset role;
+
+select pg_temp.as_user('00000000-0000-4000-8000-0000000000e2');
+select pg_temp.expect_denied($$insert into public.user_roles (user_id, role, granted_by)
+  values ('00000000-0000-4000-8000-00000000000a', 'sharia_approver', auth.uid())$$, 'approver cannot grant sharia_approver');
+reset role;
+
+select pg_temp.as_user('00000000-0000-4000-8000-0000000000ad');
+select pg_temp.expect_denied($$insert into public.user_roles (user_id, role, granted_by)
+  values (auth.uid(), 'sharia_approver', auth.uid())$$, 'tech_admin cannot grant self sharia_approver');
+select pg_temp.expect_denied($$insert into public.user_roles (user_id, role, granted_by)
+  values (auth.uid(), 'teacher', auth.uid())$$, 'tech_admin cannot grant self any role');
+select pg_temp.expect_affected($$update public.user_roles set role = 'sharia_approver'
+  where user_id = auth.uid()$$, 0, 'tech_admin cannot rewrite own role');
+reset role;
+
+-- حتى لو أخطأت سياسة RLS لاحقًا: المشغّل يمنع طلبات المستخدمين مباشرة.
+select pg_temp.as_service();
+alter table public.user_roles disable row level security;
+select pg_temp.as_user('00000000-0000-4000-8000-0000000000ad');
+select pg_temp.expect_denied($$insert into public.user_roles (user_id, role, granted_by)
+  values (auth.uid(), 'sharia_approver', auth.uid())$$, 'trigger blocks self-grant even without RLS');
+select pg_temp.expect_denied($$insert into public.user_roles (user_id, role, granted_by)
+  values ('00000000-0000-4000-8000-00000000000a', 'sharia_approver', auth.uid())$$,
+  'trigger blocks app users granting sharia roles even without RLS');
+select pg_temp.expect_denied($$delete from public.user_roles where role = 'sharia_approver'$$,
+  'trigger blocks app users revoking sharia roles even without RLS');
+select pg_temp.as_service();
+alter table public.user_roles enable row level security;
+
+-- فصل المهام حتى للخادم.
+select pg_temp.expect_denied($$insert into public.user_roles (user_id, role)
+  values ('00000000-0000-4000-8000-0000000000ad', 'sharia_approver')$$, 'tech_admin cannot also be sharia_approver');
+select pg_temp.expect_denied($$insert into public.user_roles (user_id, role)
+  values ('00000000-0000-4000-8000-0000000000e2', 'tech_admin')$$, 'sharia_approver cannot also be tech_admin');
+select pg_temp.expect_denied($$update public.user_roles set role = 'tech_admin'
+  where user_id = '00000000-0000-4000-8000-0000000000e1'$$, 'roles are not edited in place');
+-- الخادم يمنح دورًا شرعيًا بقرار موثق (مسموح).
+insert into public.user_roles (user_id, role)
+  values ('00000000-0000-4000-8000-0000000000e1', 'sharia_approver');
+select pg_temp.expect_count($$select * from public.user_roles
+  where user_id = '00000000-0000-4000-8000-0000000000e1' and role = 'sharia_approver'$$, 1,
+  'server-side grant of a sharia role is allowed');
+
 \echo 'ALL RLS TESTS PASSED'

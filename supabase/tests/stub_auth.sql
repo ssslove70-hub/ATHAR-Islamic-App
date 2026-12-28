@@ -11,7 +11,8 @@ $$;
 grant usage on schema auth to anon, authenticated;
 grant execute on function auth.uid() to anon, authenticated;
 grant usage on schema public to anon, authenticated;
--- مثل Supabase: كل جدول جديد في public يُمنح لـ anon وauthenticated افتراضيًا،
--- وRLS هو ما يقيّد الصفوف. الترحيل يسحب صلاحيات anon صراحة.
+-- مثل Supabase: كل جدول جديد في public يُمنح بكل صلاحياته لـ anon
+-- وauthenticated افتراضيًا (منها TRUNCATE وTRIGGER)، وRLS هو ما يقيّد الصفوف.
+-- الترحيلات تسحب ما لا يلزم صراحة.
 alter default privileges in schema public
-  grant select, insert, update, delete on tables to anon, authenticated;
+  grant all on tables to anon, authenticated;
