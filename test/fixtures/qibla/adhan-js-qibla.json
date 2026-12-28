@@ -1,0 +1,83 @@
+{
+  "source": "adhan-js test/qibla.test.ts (MIT, (c) 2016 Batoul Apps), archive of commit aa94a4b4bc50d8e697ff5d98ca98873b38525cd3",
+  "note": "Values copied unchanged. adhan-js checks them with toBeCloseTo(value, 3): |difference| < 0.0005 degrees.",
+  "cities": [
+    {
+      "name": "washingtonDC",
+      "latitude": 38.9072,
+      "longitude": -77.0369,
+      "bearing": 56.56,
+      "precision_digits": 3
+    },
+    {
+      "name": "nyc",
+      "latitude": 40.7128,
+      "longitude": -74.0059,
+      "bearing": 58.4817,
+      "precision_digits": 3
+    },
+    {
+      "name": "sanFrancisco",
+      "latitude": 37.7749,
+      "longitude": -122.4194,
+      "bearing": 18.8438,
+      "precision_digits": 3
+    },
+    {
+      "name": "anchorage",
+      "latitude": 61.2181,
+      "longitude": -149.9003,
+      "bearing": 350.883,
+      "precision_digits": 3
+    },
+    {
+      "name": "sydney",
+      "latitude": -33.8688,
+      "longitude": 151.2093,
+      "bearing": 277.4996,
+      "precision_digits": 3
+    },
+    {
+      "name": "auckland",
+      "latitude": -36.8485,
+      "longitude": 174.7633,
+      "bearing": 261.197,
+      "precision_digits": 3
+    },
+    {
+      "name": "london",
+      "latitude": 51.5074,
+      "longitude": -0.1278,
+      "bearing": 118.987,
+      "precision_digits": 3
+    },
+    {
+      "name": "paris",
+      "latitude": 48.8566,
+      "longitude": 2.3522,
+      "bearing": 119.163,
+      "precision_digits": 3
+    },
+    {
+      "name": "oslo",
+      "latitude": 59.9139,
+      "longitude": 10.7522,
+      "bearing": 139.0278,
+      "precision_digits": 3
+    },
+    {
+      "name": "islamabad",
+      "latitude": 33.7294,
+      "longitude": 73.0931,
+      "bearing": 255.882,
+      "precision_digits": 3
+    },
+    {
+      "name": "tokyo",
+      "latitude": 35.6895,
+      "longitude": 139.6917,
+      "bearing": 293.021,
+      "precision_digits": 3
+    }
+  ]
+}

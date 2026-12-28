@@ -1,0 +1,164 @@
+{
+  "source": "GeographicLib 2.1 (Karney 2013), Geodesic.WGS84.Inverse",
+  "ellipsoid": "WGS84",
+  "kaaba": {
+    "latitude": 21.4225241,
+    "longitude": 39.8261818
+  },
+  "cities": [
+    {
+      "name": "Jeddah",
+      "latitude": 21.5433,
+      "longitude": 39.1728,
+      "bearing": 101.052128,
+      "distance_km": 69.0193
+    },
+    {
+      "name": "Madinah",
+      "latitude": 24.4672,
+      "longitude": 39.6112,
+      "bearing": 176.216168,
+      "distance_km": 337.8978
+    },
+    {
+      "name": "Riyadh",
+      "latitude": 24.7136,
+      "longitude": 46.6753,
+      "bearing": 243.931659,
+      "distance_km": 790.6417
+    },
+    {
+      "name": "Cairo",
+      "latitude": 30.0444,
+      "longitude": 31.2357,
+      "bearing": 135.982352,
+      "distance_km": 1285.5923
+    },
+    {
+      "name": "Istanbul",
+      "latitude": 41.0082,
+      "longitude": 28.9784,
+      "bearing": 151.513805,
+      "distance_km": 2400.3253
+    },
+    {
+      "name": "Moscow",
+      "latitude": 55.7558,
+      "longitude": 37.6173,
+      "bearing": 176.345583,
+      "distance_km": 3815.9378
+    },
+    {
+      "name": "Reykjavik",
+      "latitude": 64.1466,
+      "longitude": -21.9426,
+      "bearing": 106.027463,
+      "distance_km": 6522.7789
+    },
+    {
+      "name": "Lagos",
+      "latitude": 6.5244,
+      "longitude": 3.3792,
+      "bearing": 63.457064,
+      "distance_km": 4253.1
+    },
+    {
+      "name": "Johannesburg",
+      "latitude": -26.2041,
+      "longitude": 28.0473,
+      "bearing": 14.671618,
+      "distance_km": 5420.5051
+    },
+    {
+      "name": "Delhi",
+      "latitude": 28.6139,
+      "longitude": 77.209,
+      "bearing": 266.661666,
+      "distance_km": 3840.2386
+    },
+    {
+      "name": "Dhaka",
+      "latitude": 23.8103,
+      "longitude": 90.4125,
+      "bearing": 277.58712,
+      "distance_km": 5180.2255
+    },
+    {
+      "name": "Beijing",
+      "latitude": 39.9042,
+      "longitude": 116.4074,
+      "bearing": 278.970029,
+      "distance_km": 7397.3416
+    },
+    {
+      "name": "Jakarta",
+      "latitude": -6.2088,
+      "longitude": 106.8456,
+      "bearing": 295.024698,
+      "distance_km": 7922.245
+    },
+    {
+      "name": "Kuala Lumpur",
+      "latitude": 3.139,
+      "longitude": 101.6869,
+      "bearing": 292.442376,
+      "distance_km": 6979.1535
+    },
+    {
+      "name": "Perth",
+      "latitude": -31.9505,
+      "longitude": 115.8605,
+      "bearing": 295.215443,
+      "distance_km": 10016.4179
+    },
+    {
+      "name": "Toronto",
+      "latitude": 43.6532,
+      "longitude": -79.3832,
+      "bearing": 54.493166,
+      "distance_km": 10513.8208
+    },
+    {
+      "name": "Mexico City",
+      "latitude": 19.4326,
+      "longitude": -99.1332,
+      "bearing": 46.472542,
+      "distance_km": 13663.9121
+    },
+    {
+      "name": "Buenos Aires",
+      "latitude": -34.6037,
+      "longitude": -58.3816,
+      "bearing": 76.444094,
+      "distance_km": 12058.4535
+    },
+    {
+      "name": "Santiago",
+      "latitude": -33.4489,
+      "longitude": -70.6693,
+      "bearing": 82.014918,
+      "distance_km": 13149.1519
+    },
+    {
+      "name": "Sao Paulo",
+      "latitude": -23.5505,
+      "longitude": -46.6333,
+      "bearing": 69.094344,
+      "distance_km": 10601.0479
+    },
+    {
+      "name": "Honolulu",
+      "latitude": 21.3069,
+      "longitude": -157.8583,
+      "bearing": 337.020896,
+      "distance_km": 14905.608
+    },
+    {
+      "name": "Longyearbyen",
+      "latitude": 78.2232,
+      "longitude": 15.6267,
+      "bearing": 153.215547,
+      "distance_km": 6443.8629
+    }
+  ]
+}

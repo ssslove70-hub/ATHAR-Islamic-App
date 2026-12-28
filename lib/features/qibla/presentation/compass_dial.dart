@@ -2,20 +2,32 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
-/// قرص بوصلة ثابت (الشمال للأعلى). معاينة تصميم فقط: لا يقرأ أي مستشعر
-/// ولا يرسم سهم قبلة.
+/// قرص بوصلة ثابت (الشمال للأعلى). لا يقرأ أي مستشعر ولا يدور مع الهاتف.
+/// مع [qiblaBearing] يرسم خط الاتجاه المحسوب من الشمال الحقيقي.
 class CompassDial extends StatelessWidget {
-  const CompassDial({super.key, required this.labels, this.size = 260});
+  const CompassDial({
+    super.key,
+    required this.labels,
+    this.size = 260,
+    this.qiblaBearing,
+    this.semanticLabel,
+  });
 
   /// تسميات الاتجاهات الأصلية بالترتيب: شمال، شرق، جنوب، غرب.
   final List<String> labels;
   final double size;
 
+  /// الاتجاه المحسوب بالدرجات من الشمال الحقيقي، أو null بلا خط.
+  final double? qiblaBearing;
+
+  /// وصف القرص لقارئ الشاشة.
+  final String? semanticLabel;
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    return SizedBox.square(
+    final dial = SizedBox.square(
       dimension: size,
       child: Stack(
         alignment: Alignment.center,
@@ -29,6 +41,16 @@ class CompassDial extends StatelessWidget {
               north: scheme.error,
             ),
           ),
+          if (qiblaBearing != null)
+            CustomPaint(
+              key: const Key('qibla-line'),
+              size: Size.square(size),
+              painter: _QiblaLinePainter(
+                bearing: qiblaBearing!,
+                color: scheme.primary,
+                marker: scheme.onPrimary,
+              ),
+            ),
           for (var i = 0; i < 4; i++)
             Align(
               alignment: [
@@ -48,11 +70,70 @@ class CompassDial extends StatelessWidget {
         ],
       ),
     );
+    if (semanticLabel == null) return dial;
+    return Semantics(
+      container: true,
+      image: true,
+      label: semanticLabel,
+      child: ExcludeSemantics(child: dial),
+    );
   }
 }
 
+/// خط من المركز إلى قرب الحافة عند [bearing]، وفي طرفه مربع صغير يرمز للكعبة.
+class _QiblaLinePainter extends CustomPainter {
+  _QiblaLinePainter({
+    required this.bearing,
+    required this.color,
+    required this.marker,
+  });
+
+  final double bearing;
+  final Color color, marker;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final c = size.center(Offset.zero);
+    final r = size.shortestSide / 2;
+    final a = bearing * math.pi / 180;
+    final dir = Offset(math.sin(a), -math.cos(a));
+    final tip = c + dir * (r - 34);
+    canvas.drawLine(
+      c,
+      tip,
+      Paint()
+        ..color = color
+        ..strokeWidth = 4
+        ..strokeCap = StrokeCap.round,
+    );
+    canvas.save();
+    canvas.translate(tip.dx, tip.dy);
+    canvas.rotate(a);
+    final square = Rect.fromCenter(center: Offset.zero, width: 14, height: 14);
+    canvas.drawRect(square, Paint()..color = color);
+    canvas.drawRect(
+      square.deflate(4),
+      Paint()
+        ..color = marker
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.5,
+    );
+    canvas.restore();
+    canvas.drawCircle(c, 6, Paint()..color = color);
+  }
+
+  @override
+  bool shouldRepaint(covariant _QiblaLinePainter old) =>
+      old.bearing != bearing || old.color != color || old.marker != marker;
+}
+
 class _DialPainter extends CustomPainter {
-  _DialPainter({required this.face, required this.ring, required this.ticks, required this.north});
+  _DialPainter({
+    required this.face,
+    required this.ring,
+    required this.ticks,
+    required this.north,
+  });
 
   final Color face, ring, ticks, north;
 
@@ -77,7 +158,9 @@ class _DialPainter extends CustomPainter {
         c + dir * (r - (major ? 20 : 12)),
         c + dir * (r - 8),
         Paint()
-          ..color = (deg == 0 ? north : ticks).withValues(alpha: major ? 0.9 : 0.35)
+          ..color = (deg == 0 ? north : ticks).withValues(
+            alpha: major ? 0.9 : 0.35,
+          )
           ..strokeWidth = major ? 2.5 : 1,
       );
     }
@@ -93,5 +176,8 @@ class _DialPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _DialPainter old) =>
-      old.face != face || old.ring != ring || old.ticks != ticks || old.north != north;
+      old.face != face ||
+      old.ring != ring ||
+      old.ticks != ticks ||
+      old.north != north;
 }

@@ -195,7 +195,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get prayerNotActive =>
-      'ستُفعَّل مواقيت الصلاة في المرحلة 9 بعد التحقق من الحسابات باختبارات مرجعية موثوقة، ولا تُعرض أي أوقات قبل ذلك.';
+      'لم تُعدّ مواقيت الصلاة بعد، فلا تُعرض أي أوقات.';
 
   @override
   String get prayerFajr => 'الفجر';
@@ -720,13 +720,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get qiblaDistance => 'المسافة إلى الكعبة';
 
   @override
-  String get qiblaAccuracy => 'دقة الاتجاه';
-
-  @override
-  String get qiblaNotActive =>
-      'لا يُحسب اتجاه القبلة في هذه النسخة. تُفعَّل الخدمة في المرحلة 9 بعد التحقق من الحساب باختبارات مرجعية، ولن يُعرض أي اتجاه قبل ذلك.';
-
-  @override
   String get compassPreview => 'معاينة تصميم — غير مرتبطة بمستشعر الجهاز';
 
   @override
@@ -742,7 +735,115 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get qiblaArrowLegend =>
-      'سهم القبلة يظهر فقط عند توفر موقع ومستشعر بدقة كافية.';
+      'يُظهر الخط الاتجاه المحسوب نسبةً إلى الشمال الحقيقي في أعلى القرص.';
+
+  @override
+  String get qiblaComputedTitle => 'اتجاه محسوب، لا بوصلة حية';
+
+  @override
+  String get qiblaComputedBody =>
+      'يُحسب الاتجاه من الإحداثيات التي أدخلتها. القرص لا يقرأ أي مستشعر ولا يدور مع الهاتف، والشمال الحقيقي في أعلاه دائمًا.';
+
+  @override
+  String get qiblaNoLocationTitle => 'لم يُحدَّد موقع';
+
+  @override
+  String get qiblaNoLocationBody =>
+      'أدخل إحداثيات موقعك في إعدادات المواقيت لحساب القبلة. الموقع نفسه يُستعمل لمواقيت الصلاة.';
+
+  @override
+  String get qiblaSetLocation => 'حدّد الموقع';
+
+  @override
+  String get qiblaChangeLocation => 'غيّر الموقع';
+
+  @override
+  String qiblaAngleValue(String angle) {
+    return '$angle° من الشمال الحقيقي';
+  }
+
+  @override
+  String qiblaDistanceValue(String km) {
+    return 'نحو $km كم';
+  }
+
+  @override
+  String get qiblaDirection => 'الاتجاه';
+
+  @override
+  String get qiblaLocationSource => 'مصدر الموقع';
+
+  @override
+  String get qiblaLocationManual => 'إدخال يدوي';
+
+  @override
+  String get qiblaAtKaabaTitle => 'أنت عند الكعبة';
+
+  @override
+  String get qiblaAtKaabaBody =>
+      'على بعد نحو كيلومتر من الكعبة لا يفيد اتجاه محسوب من الإحداثيات، فلا يُعرض اتجاه.';
+
+  @override
+  String get qiblaAntipodeTitle => 'لا اتجاه واحد هنا';
+
+  @override
+  String get qiblaAntipodeBody =>
+      'هذا الموقع في الجهة المقابلة للكعبة من الأرض، فكل الاتجاهات تصل إليها بمسافة متقاربة. لا يُعرض اتجاه.';
+
+  @override
+  String get qiblaSensitiveNote =>
+      'هذا الموقع يبعد أكثر من 19,000 كم عن الكعبة، وهنا يغيّر خطأ صغير في الإحداثيات الاتجاه بوضوح. تحقّق من إحداثياتك.';
+
+  @override
+  String get qiblaLimitsTitle => 'حدود الدقة';
+
+  @override
+  String get qiblaLimitTrueNorth =>
+      'تُقاس الزاوية من الشمال الحقيقي. البوصلة المغناطيسية تشير إلى الشمال المغناطيسي، والفرق بينهما (الانحراف المغناطيسي) يختلف بالمكان والسنة وقد يتجاوز 10°.';
+
+  @override
+  String get qiblaLimitSphere =>
+      'تُعامل الأرض ككرة. في المدن المختبرة يختلف هذا عن الشكل الإهليلجي الدقيق بأقل من 0.2° في الاتجاه و0.5% في المسافة.';
+
+  @override
+  String get qiblaLimitCoordinates => 'دقة النتيجة من دقة الإحداثيات المدخلة.';
+
+  @override
+  String get qiblaLimitInterference =>
+      'إن استعملت بوصلة فأبعدها عن المعادن والمغانط والأجهزة الإلكترونية.';
+
+  @override
+  String qiblaDialSemantics(String angle, String direction) {
+    return 'قرص ثابت، الشمال الحقيقي في أعلاه. خط القبلة عند $angle درجة، $direction.';
+  }
+
+  @override
+  String get qiblaDialNoLine =>
+      'قرص ثابت، الشمال الحقيقي في أعلاه. لا خط قبلة بلا موقع.';
+
+  @override
+  String get compassPointNorth => 'شمال';
+
+  @override
+  String get compassPointNorthEast => 'شمال شرق';
+
+  @override
+  String get compassPointEast => 'شرق';
+
+  @override
+  String get compassPointSouthEast => 'جنوب شرق';
+
+  @override
+  String get compassPointSouth => 'جنوب';
+
+  @override
+  String get compassPointSouthWest => 'جنوب غرب';
+
+  @override
+  String get compassPointWest => 'غرب';
+
+  @override
+  String get compassPointNorthWest => 'شمال غرب';
 
   @override
   String get northNote =>
@@ -985,4 +1086,270 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get researchSrcCrossrefDesc =>
       'بحث في البيانات الوصفية للمنشورات العلمية ومعرّفات DOI.';
+
+  @override
+  String get prayerSetupTitle => 'حدّد موقعك وطريقة الحساب';
+
+  @override
+  String get prayerSetupBody =>
+      'لا تُعرض الأوقات حتى تختار طريقة الحساب وتُدخل إحداثيات موقعك ومنطقته الزمنية.';
+
+  @override
+  String get prayerMissingMethod => 'لم تُختر طريقة الحساب';
+
+  @override
+  String get prayerMissingLocation => 'لم يُحدَّد الموقع';
+
+  @override
+  String get prayerOpenSettings => 'إعداد المواقيت';
+
+  @override
+  String get prayerSettingsTitle => 'إعدادات المواقيت';
+
+  @override
+  String get prayerUnavailableTitle => 'تعذّر حساب المواقيت اليوم';
+
+  @override
+  String get prayerUnavailableBody =>
+      'لا يعطي الحساب أوقاتًا صالحة لهذا الموقع في هذا اليوم، مثلًا حين لا تغرب الشمس أو لا تشرق، أو حين تُخل التعديلات بترتيب الأوقات. لا تُعرض أوقات تقريبية.';
+
+  @override
+  String prayerRemaining(String duration) {
+    return 'بعد $duration';
+  }
+
+  @override
+  String get prayerTomorrow => 'غدًا';
+
+  @override
+  String get prayerCurrent => 'الحالية';
+
+  @override
+  String get prayerNoNext => 'لا وقت قادم محسوب';
+
+  @override
+  String get prayerNotSavedNote =>
+      'هذه الإعدادات في الذاكرة فقط، وتُفقد عند إغلاق التطبيق حتى يُضاف الحفظ.';
+
+  @override
+  String get prayerSavedNote =>
+      'محفوظة على هذا الجهاز. تُحفظ الإحداثيات بأربع منازل عشرية (نحو 11 م).';
+
+  @override
+  String get prayerSavingNote => 'جارٍ الحفظ على هذا الجهاز…';
+
+  @override
+  String get prayerSaveFailedNote =>
+      'تعذّر الحفظ على هذا الجهاز. ستُفقد آخر التغييرات عند إغلاق التطبيق.';
+
+  @override
+  String get prayerSaveRetry => 'أعد المحاولة';
+
+  @override
+  String get prayerRestoreTitle => 'لم تُستعد بعض إعدادات الصلاة المحفوظة';
+
+  @override
+  String get prayerReadFailed =>
+      'تعذّرت قراءة إعدادات الصلاة المحفوظة. لا يُكتب فوق المحفوظ حتى تغيّر أحد الإعدادات.';
+
+  @override
+  String get prayerRestoreNewerFormat =>
+      'حُفظت بإصدار أحدث من التطبيق، فاستُعيد ما يفهمه هذا الإصدار فقط.';
+
+  @override
+  String get prayerRestoreInvalidFormat =>
+      'لم يكن للبيانات المحفوظة رقم صيغة صالح، فاستُعيد ما أمكنت قراءته.';
+
+  @override
+  String get prayerRestoreUnknownMethod =>
+      'طريقة الحساب المحفوظة لم تعد متاحة. اختر طريقة من جديد.';
+
+  @override
+  String get prayerRestoreInvalidMadhab =>
+      'إعداد العصر المحفوظ غير صالح، فأُعيد إلى الجمهور.';
+
+  @override
+  String get prayerRestoreInvalidRule =>
+      'قاعدة خطوط العرض العالية المحفوظة غير صالحة، فأُعيدت إلى التلقائي.';
+
+  @override
+  String get prayerRestoreInvalidAdjustment =>
+      'تعديل محفوظ أو أكثر غير صالح، فأُعيد إلى 0.';
+
+  @override
+  String get prayerRestoreInvalidLocation =>
+      'الموقع المحفوظ ناقص أو غير صالح، فأُزيل. أدخله من جديد.';
+
+  @override
+  String get prayerRestoreUnknownTimeZone =>
+      'المنطقة الزمنية للموقع المحفوظ لم تعد معروفة، فأُزيل الموقع. أدخله من جديد.';
+
+  @override
+  String get prayerRestoreDismiss => 'إغلاق';
+
+  @override
+  String prayerCoordinates(String latitude, String longitude) {
+    return '$latitude، $longitude';
+  }
+
+  @override
+  String prayerTimeZoneValue(String zone) {
+    return 'المنطقة الزمنية: $zone';
+  }
+
+  @override
+  String prayerRuleValue(String rule) {
+    return 'خطوط العرض العالية: $rule';
+  }
+
+  @override
+  String prayerRowSemantics(String prayer, String time) {
+    return '$prayer، $time';
+  }
+
+  @override
+  String prayerNextSemantics(String prayer, String time, String remaining) {
+    return 'الصلاة القادمة $prayer الساعة $time، $remaining';
+  }
+
+  @override
+  String get methodMuslimWorldLeague => 'رابطة العالم الإسلامي';
+
+  @override
+  String get methodEgyptian => 'الهيئة المصرية العامة للمساحة';
+
+  @override
+  String get methodKarachi => 'جامعة العلوم الإسلامية، كراتشي';
+
+  @override
+  String get methodUmmAlQura => 'أم القرى، مكة المكرمة';
+
+  @override
+  String get methodDubai =>
+      'الإمارات (الهيئة العامة للشؤون الإسلامية والأوقاف)';
+
+  @override
+  String get methodMoonsightingCommittee => 'لجنة رؤية الهلال';
+
+  @override
+  String get methodNorthAmerica => 'أمريكا الشمالية (ISNA)';
+
+  @override
+  String get methodKuwait => 'الكويت';
+
+  @override
+  String get methodQatar => 'قطر';
+
+  @override
+  String get methodSingapore => 'سنغافورة';
+
+  @override
+  String get methodTurkey => 'تركيا (رئاسة الشؤون الدينية)';
+
+  @override
+  String get methodTehran => 'معهد الجيوفيزياء، جامعة طهران';
+
+  @override
+  String get prayerRefOfficial => 'مطابقة في الاختبارات لجدول من الجهة الرسمية';
+
+  @override
+  String get prayerRefUnofficial =>
+      'مطابقة في الاختبارات لجدول من مصدر غير رسمي';
+
+  @override
+  String get prayerRefNone =>
+      'لا جدول مرجعي في الاختبارات: زوايا الطريقة المنشورة فقط';
+
+  @override
+  String get prayerUmmAlQuraRamadanNote =>
+      'العشاء بعد المغرب بـ 90 دقيقة. لا تُطبَّق تلقائيًا الـ 120 دقيقة في رمضان.';
+
+  @override
+  String get asrStandard => 'الجمهور: ظل الشيء مثله';
+
+  @override
+  String get asrHanafi => 'الحنفي: ظل الشيء مثلاه';
+
+  @override
+  String get prayerHighLatitude => 'خطوط العرض العالية';
+
+  @override
+  String get prayerHighLatitudeHint =>
+      'تحدّ الفجر والعشاء حين تطول الليالي أو لا تبلغ الشمس زاويتيهما.';
+
+  @override
+  String get highLatitudeAuto => 'تلقائي (موصى به)';
+
+  @override
+  String get highLatitudeMiddle => 'نصف الليل';
+
+  @override
+  String get highLatitudeSeventh => 'سُبع الليل';
+
+  @override
+  String get highLatitudeTwilight => 'زاوية الشفق';
+
+  @override
+  String get prayerAdjustments => 'تعديلات بالدقائق';
+
+  @override
+  String get prayerAdjustmentsHint => 'من ‎-30 إلى +30 دقيقة لكل وقت.';
+
+  @override
+  String prayerAdjustIncrease(String prayer) {
+    return 'زيادة دقيقة إلى $prayer';
+  }
+
+  @override
+  String prayerAdjustDecrease(String prayer) {
+    return 'إنقاص دقيقة من $prayer';
+  }
+
+  @override
+  String prayerAdjustValue(String prayer, String minutes) {
+    return '$prayer: $minutes دقيقة';
+  }
+
+  @override
+  String get locationLabelField => 'اسم الموقع (اختياري)';
+
+  @override
+  String get locationLatitude => 'خط العرض';
+
+  @override
+  String get locationLongitude => 'خط الطول';
+
+  @override
+  String get locationLatitudeHint => 'من ‎-90 إلى 90، والجنوب بالسالب';
+
+  @override
+  String get locationLongitudeHint => 'من ‎-180 إلى 180، والغرب بالسالب';
+
+  @override
+  String get locationTimeZone => 'المنطقة الزمنية للموقع';
+
+  @override
+  String get locationTimeZoneHint => 'ابحث بالاسم، مثل Asia/Gaza';
+
+  @override
+  String get locationSave => 'اعتماد الموقع';
+
+  @override
+  String get locationClear => 'مسح الموقع';
+
+  @override
+  String get locationErrorLatitude => 'أدخل رقمًا بين ‎-90 و90';
+
+  @override
+  String get locationErrorLongitude => 'أدخل رقمًا بين ‎-180 و180';
+
+  @override
+  String get locationErrorTimeZone => 'اختر منطقة زمنية من القائمة';
+
+  @override
+  String get locationAccuracyNote =>
+      'أدخل الإحداثيات بدقة: خطأ درجة واحدة في خط الطول يغيّر الأوقات نحو 4 دقائق.';
+
+  @override
+  String get prayerReset => 'إعادة ضبط إعدادات المواقيت';
 }

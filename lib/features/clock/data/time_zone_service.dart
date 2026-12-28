@@ -53,6 +53,12 @@ class TimeZoneService {
     }
   }
 
+  /// كل معرّفات IANA في البيانات المضمّنة، مرتبة أبجديًا.
+  static List<String> allIds() {
+    ensureInitialized();
+    return tz.timeZoneDatabase.locations.keys.toList()..sort();
+  }
+
   /// يحوّل لحظة زمنية إلى الوقت المحلي في المنطقة [zoneId].
   static tz.TZDateTime inZone(DateTime instant, String zoneId) {
     ensureInitialized();
