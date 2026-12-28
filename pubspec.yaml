@@ -38,6 +38,7 @@ dependencies:
   go_router: ^18.2.1
   hijri: ^3.0.1
   intl: ^0.20.2
+  just_audio: ^0.10.6
   material_ui: ^1.14.0
   timezone: ^0.11.2
   url_launcher: ^6.3.3

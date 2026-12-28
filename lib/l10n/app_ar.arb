@@ -439,5 +439,41 @@
   "tafsirNotBundled": "لم يثبت بعد ترخيص يسمح بتضمين نص هذا التفسير في التطبيق، فلا يُعرض منه شيء هنا. يمكنك الرجوع إلى تفسير الآية في الموقع الرسمي للمركز.",
   "tafsirOpenOfficial": "افتح الموقع الرسمي",
   "recitationTitle": "الاستماع",
-  "recitationUnavailable": "التلاوات غير متاحة بعد: لم يثبت مصدر تسجيلات يسمح باستخدامها داخل التطبيق، ويحتاج المشغل إلى حزمة صوت لم تُعتمد بعد."
+  "recitationUnavailable": "المشغل جاهز، لكن التلاوات غير متاحة بعد: لم يثبت مصدر تسجيلات يسمح باستخدامها داخل التطبيق.",
+  "recitationMurattal": "مرتل",
+  "recitationMujawwad": "مجود",
+  "recitationMuallim": "معلم",
+  "recitationSource": "{riwaya} · {style} · المصدر: {source}",
+  "@recitationSource": {
+    "placeholders": {
+      "riwaya": {
+        "type": "String"
+      },
+      "style": {
+        "type": "String"
+      },
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "recitationSurahUnavailable": "هذه السورة غير متاحة بصوت هذا القارئ في المصدر.",
+  "recitationAyahRepeat": "تكرار الآية",
+  "recitationRangeRepeat": "تكرار المقطع",
+  "recitationPlayAyah": "استمع للآية",
+  "recitationPlayFromHere": "من هذه الآية إلى آخر السورة",
+  "recitationNowPlaying": "تُتلى الآن: الآية {ref}",
+  "@recitationNowPlaying": {
+    "placeholders": {
+      "ref": {
+        "type": "String"
+      }
+    }
+  },
+  "recitationLoadFailed": "تعذّر تحميل التسجيل.",
+  "recitationInterrupted": "انقطع التشغيل.",
+  "recitationRetry": "إعادة المحاولة",
+  "recitationPause": "إيقاف مؤقت",
+  "recitationResume": "متابعة",
+  "recitationStop": "إيقاف"
 }

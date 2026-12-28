@@ -1085,5 +1085,58 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get recitationUnavailable =>
-      'التلاوات غير متاحة بعد: لم يثبت مصدر تسجيلات يسمح باستخدامها داخل التطبيق، ويحتاج المشغل إلى حزمة صوت لم تُعتمد بعد.';
+      'المشغل جاهز، لكن التلاوات غير متاحة بعد: لم يثبت مصدر تسجيلات يسمح باستخدامها داخل التطبيق.';
+
+  @override
+  String get recitationMurattal => 'مرتل';
+
+  @override
+  String get recitationMujawwad => 'مجود';
+
+  @override
+  String get recitationMuallim => 'معلم';
+
+  @override
+  String recitationSource(String riwaya, String style, String source) {
+    return '$riwaya · $style · المصدر: $source';
+  }
+
+  @override
+  String get recitationSurahUnavailable =>
+      'هذه السورة غير متاحة بصوت هذا القارئ في المصدر.';
+
+  @override
+  String get recitationAyahRepeat => 'تكرار الآية';
+
+  @override
+  String get recitationRangeRepeat => 'تكرار المقطع';
+
+  @override
+  String get recitationPlayAyah => 'استمع للآية';
+
+  @override
+  String get recitationPlayFromHere => 'من هذه الآية إلى آخر السورة';
+
+  @override
+  String recitationNowPlaying(String ref) {
+    return 'تُتلى الآن: الآية $ref';
+  }
+
+  @override
+  String get recitationLoadFailed => 'تعذّر تحميل التسجيل.';
+
+  @override
+  String get recitationInterrupted => 'انقطع التشغيل.';
+
+  @override
+  String get recitationRetry => 'إعادة المحاولة';
+
+  @override
+  String get recitationPause => 'إيقاف مؤقت';
+
+  @override
+  String get recitationResume => 'متابعة';
+
+  @override
+  String get recitationStop => 'إيقاف';
 }

@@ -324,5 +324,21 @@
   "tafsirNotBundled": "No license yet permits including this tafsir's text in the app, so none of it is shown here. You can read the verse's tafsir on the Center's official website.",
   "tafsirOpenOfficial": "Open the official site",
   "recitationTitle": "Listening",
-  "recitationUnavailable": "Recitations are not available yet: no recording source has been confirmed to permit use inside the app, and the player needs an audio package that is not yet approved."
+  "recitationUnavailable": "The player is ready, but recitations are not available yet: no recording source has been confirmed to permit use inside the app.",
+  "recitationMurattal": "Murattal",
+  "recitationMujawwad": "Mujawwad",
+  "recitationMuallim": "Teaching",
+  "recitationSource": "{riwaya} · {style} · Source: {source}",
+  "recitationSurahUnavailable": "This surah is not available in this reciter's voice at the source.",
+  "recitationAyahRepeat": "Repeat verse",
+  "recitationRangeRepeat": "Repeat range",
+  "recitationPlayAyah": "Listen to verse",
+  "recitationPlayFromHere": "From this verse to the end of the surah",
+  "recitationNowPlaying": "Now reciting: verse {ref}",
+  "recitationLoadFailed": "The recording could not be loaded.",
+  "recitationInterrupted": "Playback was interrupted.",
+  "recitationRetry": "Retry",
+  "recitationPause": "Pause",
+  "recitationResume": "Resume",
+  "recitationStop": "Stop"
 }

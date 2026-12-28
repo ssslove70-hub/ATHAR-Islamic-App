@@ -11,6 +11,8 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../../research_search/data/external_link_launcher.dart';
 import '../domain/quran_models.dart';
 import '../domain/tafsir_source.dart';
+import '../audio/recitation_player.dart';
+import '../domain/recitation_plan.dart';
 import 'quran_providers.dart';
 
 /// شاشة السورة: اختيار الآية والتنقل بينها، ثم تفسيرها والاستماع إليها.
@@ -39,6 +41,12 @@ class _SurahReaderScreenState extends ConsumerState<SurahReaderScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final isAr = Localizations.localeOf(context).languageCode == 'ar';
+    // الآية المختارة تتبع الآية التي تُتلى، فتبرز في الشاشة.
+    if (ref.watch(recitersProvider).isNotEmpty) {
+      ref.listen(recitationPlayerProvider.select((s) => s.current), (_, now) {
+        if (now != null && now != _current) _select(now);
+      });
+    }
     return ref
         .watch(quranTextProvider)
         .when(
@@ -96,7 +104,7 @@ class _SurahReaderScreenState extends ConsumerState<SurahReaderScreen> {
                   const SizedBox(height: AtharSpacing.md),
                   _TafsirCard(ref: current),
                   const SizedBox(height: AtharSpacing.md),
-                  const _RecitationCard(),
+                  _RecitationCard(quran: quran, ayah: current),
                 ],
               ),
             );
@@ -337,34 +345,258 @@ class _TafsirCard extends ConsumerWidget {
   }
 }
 
-/// حالة الاستماع بصدق: لا أزرار تشغيل ما دام لا مصدر مرخص ولا مشغل.
-class _RecitationCard extends StatelessWidget {
-  const _RecitationCard();
+/// الاستماع للآية المختارة أو لمقطع منها إلى آخر السورة، مع التكرار.
+///
+/// لا يظهر أي زر تشغيل ما لم يوجد قارئ ثبت حق استخدام تسجيلاته.
+class _RecitationCard extends ConsumerStatefulWidget {
+  const _RecitationCard({required this.quran, required this.ayah});
+
+  final QuranText quran;
+  final AyahRef ayah;
+
+  @override
+  ConsumerState<_RecitationCard> createState() => _RecitationCardState();
+}
+
+class _RecitationCardState extends ConsumerState<_RecitationCard> {
+  String? _reciterId;
+  int _ayahRepeat = 1;
+  int _rangeRepeat = 1;
+
+  static String _clock(Duration d) {
+    final m = d.inMinutes;
+    final s = (d.inSeconds % 60).toString().padLeft(2, '0');
+    return '$m:$s';
+  }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
+    final reciters = ref.watch(recitersProvider);
+    if (reciters.isEmpty) {
+      return AtharCard(
+        key: const Key('recitation-unavailable'),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Icon(Icons.headphones_outlined),
+            const SizedBox(width: AtharSpacing.sm),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    l10n.recitationTitle,
+                    style: theme.textTheme.titleMedium,
+                  ),
+                  const SizedBox(height: AtharSpacing.xs),
+                  Text(
+                    l10n.recitationUnavailable,
+                    style: theme.textTheme.bodyMedium,
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+    final isAr = Localizations.localeOf(context).languageCode == 'ar';
+    final reciter = reciters.firstWhere(
+      (r) => r.id == _reciterId,
+      orElse: () => reciters.first,
+    );
+    final player = ref.watch(recitationPlayerProvider);
+    final control = ref.read(recitationPlayerProvider.notifier);
+    final style = switch (reciter.style) {
+      RecitationStyle.murattal => l10n.recitationMurattal,
+      RecitationStyle.mujawwad => l10n.recitationMujawwad,
+      RecitationStyle.muallim => l10n.recitationMuallim,
+    };
+    final available = reciter.hasSurah(widget.ayah.surah);
+    final active = player.status != RecitationStatus.idle;
+    final count = widget.quran.surah(widget.ayah.surah).ayahCount;
+    DropdownButton<int> repeat(
+      String key,
+      int value,
+      List<int> options,
+      ValueChanged<int> onChanged,
+    ) => DropdownButton<int>(
+      key: Key(key),
+      value: value,
+      items: [
+        for (final o in options) DropdownMenuItem(value: o, child: Text('×$o')),
+      ],
+      onChanged: (v) => setState(() => onChanged(v!)),
+    );
     return AtharCard(
-      key: const Key('recitation-unavailable'),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      key: const Key('recitation-player'),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const Icon(Icons.headphones_outlined),
-          const SizedBox(width: AtharSpacing.sm),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+          Text(l10n.recitationTitle, style: theme.textTheme.titleMedium),
+          DropdownButton<String>(
+            key: const Key('reciter-select'),
+            isExpanded: true,
+            value: reciter.id,
+            items: [
+              for (final r in reciters)
+                DropdownMenuItem(
+                  value: r.id,
+                  child: Text(isAr ? r.nameAr : r.nameEn),
+                ),
+            ],
+            onChanged: (id) => setState(() => _reciterId = id),
+          ),
+          Text(
+            l10n.recitationSource(reciter.riwaya, style, reciter.sourceName),
+            style: theme.textTheme.bodySmall,
+          ),
+          if (!available)
+            Text(
+              l10n.recitationSurahUnavailable,
+              key: const Key('recitation-surah-unavailable'),
+            ),
+          Wrap(
+            spacing: AtharSpacing.md,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              Text(l10n.recitationAyahRepeat),
+              repeat('ayah-repeat', _ayahRepeat, const [
+                1,
+                3,
+                5,
+                10,
+              ], (v) => _ayahRepeat = v),
+              Text(l10n.recitationRangeRepeat),
+              repeat('range-repeat', _rangeRepeat, const [
+                1,
+                2,
+                3,
+                5,
+              ], (v) => _rangeRepeat = v),
+            ],
+          ),
+          Wrap(
+            spacing: AtharSpacing.sm,
+            runSpacing: AtharSpacing.xs,
+            children: [
+              FilledButton(
+                key: const Key('play-ayah'),
+                onPressed: !available
+                    ? null
+                    : () => control.start(
+                        reciter,
+                        widget.quran,
+                        RecitationPlan.singleAyah(
+                          widget.ayah,
+                          repeat: _ayahRepeat,
+                        ),
+                      ),
+                child: Text(l10n.recitationPlayAyah),
+              ),
+              OutlinedButton(
+                key: const Key('play-from-here'),
+                onPressed: !available
+                    ? null
+                    : () => control.start(
+                        reciter,
+                        widget.quran,
+                        RecitationPlan(
+                          surah: widget.ayah.surah,
+                          from: widget.ayah.ayah,
+                          to: count,
+                          ayahRepeat: _ayahRepeat,
+                          rangeRepeat: _rangeRepeat,
+                        ),
+                      ),
+                child: Text(l10n.recitationPlayFromHere),
+              ),
+            ],
+          ),
+          if (active) ...[
+            const SizedBox(height: AtharSpacing.sm),
+            Text(
+              l10n.recitationNowPlaying(player.current?.key ?? ''),
+              key: const Key('recitation-now'),
+            ),
+            if (player.status == RecitationStatus.error)
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      switch (player.failure) {
+                        RecitationFailure.interrupted =>
+                          l10n.recitationInterrupted,
+                        RecitationFailure.surahUnavailable =>
+                          l10n.recitationSurahUnavailable,
+                        _ => l10n.recitationLoadFailed,
+                      },
+                      key: const Key('recitation-error'),
+                      style: TextStyle(color: theme.colorScheme.error),
+                    ),
+                  ),
+                  TextButton(
+                    key: const Key('recitation-retry'),
+                    onPressed: control.retry,
+                    child: Text(l10n.recitationRetry),
+                  ),
+                ],
+              ),
+            if (player.duration != null) ...[
+              Slider(
+                key: const Key('recitation-progress'),
+                max: player.duration!.inMilliseconds.toDouble(),
+                value: player.position.inMilliseconds
+                    .clamp(0, player.duration!.inMilliseconds)
+                    .toDouble(),
+                onChanged: (v) =>
+                    control.seek(Duration(milliseconds: v.round())),
+              ),
+              Row(
+                textDirection: TextDirection.ltr,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(_clock(player.position), key: const Key('time-pos')),
+                  Text(_clock(player.duration!), key: const Key('time-dur')),
+                ],
+              ),
+            ],
+            Wrap(
+              alignment: WrapAlignment.center,
+              spacing: AtharSpacing.xs,
               children: [
-                Text(l10n.recitationTitle, style: theme.textTheme.titleMedium),
-                const SizedBox(height: AtharSpacing.xs),
-                Text(
-                  l10n.recitationUnavailable,
-                  style: theme.textTheme.bodyMedium,
+                TextButton(
+                  key: const Key('recitation-prev'),
+                  onPressed: control.previousAyah,
+                  child: Text(l10n.quranPrevAyah),
+                ),
+                if (player.status == RecitationStatus.playing)
+                  TextButton(
+                    key: const Key('recitation-pause'),
+                    onPressed: control.pause,
+                    child: Text(l10n.recitationPause),
+                  )
+                else if (player.status == RecitationStatus.paused)
+                  TextButton(
+                    key: const Key('recitation-resume'),
+                    onPressed: control.resume,
+                    child: Text(l10n.recitationResume),
+                  ),
+                TextButton(
+                  key: const Key('recitation-next'),
+                  onPressed: control.nextAyah,
+                  child: Text(l10n.quranNextAyah),
+                ),
+                TextButton(
+                  key: const Key('recitation-stop'),
+                  onPressed: control.stop,
+                  child: Text(l10n.recitationStop),
                 ),
               ],
             ),
-          ),
+          ],
         ],
       ),
     );

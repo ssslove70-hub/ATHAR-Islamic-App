@@ -2047,8 +2047,104 @@ abstract class AppLocalizations {
   /// No description provided for @recitationUnavailable.
   ///
   /// In ar, this message translates to:
-  /// **'التلاوات غير متاحة بعد: لم يثبت مصدر تسجيلات يسمح باستخدامها داخل التطبيق، ويحتاج المشغل إلى حزمة صوت لم تُعتمد بعد.'**
+  /// **'المشغل جاهز، لكن التلاوات غير متاحة بعد: لم يثبت مصدر تسجيلات يسمح باستخدامها داخل التطبيق.'**
   String get recitationUnavailable;
+
+  /// No description provided for @recitationMurattal.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرتل'**
+  String get recitationMurattal;
+
+  /// No description provided for @recitationMujawwad.
+  ///
+  /// In ar, this message translates to:
+  /// **'مجود'**
+  String get recitationMujawwad;
+
+  /// No description provided for @recitationMuallim.
+  ///
+  /// In ar, this message translates to:
+  /// **'معلم'**
+  String get recitationMuallim;
+
+  /// No description provided for @recitationSource.
+  ///
+  /// In ar, this message translates to:
+  /// **'{riwaya} · {style} · المصدر: {source}'**
+  String recitationSource(String riwaya, String style, String source);
+
+  /// No description provided for @recitationSurahUnavailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذه السورة غير متاحة بصوت هذا القارئ في المصدر.'**
+  String get recitationSurahUnavailable;
+
+  /// No description provided for @recitationAyahRepeat.
+  ///
+  /// In ar, this message translates to:
+  /// **'تكرار الآية'**
+  String get recitationAyahRepeat;
+
+  /// No description provided for @recitationRangeRepeat.
+  ///
+  /// In ar, this message translates to:
+  /// **'تكرار المقطع'**
+  String get recitationRangeRepeat;
+
+  /// No description provided for @recitationPlayAyah.
+  ///
+  /// In ar, this message translates to:
+  /// **'استمع للآية'**
+  String get recitationPlayAyah;
+
+  /// No description provided for @recitationPlayFromHere.
+  ///
+  /// In ar, this message translates to:
+  /// **'من هذه الآية إلى آخر السورة'**
+  String get recitationPlayFromHere;
+
+  /// No description provided for @recitationNowPlaying.
+  ///
+  /// In ar, this message translates to:
+  /// **'تُتلى الآن: الآية {ref}'**
+  String recitationNowPlaying(String ref);
+
+  /// No description provided for @recitationLoadFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر تحميل التسجيل.'**
+  String get recitationLoadFailed;
+
+  /// No description provided for @recitationInterrupted.
+  ///
+  /// In ar, this message translates to:
+  /// **'انقطع التشغيل.'**
+  String get recitationInterrupted;
+
+  /// No description provided for @recitationRetry.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة المحاولة'**
+  String get recitationRetry;
+
+  /// No description provided for @recitationPause.
+  ///
+  /// In ar, this message translates to:
+  /// **'إيقاف مؤقت'**
+  String get recitationPause;
+
+  /// No description provided for @recitationResume.
+  ///
+  /// In ar, this message translates to:
+  /// **'متابعة'**
+  String get recitationResume;
+
+  /// No description provided for @recitationStop.
+  ///
+  /// In ar, this message translates to:
+  /// **'إيقاف'**
+  String get recitationStop;
 }
 
 class _AppLocalizationsDelegate

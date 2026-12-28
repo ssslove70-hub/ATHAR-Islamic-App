@@ -1112,5 +1112,59 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get recitationUnavailable =>
-      'Recitations are not available yet: no recording source has been confirmed to permit use inside the app, and the player needs an audio package that is not yet approved.';
+      'The player is ready, but recitations are not available yet: no recording source has been confirmed to permit use inside the app.';
+
+  @override
+  String get recitationMurattal => 'Murattal';
+
+  @override
+  String get recitationMujawwad => 'Mujawwad';
+
+  @override
+  String get recitationMuallim => 'Teaching';
+
+  @override
+  String recitationSource(String riwaya, String style, String source) {
+    return '$riwaya · $style · Source: $source';
+  }
+
+  @override
+  String get recitationSurahUnavailable =>
+      'This surah is not available in this reciter\'s voice at the source.';
+
+  @override
+  String get recitationAyahRepeat => 'Repeat verse';
+
+  @override
+  String get recitationRangeRepeat => 'Repeat range';
+
+  @override
+  String get recitationPlayAyah => 'Listen to verse';
+
+  @override
+  String get recitationPlayFromHere =>
+      'From this verse to the end of the surah';
+
+  @override
+  String recitationNowPlaying(String ref) {
+    return 'Now reciting: verse $ref';
+  }
+
+  @override
+  String get recitationLoadFailed => 'The recording could not be loaded.';
+
+  @override
+  String get recitationInterrupted => 'Playback was interrupted.';
+
+  @override
+  String get recitationRetry => 'Retry';
+
+  @override
+  String get recitationPause => 'Pause';
+
+  @override
+  String get recitationResume => 'Resume';
+
+  @override
+  String get recitationStop => 'Stop';
 }
