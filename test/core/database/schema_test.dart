@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../generated_migrations/schema.dart';
 import '../../generated_migrations/schema_v1.dart' as v1;
+import '../../generated_migrations/schema_v2.dart' as v2;
 
 /// لقطات المخطط في drift_schemas/athar_database/ تُولَّد بـ:
 ///   dart run drift_dev schema dump lib/core/database/athar_database.dart drift_schemas/athar_database/
@@ -26,10 +27,17 @@ void main() {
     );
   });
 
-  test('القاعدة المنشأة بالكود الحالي تطابق لقطة v1', () async {
+  test('القاعدة المنشأة بالكود الحالي تطابق لقطة v2', () async {
     // قاعدة فارغة: ينشئها onCreate من تعريفات الكود الحالي، ثم تُقارَن باللقطة.
     final db = AtharDatabase(NativeDatabase.memory());
-    await verifier.migrateAndValidate(db, 1);
+    await verifier.migrateAndValidate(db, 2);
+    await db.close();
+  });
+
+  test('الترقية من v1 إلى v2 تطابق لقطة v2', () async {
+    final schema = await verifier.schemaAt(1);
+    final db = AtharDatabase(schema.newConnection());
+    await verifier.migrateAndValidate(db, 2);
     await db.close();
   });
 
@@ -69,4 +77,117 @@ void main() {
     );
     await db.close();
   });
+
+  test('الترقية من v1 تحفظ المسبحة وإعدادات الصلاة كما هي', () async {
+    final schema = await verifier.schemaAt(1);
+    final old = v1.DatabaseAtV1(schema.newConnection());
+    final t0 = DateTime.utc(2026, 12, 25, 9, 30).millisecondsSinceEpoch ~/ 1000;
+    await old
+        .into(old.tasbeehSessions)
+        .insert(
+          v1.TasbeehSessionsCompanion.insert(
+            count: const Value(99),
+            target: const Value(100),
+            startedAt: t0,
+            updatedAt: t0,
+          ),
+        );
+    final session = await old.select(old.tasbeehSessions).getSingle();
+    await old
+        .into(old.tasbeehDayCounts)
+        .insert(
+          v1.TasbeehDayCountsCompanion.insert(
+            sessionId: session.id,
+            day: '2026-12-25',
+            count: const Value(99),
+          ),
+        );
+    const prayer = {
+      'prayer.format': '1',
+      'prayer.method': 'umm_al_qura',
+      'prayer.location.latitude': '21.4225',
+      'prayer.location.longitude': '39.8262',
+      'prayer.location.time_zone': 'Asia/Riyadh',
+      'tasbeeh.haptics': 'true',
+    };
+    for (final e in prayer.entries) {
+      await old
+          .into(old.userSettings)
+          .insert(v1.UserSettingsCompanion.insert(key: e.key, value: e.value));
+    }
+    await old.close();
+
+    final db = AtharDatabase(schema.newConnection());
+    await verifier.migrateAndValidate(db, 2);
+    final s = await db.select(db.tasbeehSessions).getSingle();
+    expect((s.count, s.target), (99, 100));
+    final days = await db.select(db.tasbeehDayCounts).get();
+    expect((days.single.day, days.single.count), ('2026-12-25', 99));
+    final settings = await db.select(db.userSettings).get();
+    expect({for (final r in settings) r.key: r.value}, prayer);
+    // الجداول الجديدة فارغة وقابلة للكتابة بعد الترقية.
+    expect(await db.select(db.bookmarks).get(), isEmpty);
+    expect(await db.select(db.syncOutbox).get(), isEmpty);
+    await db.close();
+  });
+
+  test('بيانات v2 تبقى عند فتحها بالكود الحالي', () async {
+    final schema = await verifier.schemaAt(2);
+    final old = v2.DatabaseAtV2(schema.newConnection());
+    final t0 = DateTime.utc(2026, 12, 28, 10).millisecondsSinceEpoch ~/ 1000;
+    await old
+        .into(old.notes)
+        .insert(
+          v2.NotesCompanion.insert(
+            id: '0b7f2a1c-3d4e-4f5a-8b6c-7d8e9f0a1b2c',
+            ownerId: 'owner-a',
+            createdAt: t0,
+            updatedAt: t0,
+            refType: 'ayah',
+            refKey: '2:255',
+            body: 'ملاحظة',
+          ),
+        );
+    await old.close();
+    final db = AtharDatabase(schema.newConnection());
+    await db.validateDatabaseSchema();
+    final notes = await db.select(db.notes).get();
+    expect(
+      (notes.single.refKey, notes.single.body, notes.single.version),
+      ('2:255', 'ملاحظة', 1),
+    );
+    await db.close();
+  });
+
+  test(
+    'قاعدة من إصدار أحدث تُفتح دون حذف أو تعديل (الرجوع إلى نسخة أقدم)',
+    () async {
+      final schema = await verifier.schemaAt(2);
+      final db1 = AtharDatabase(schema.newConnection());
+      await db1
+          .into(db1.userSettings)
+          .insert(UserSettingsCompanion.insert(key: 'k', value: 'v'));
+      // تحاكي قاعدة كتبها إصدار مستقبلي.
+      await db1.customStatement('PRAGMA user_version = 3');
+      await db1.close();
+
+      final db = AtharDatabase(schema.newConnection());
+      final rows = await db.select(db.userSettings).get();
+      expect(rows.single.value, 'v');
+      await db
+          .into(db.bookmarks)
+          .insert(
+            BookmarksCompanion.insert(
+              id: '1b7f2a1c-3d4e-4f5a-8b6c-7d8e9f0a1b2c',
+              ownerId: 'o',
+              createdAt: DateTime.utc(2026),
+              updatedAt: DateTime.utc(2026),
+              refType: 'ayah',
+              refKey: '1:1',
+            ),
+          );
+      expect(await db.select(db.bookmarks).get(), hasLength(1));
+      await db.close();
+    },
+  );
 }

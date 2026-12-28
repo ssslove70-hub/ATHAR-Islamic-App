@@ -20,7 +20,21 @@
 | `content_packs` | `id`, `type`, `version`, `sha256`, `installed_at` | إدارة الحزم المنزّلة |
 
 ### بيانات المستخدم (قابلة للمزامنة)
-كل جدول يحوي: `id TEXT (UUID)`, `updated_at`, `deleted_at NULL`, `version INT`, `synced INT`.
+كل جدول يحوي: `id TEXT (UUID)`, `owner_id`, `created_at`, `updated_at`, `deleted_at NULL`, `version INT`. لا حقل `synced`: ما لم يُدفع بعد هو ما له سجل في `sync_outbox`.
+
+**المنفذ في المخطط v2 (المرحلة 3)** في `lib/core/database/user_data_tables.dart`:
+- `bookmarks` و`favorites`: `ref_type` و`ref_key`، وفهرس فريد جزئي على (`owner_id`, `ref_type`, `ref_key`) للسجلات الحية فقط.
+- `notes`: `body` حتى 20000 حرف، و`conflict_of` لنسخة التعارض.
+- `reading_positions`: `scope` (مثل `quran`) و`ref_key`، وسجل حي واحد لكل نطاق ومستخدم.
+- `user_plans`: `kind` و`title` و`payload` (كائن JSON) و`status` (active/paused/done).
+- `sync_outbox`: `entity`, `row_id`, `owner_id`, `op` (upsert/delete), `payload` (السجل كاملًا بصيغة JSON), `attempts`, `next_attempt_at`, `last_error`.
+- الحذف منطقي دائمًا (`deleted_at`)، وكل تعديل يرفع `version` ويُكتب مع سجله في `sync_outbox` في المعاملة نفسها.
+- المستودعات في `lib/core/data/`، كل منها مقيّد بـ `owner_id` واحد لا يرى غيره.
+- المقابل السحابي في `supabase/migrations/` بالأعمدة والقيود نفسها، مع فرقين مقصودين: `id` و`owner_id` من نوع `uuid` (و`owner_id` مرتبط بـ `auth.users`)، و`payload` من نوع `jsonb`. `sync_outbox` محلي فقط.
+- `payload` في `sync_outbox` هو `toJson()` من Drift: أسماء camelCase والأوقات بالملي ثانية منذ 1970 (UTC). محوّل النقل الفعلي (مع مشروع Supabase) يحوّلها إلى أعمدة SQL.
+- معرّف الضيف المحلي UUID v4، فيصلح `owner_id` سحابيًا؛ لكن بيانات الضيف لا تُدفع قبل نقلها إلى حساب (`claimGuestData`).
+
+الجداول التالية مرجع التصميم؛ ما ليس فيه «منفذ» لم يُنشأ بعد.
 
 | الجدول | الغرض |
 |---|---|
@@ -123,18 +137,22 @@ user_sync_<table>  -- نسخ سحابية لجداول المستخدم مع upd
 
 لا يُعتمد أي عنصر محتوى دون `source_id` صالح.
 
-## 4. سياسات RLS (أمثلة)
-```sql
-alter table notes_sync enable row level security;
-create policy own_rows on notes_sync using (user_id = auth.uid()) with check (user_id = auth.uid());
+## 4. سياسات RLS (المنفذة في `supabase/migrations/20261228000000_phase3_user_data.sql`)
+- جداول المستخدم (`bookmarks`, `favorites`, `notes`, `reading_positions`, `user_plans`) و`profiles`: صاحب الصف وحده يقرأ ويُدرج ويعدّل (`owner_id = auth.uid()`). لا سياسة حذف: الحذف الفعلي ممنوع، والمنطقي تعديل.
+- `anon` لا يصل إلى أي جدول.
+- `user_roles`: كل مستخدم يرى أدواره. `tech_admin` يمنح ويسحب الأدوار غير الشرعية لغيره فقط، ولا يمنح `sharia_reviewer` أو `sharia_approver` أو `tech_admin`، ولا يرى بيانات المستخدمين. الأدوار الشرعية تُمنح بصلاحية الخادم بقرار موثق.
+- `content_items`: المعتمد للجميع، وغيره للمراجع والمعتمد. المراجع لا يجعل الحالة «معتمد»؛ ذلك للمعتمد وحده.
+- `approvals`: يكتبها `sharia_approver` باسمه فقط.
+- `has_role(role)`: `security definer` يقرأ أدوار المستخدم الحالي فقط.
 
-create policy approve_only_sharia on approvals for insert
-  with check (has_role(auth.uid(), 'sharia_approver'));
-```
+الاختبار محليًا دون مشروع سحابي: `supabase/tests/run_local.sh` (§5).
 
 ## 5. الترحيل (Migrations)
 - محليًا: `schemaVersion` في Drift مع `MigrationStrategy` واختبار لكل ترقية.
   - لقطة المخطط v1 في `drift_schemas/athar_database/drift_schema_v1.json`، ومساعداتها المولّدة في `test/generated_migrations/`. يختبر `test/core/database/schema_test.dart` أن آخر لقطة تساوي `schemaVersion`، وأن القاعدة الجديدة تطابق اللقطة، وأن بيانات v1 تبقى عند فتحها بالكود الحالي.
   - عند أي رفع للإصدار: `dart run drift_dev schema dump lib/core/database/athar_database.dart drift_schemas/athar_database/` ثم `dart run drift_dev schema generate --data-classes --companions drift_schemas/athar_database/ test/generated_migrations/`، ثم اختبار ترقية لكل إصدار سابق.
   - إعدادات الصلاة لا تحتاج ترقية مخطط: صيغتها رقم داخل الجدول (`prayer.format`).
+  - **v2 (المرحلة 3):** إضافة فقط؛ جداول v1 (المسبحة و`user_settings`) لا تُمس. قاعدة من إصدار أحدث تُفتح دون أي تغيير (لا ترقية عكسية تحذف شيئًا).
 - سحابيًا: ملفات `supabase/migrations/<timestamp>_<name>.sql` تُراجع في PR.
+  - تُختبر محليًا بـ `supabase/tests/run_local.sh`: خادم PostgreSQL مؤقت (15 أو أحدث) يُنشأ في مجلد مؤقت ويُحذف بعده، مع بديل لمخطط `auth` (`stub_auth.sql`)، ثم `rls_test.sql`. لا اتصال خارجي.
+  - هذا ضمان جزئي: يُعاد التشغيل على مشروع Supabase الفعلي عند إنشائه.

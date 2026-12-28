@@ -88,7 +88,7 @@ docs/
 - الحفظ الدائم في P4 أدناه.
 
 **حفظ إعدادات الصلاة (P4):**
-- أساس القاعدة من Commit `35c16ee` في فرع المسبحة، كما هو: `lib/core/database/` (`AtharDatabase` بـ schemaVersion 1، والجداول `tasbeeh_sessions` و`tasbeeh_day_counts` و`user_settings`)، و`openAtharConnection()` بملف `athar.sqlite` في مجلد دعم التطبيق. جداول المسبحة فارغة وغير مستخدمة في هذا الفرع.
+- أساس القاعدة من Commit `35c16ee` في فرع المسبحة، كما هو: `lib/core/database/` (`AtharDatabase` بـ schemaVersion 1، رُفع إلى 2 في المرحلة 3 بإضافة جداول فقط، والجداول `tasbeeh_sessions` و`tasbeeh_day_counts` و`user_settings`)، و`openAtharConnection()` بملف `athar.sqlite` في مجلد دعم التطبيق. جداول المسبحة فارغة وغير مستخدمة في هذا الفرع.
 - لا تغيير في المخطط: الإعدادات صفوف نصية في `user_settings` بمفاتيح `prayer.*`، وصيغتها مرقّمة (`prayer.format = 1`). التفاصيل في `docs/DATABASE.md`.
 - `lib/features/prayer/data/prayer_settings_codec.dart`: دالتان خالصتان. `encodePrayerSettings` تكتب القيم غير الافتراضية فقط، والإحداثيات بأربع منازل عشرية. `decodePrayerSettings` متسامحة: المفتاح المجهول يُتجاهل، والقيمة غير الصالحة تُسقط حقلها وحده وتُسجَّل في `PrayerRestoreIssue`، والموقع كله أو لا شيء.
 - `lib/features/prayer/data/prayer_settings_store.dart`: `load()` و`save()` و`clear()`. الحفظ معاملة واحدة تحذف `prayer.%` ثم تُدرج الحالة الكاملة، ولا يمس مفاتيح غيرها.
@@ -148,9 +148,16 @@ docs/
 | رفيق أثر والمزامنة | تتطلب الإنترنت؛ تظهر رسالة واضحة دون اتصال |
 
 ## 8. المزامنة
-- كل سجل مستخدم يحمل `id (UUID)`, `updated_at`, `deleted_at`, `version`.
-- التغييرات المحلية تُكتب في `sync_outbox` ثم تُدفع عند عودة الاتصال (backoff أسي).
-- حل التعارض: آخر كاتب يفوز للحقول البسيطة؛ الملاحظات تُحفظ كنسختين عند التعارض ويُخطر المستخدم.
+- كل سجل مستخدم يحمل `id (UUID)`, `owner_id`, `updated_at`, `deleted_at`, `version`.
+- التغييرات المحلية تُكتب في `sync_outbox` في معاملة التغيير نفسها (`UserDataRepository.recordChange`)، فلا تغيير بلا سجل ولا سجل بلا تغيير.
+- الدفع (`core/sync/outbox_processor.dart`) خلف واجهة `SyncTransport`:
+  - بالترتيب، ويُحذف السجل بعد النجاح فقط.
+  - دون شبكة (`SyncOffline`) يتوقف دون احتساب محاولة.
+  - الخطأ المؤقت يُعاد بمهلة 30ث ثم تتضاعف حتى ساعة، والرفض (`SyncRejected`) بساعة.
+  - فشل تغيير لصف يؤجل تغييراته اللاحقة.
+- حل التعارض (`core/sync/conflict_resolver.dart`): الإصدار الأعلى، ثم `updated_at` الأحدث، ثم الخادم عند التساوي التام. الملاحظة المعدّلة محليًا وعلى الخادم بنصين مختلفين تُحفظ نسختين (`conflict_of`).
+- تطبيق الوارد (`core/sync/remote_applier.dart`) يرفض سجل مستخدم آخر.
+- لا تنفيذ نقل فعلي بعد: المحوّل يأتي مع مشروع Supabase (المرحلة 3، الدفعة 3)، والمزامنة الكاملة في المرحلة 10.
 - السحب بـ `updated_at > last_pulled_at` لكل جدول.
 
 ## 9. الأمان
@@ -158,6 +165,7 @@ docs/
 - فصل الأدوار: `tech_admin` (إدارة تقنية) منفصل تمامًا عن `sharia_reviewer`/`sharia_approver` (اعتماد شرعي).
 - حدود معدل على `ai-gateway`، وتسجيل في `audit_log` لكل تعديل محتوى.
 - تخزين الرموز في `flutter_secure_storage`.
+- القاعدة المحلية غير مشفّرة حاليًا (SQLCipher يحتاج حزمة جديدة بموافقة المالك)، والملاحظات لا تغادر الجهاز قبل تفعيل حساب.
 
 ## 10. القرارات المعمارية (ADR مختصرة)
 | # | القرار | السبب |
@@ -167,6 +175,9 @@ docs/
 | 3 | Supabase | Postgres + RLS + pgvector + Auth + Edge Functions في خدمة واحدة |
 | 4 | Claude مزودًا أول خلف بوابة | قرار المالك؛ البوابة تمنع ربط التطبيق بمزود |
 | 5 | Tanzil Uthmani | نص موثق، ترخيص يسمح بالتضمين مع منع التعديل |
+| 6 | الهوية خلف `AuthGateway` مستقلة عن المزود، والضيف المحلي (`LocalGuestAuth`) معرّف UUID ثابت في `user_settings` | التطبيق يعمل كاملًا دون حساب؛ مزود المصادقة يُضاف لاحقًا دون تغيير المستودعات |
+| 7 | عزل المستخدمين بـ `owner_id` في كل صف وكل استعلام محلي، وRLS سحابيًا | جهاز واحد قد يحمل بيانات ضيف وحساب؛ لا يرى أحدهما الآخر. نقل بيانات الضيف (`claimGuestData`) معاملة واحدة لا تحذف شيئًا فعليًا |
+| 8 | `sync_outbox` موحّد يُكتب في معاملة التغيير | لا يضيع تغيير عند انقطاع، والمزامنة قابلة للاختبار دون خادم |
 
 ## 11. ملاحظات توافق (Flutter 3.50 / Dart 3.14)
 - منذ Flutter 3.47 نُقلت Material وCupertino إلى حزمتين مستقلتين: `material_ui` و`cupertino_ui`، وأصبح `package:flutter/material.dart` مهملًا.
