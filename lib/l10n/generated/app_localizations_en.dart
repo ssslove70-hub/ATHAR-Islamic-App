@@ -1167,4 +1167,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get recitationStop => 'Stop';
+
+  @override
+  String get recitationPlaySurah => 'Whole surah';
+
+  @override
+  String recitationNowPlayingSurah(String surah) {
+    return 'Now reciting: surah $surah in full, without verse tracking (no verified timings)';
+  }
+
+  @override
+  String get recitationTimingsUnavailable =>
+      'The verse timings could not be fetched from the source, so playback cannot start from a verse or repeat it now. You can play the whole surah or retry.';
+
+  @override
+  String get recitationOpenSource => 'Reciter page at the source';
+
+  @override
+  String get recitationVolume => 'Volume';
 }

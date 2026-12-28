@@ -183,16 +183,21 @@ void main() {
     expect(launcher.opened, [MukhtasarTafsir.officialSite]);
   });
 
-  testWidgets('الاستماع: حالة صريحة بلا أزرار تشغيل وهمية', (tester) async {
+  testWidgets('الاستماع: الحصري المجوّد أولًا، ولا تشغيل قبل طلب المستخدم', (
+    tester,
+  ) async {
     await _go(tester, AppRoutes.quranSurah(1));
-    final card = find.byKey(const Key('recitation-unavailable'));
+    final card = find.byKey(const Key('recitation-player'));
     await _bringIntoView(tester, card);
     expect(card, findsOneWidget);
     expect(
-      find.descendant(of: card, matching: find.byType(ButtonStyleButton)),
-      findsNothing,
+      find.descendant(
+        of: card,
+        matching: find.text('محمود خليل الحصري — مجود'),
+      ),
+      findsOneWidget,
     );
-    expect(find.byIcon(Icons.play_arrow_rounded), findsNothing);
+    expect(find.byKey(const Key('recitation-now')), findsNothing);
   });
 
   testWidgets('متابعة القراءة في الفهرس تعيد إلى الموضع نفسه', (tester) async {

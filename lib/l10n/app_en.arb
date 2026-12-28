@@ -340,5 +340,10 @@
   "recitationRetry": "Retry",
   "recitationPause": "Pause",
   "recitationResume": "Resume",
-  "recitationStop": "Stop"
+  "recitationStop": "Stop",
+  "recitationPlaySurah": "Whole surah",
+  "recitationNowPlayingSurah": "Now reciting: surah {surah} in full, without verse tracking (no verified timings)",
+  "recitationTimingsUnavailable": "The verse timings could not be fetched from the source, so playback cannot start from a verse or repeat it now. You can play the whole surah or retry.",
+  "recitationOpenSource": "Reciter page at the source",
+  "recitationVolume": "Volume"
 }

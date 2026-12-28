@@ -409,11 +409,12 @@ class _RecitationCardState extends ConsumerState<_RecitationCard> {
     );
     final player = ref.watch(recitationPlayerProvider);
     final control = ref.read(recitationPlayerProvider.notifier);
-    final style = switch (reciter.style) {
+    String styleOf(Reciter r) => switch (r.style) {
       RecitationStyle.murattal => l10n.recitationMurattal,
       RecitationStyle.mujawwad => l10n.recitationMujawwad,
       RecitationStyle.muallim => l10n.recitationMuallim,
     };
+    final style = styleOf(reciter);
     final available = reciter.hasSurah(widget.ayah.surah);
     final active = player.status != RecitationStatus.idle;
     final count = widget.quran.surah(widget.ayah.surah).ayahCount;
@@ -444,7 +445,10 @@ class _RecitationCardState extends ConsumerState<_RecitationCard> {
               for (final r in reciters)
                 DropdownMenuItem(
                   value: r.id,
-                  child: Text(isAr ? r.nameAr : r.nameEn),
+                  child: Text(
+                    '${isAr ? r.nameAr : r.nameEn} — ${styleOf(r)}',
+                    overflow: TextOverflow.ellipsis,
+                  ),
                 ),
             ],
             onChanged: (id) => setState(() => _reciterId = id),
@@ -452,6 +456,17 @@ class _RecitationCardState extends ConsumerState<_RecitationCard> {
           Text(
             l10n.recitationSource(reciter.riwaya, style, reciter.sourceName),
             style: theme.textTheme.bodySmall,
+          ),
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton.icon(
+              key: const Key('recitation-source-link'),
+              onPressed: () => ref
+                  .read(externalLinkLauncherProvider)
+                  .open(reciter.sourceUri),
+              icon: const Icon(Icons.open_in_new_rounded),
+              label: Text(l10n.recitationOpenSource),
+            ),
           ),
           if (!available)
             Text(
@@ -497,6 +512,20 @@ class _RecitationCardState extends ConsumerState<_RecitationCard> {
                 child: Text(l10n.recitationPlayAyah),
               ),
               OutlinedButton(
+                key: const Key('play-surah'),
+                onPressed: !available
+                    ? null
+                    : () => control.start(
+                        reciter,
+                        widget.quran,
+                        RecitationPlan.wholeSurah(
+                          widget.quran,
+                          widget.ayah.surah,
+                        ),
+                      ),
+                child: Text(l10n.recitationPlaySurah),
+              ),
+              OutlinedButton(
                 key: const Key('play-from-here'),
                 onPressed: !available
                     ? null
@@ -518,7 +547,9 @@ class _RecitationCardState extends ConsumerState<_RecitationCard> {
           if (active) ...[
             const SizedBox(height: AtharSpacing.sm),
             Text(
-              l10n.recitationNowPlaying(player.current?.key ?? ''),
+              player.plainSurah != null
+                  ? l10n.recitationNowPlayingSurah(player.plainSurah.toString())
+                  : l10n.recitationNowPlaying(player.current?.key ?? ''),
               key: const Key('recitation-now'),
             ),
             if (player.status == RecitationStatus.error)
@@ -531,6 +562,8 @@ class _RecitationCardState extends ConsumerState<_RecitationCard> {
                           l10n.recitationInterrupted,
                         RecitationFailure.surahUnavailable =>
                           l10n.recitationSurahUnavailable,
+                        RecitationFailure.timingsUnavailable =>
+                          l10n.recitationTimingsUnavailable,
                         _ => l10n.recitationLoadFailed,
                       },
                       key: const Key('recitation-error'),
@@ -544,25 +577,37 @@ class _RecitationCardState extends ConsumerState<_RecitationCard> {
                   ),
                 ],
               ),
-            if (player.duration != null) ...[
-              Slider(
-                key: const Key('recitation-progress'),
-                max: player.duration!.inMilliseconds.toDouble(),
-                value: player.position.inMilliseconds
-                    .clamp(0, player.duration!.inMilliseconds)
-                    .toDouble(),
-                onChanged: (v) =>
-                    control.seek(Duration(milliseconds: v.round())),
+            // في ملف السورة يُعرض التقدم داخل الآية الحالية بتوقيت المصدر.
+            if (player.segment case final seg?) ...[
+              _Progress(
+                start: seg.$1,
+                end: seg.$2,
+                position: player.position,
+                onSeek: control.seek,
+                clock: _clock,
               ),
-              Row(
-                textDirection: TextDirection.ltr,
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(_clock(player.position), key: const Key('time-pos')),
-                  Text(_clock(player.duration!), key: const Key('time-dur')),
-                ],
+            ] else if (player.duration != null) ...[
+              _Progress(
+                start: Duration.zero,
+                end: player.duration!,
+                position: player.position,
+                onSeek: control.seek,
+                clock: _clock,
               ),
             ],
+            Row(
+              children: [
+                const Icon(Icons.volume_up_outlined, size: 20),
+                Expanded(
+                  child: Slider(
+                    key: const Key('recitation-volume'),
+                    value: control.volume,
+                    label: l10n.recitationVolume,
+                    onChanged: (v) => setState(() => control.setVolume(v)),
+                  ),
+                ),
+              ],
+            ),
             Wrap(
               alignment: WrapAlignment.center,
               spacing: AtharSpacing.xs,
@@ -599,6 +644,51 @@ class _RecitationCardState extends ConsumerState<_RecitationCard> {
           ],
         ],
       ),
+    );
+  }
+}
+
+class _Progress extends StatelessWidget {
+  const _Progress({
+    required this.start,
+    required this.end,
+    required this.position,
+    required this.onSeek,
+    required this.clock,
+  });
+
+  final Duration start;
+  final Duration end;
+  final Duration position;
+  final ValueChanged<Duration> onSeek;
+  final String Function(Duration) clock;
+
+  @override
+  Widget build(BuildContext context) {
+    final length = end - start;
+    final elapsed = Duration(
+      milliseconds: (position - start).inMilliseconds.clamp(
+        0,
+        length.inMilliseconds,
+      ),
+    );
+    return Column(
+      children: [
+        Slider(
+          key: const Key('recitation-progress'),
+          max: length.inMilliseconds.toDouble(),
+          value: elapsed.inMilliseconds.toDouble(),
+          onChanged: (v) => onSeek(start + Duration(milliseconds: v.round())),
+        ),
+        Row(
+          textDirection: TextDirection.ltr,
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(clock(elapsed), key: const Key('time-pos')),
+            Text(clock(length), key: const Key('time-dur')),
+          ],
+        ),
+      ],
     );
   }
 }

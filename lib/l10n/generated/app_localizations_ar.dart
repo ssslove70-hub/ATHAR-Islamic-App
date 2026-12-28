@@ -1139,4 +1139,22 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get recitationStop => 'إيقاف';
+
+  @override
+  String get recitationPlaySurah => 'السورة كاملة';
+
+  @override
+  String recitationNowPlayingSurah(String surah) {
+    return 'تُتلى الآن: السورة $surah كاملة، دون تحديد الآية (لا توقيتات موثقة لها)';
+  }
+
+  @override
+  String get recitationTimingsUnavailable =>
+      'تعذّر جلب توقيتات الآيات من المصدر، فلا يمكن البدء من آية أو تكرارها الآن. يمكنك تشغيل السورة كاملة أو إعادة المحاولة.';
+
+  @override
+  String get recitationOpenSource => 'صفحة القارئ في المصدر';
+
+  @override
+  String get recitationVolume => 'مستوى الصوت';
 }

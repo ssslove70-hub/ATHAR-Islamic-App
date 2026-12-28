@@ -41,8 +41,8 @@ Future<(ProviderContainer, FakeAudioBackend)> _open(
   usePhoneSize(tester);
   final audio = FakeAudioBackend();
   final c = makeContainer(
+    audio: audio,
     overrides: [
-      audioBackendProvider.overrideWithValue(audio),
       recitersProvider.overrideWithValue(
         reciters ??
             [
@@ -64,6 +64,7 @@ String _key(WidgetTester tester) =>
     tester.widget<Text>(find.byKey(const Key('ayah-key'))).data!;
 
 void main() {
+  surahModeTests();
   testWidgets('بلا قراء موثقين: لا مشغل ولا أزرار تشغيل', (tester) async {
     await _open(tester, AppRoutes.quranSurah(1), reciters: const []);
     expect(find.byKey(const Key('recitation-player')), findsNothing);
@@ -104,7 +105,7 @@ void main() {
   testWidgets('اختيار القارئ، وسورة غير متاحة عنده', (tester) async {
     final (_, audio) = await _open(tester, AppRoutes.quranSurah(2));
     await _tap(tester, 'reciter-select');
-    await tester.tap(find.text('قارئ الاختبار t2').last);
+    await tester.tap(find.textContaining('قارئ الاختبار t2').last);
     await tester.pumpAndSettle();
     expect(
       find.byKey(const Key('recitation-surah-unavailable')),
@@ -119,12 +120,54 @@ void main() {
 
   testWidgets('فشل التحميل يظهر مع إعادة المحاولة', (tester) async {
     final (_, audio) = await _open(tester, AppRoutes.quranSurah(1));
-    audio.failing.add(testReciter().urlFor(const AyahRef(1, 1)));
+    audio.failing.add(testReciter().urlFor!(const AyahRef(1, 1)));
     await _tap(tester, 'play-ayah');
     expect(find.byKey(const Key('recitation-error')), findsOneWidget);
     audio.failing.clear();
     await _tap(tester, 'recitation-retry');
     expect(find.byKey(const Key('recitation-error')), findsNothing);
     expect(find.byKey(const Key('recitation-pause')), findsOneWidget);
+  });
+}
+
+void surahModeTests() {
+  testWidgets('ملف السورة: الاستماع من آية، والتقدم داخل الآية، والتزامن', (
+    tester,
+  ) async {
+    final (c, audio) = await _open(
+      tester,
+      AppRoutes.quranSurah(1, ayah: 3),
+      reciters: [
+        testSurahReciter({1: evenTimings(7)}),
+      ],
+    );
+    audio.duration = const Duration(minutes: 2);
+    await _tap(tester, 'play-from-here');
+    expect(audio.loaded.single.path, '/s1/1.mp3');
+    expect(audio.seeks.single, const Duration(seconds: 24));
+    expect(find.text('تُتلى الآن: الآية 1:3'), findsOneWidget);
+    audio.emitPosition(const Duration(seconds: 27));
+    await tester.pumpAndSettle();
+    expect(tester.widget<Text>(find.byKey(const Key('time-pos'))).data, '0:03');
+    expect(tester.widget<Text>(find.byKey(const Key('time-dur'))).data, '0:10');
+    audio.emitPosition(const Duration(seconds: 34));
+    await tester.pumpAndSettle();
+    expect(c.read(quranSessionPositionProvider)?.key, '1:4');
+    expect(find.text('تُتلى الآن: الآية 1:4'), findsOneWidget);
+    expect(audio.loaded.length, 1);
+  });
+
+  testWidgets('بلا توقيتات: رسالة واضحة، والسورة كاملة تعمل', (tester) async {
+    final (_, audio) = await _open(
+      tester,
+      AppRoutes.quranSurah(1, ayah: 2),
+      reciters: [testSurahReciter(null)],
+    );
+    await _tap(tester, 'play-ayah');
+    expect(find.byKey(const Key('recitation-error')), findsOneWidget);
+    expect(audio.loaded, isEmpty);
+    await _tap(tester, 'play-surah');
+    expect(audio.loaded.single.path, '/s1/1.mp3');
+    expect(find.textContaining('السورة 1 كاملة'), findsOneWidget);
   });
 }

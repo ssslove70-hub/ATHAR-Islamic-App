@@ -3,6 +3,7 @@ import 'package:athar/app.dart';
 import 'dart:io';
 
 import 'package:athar/features/clock/presentation/clock_providers.dart';
+import 'package:athar/features/quran/audio/recitation_player.dart';
 import 'package:athar/features/quran/data/tanzil_quran.dart';
 import 'package:athar/features/quran/domain/quran_models.dart';
 import 'package:athar/features/quran/presentation/quran_providers.dart';
@@ -10,6 +11,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+
+import 'fake_audio.dart';
 
 /// 2024-03-11 09:00 UTC = 11:00 بتوقيت غزة = 1 رمضان 1445 (أم القرى).
 final fixedNow = DateTime.utc(2024, 3, 11, 9);
@@ -19,11 +22,14 @@ final fixedNow = DateTime.utc(2024, 3, 11, 9);
 ProviderContainer makeContainer({
   List<Override> overrides = const [],
   Override? quran,
+  AudioBackend? audio,
 }) {
   final container = ProviderContainer(
     overrides: [
       clockTickProvider.overrideWith((ref) => Stream.value(fixedNow)),
       quran ?? quranTextProvider.overrideWith((ref) async => tanzilFromFiles()),
+      // لا محرك صوت حقيقي ولا شبكة في الاختبارات.
+      audioBackendProvider.overrideWithValue(audio ?? FakeAudioBackend()),
       ...overrides,
     ],
   );

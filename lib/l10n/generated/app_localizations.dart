@@ -2145,6 +2145,36 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'إيقاف'**
   String get recitationStop;
+
+  /// No description provided for @recitationPlaySurah.
+  ///
+  /// In ar, this message translates to:
+  /// **'السورة كاملة'**
+  String get recitationPlaySurah;
+
+  /// No description provided for @recitationNowPlayingSurah.
+  ///
+  /// In ar, this message translates to:
+  /// **'تُتلى الآن: السورة {surah} كاملة، دون تحديد الآية (لا توقيتات موثقة لها)'**
+  String recitationNowPlayingSurah(String surah);
+
+  /// No description provided for @recitationTimingsUnavailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر جلب توقيتات الآيات من المصدر، فلا يمكن البدء من آية أو تكرارها الآن. يمكنك تشغيل السورة كاملة أو إعادة المحاولة.'**
+  String get recitationTimingsUnavailable;
+
+  /// No description provided for @recitationOpenSource.
+  ///
+  /// In ar, this message translates to:
+  /// **'صفحة القارئ في المصدر'**
+  String get recitationOpenSource;
+
+  /// No description provided for @recitationVolume.
+  ///
+  /// In ar, this message translates to:
+  /// **'مستوى الصوت'**
+  String get recitationVolume;
 }
 
 class _AppLocalizationsDelegate
