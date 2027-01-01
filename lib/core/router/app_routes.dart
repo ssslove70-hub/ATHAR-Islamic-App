@@ -66,4 +66,5 @@ abstract final class AppRoutes {
   static const about = '/about';
   static const privacy = '/privacy';
   static const account = '/account';
+  static const review = '/account/review';
 }

@@ -9,6 +9,10 @@ import '../../../core/sync/outbox_processor.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../isnad/presentation/isnad_providers.dart';
+import '../../review/presentation/review_providers.dart';
+import '../../../core/router/app_routes.dart';
+
+import 'package:go_router/go_router.dart';
 
 /// الحساب والمزامنة. بلا مشروع Supabase مُعد عند البناء يبقى التطبيق محليًا
 /// بالكامل، وتشرح الشاشة ذلك فقط.
@@ -161,6 +165,8 @@ class _SignedIn extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final report = ref.watch(syncStatusProvider);
+    final reviewer =
+        (ref.watch(reviewRolesProvider).value ?? const {}).isNotEmpty;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -192,6 +198,14 @@ class _SignedIn extends ConsumerWidget {
             ref.read(isnadRefreshProvider.notifier).bump();
           },
         ),
+        if (reviewer)
+          ListTile(
+            key: const Key('account-review'),
+            leading: const Icon(Icons.fact_check_outlined),
+            title: Text(l10n.reviewEntry),
+            subtitle: Text(l10n.reviewEntrySubtitle),
+            onTap: () => context.push(AppRoutes.review),
+          ),
         const SizedBox(height: AtharSpacing.sm),
         OutlinedButton(
           key: const Key('account-sign-out'),

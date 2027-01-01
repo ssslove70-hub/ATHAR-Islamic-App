@@ -2484,4 +2484,86 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fiqhCitingIssues => 'Fiqh issues citing this';
+
+  @override
+  String get reviewTitle => 'Review queue';
+
+  @override
+  String get reviewEntry => 'Review queue';
+
+  @override
+  String get reviewEntrySubtitle => 'Scholarly content submitted for review';
+
+  @override
+  String get reviewNoCloud => 'Review needs a signed-in cloud account.';
+
+  @override
+  String get reviewNoRole =>
+      'Your account has no reviewer or approver role. Roles are granted on the server only.';
+
+  @override
+  String get reviewEmpty => 'Nothing is in review right now.';
+
+  @override
+  String get reviewLoadFailed =>
+      'Could not load the review queue. Check the connection and try again.';
+
+  @override
+  String get reviewReviewerNotice =>
+      'You are a reviewer: you can read what is in review; the sharia approver decides.';
+
+  @override
+  String get reviewServerNotice =>
+      'The server rules on and logs every decision. Do not approve what lacks a documented source, or what you wrote yourself.';
+
+  @override
+  String get reviewApprove => 'Approve';
+
+  @override
+  String get reviewReject => 'Reject';
+
+  @override
+  String get reviewCancel => 'Cancel';
+
+  @override
+  String get reviewRefresh => 'Refresh';
+
+  @override
+  String get reviewConfirmApprove =>
+      'Approve this record? All readers will see it after sync.';
+
+  @override
+  String get reviewConfirmReject => 'Return this record to its author?';
+
+  @override
+  String get reviewDone => 'Decision recorded.';
+
+  @override
+  String get reviewOffline => 'No connection. The decision was not recorded.';
+
+  @override
+  String reviewRefused(String reason) {
+    return 'The server refused the decision: $reason';
+  }
+
+  @override
+  String reviewEntity(String entity) {
+    String _temp0 = intl.Intl.selectLogic(entity, {
+      'scholarly_sources': 'Source',
+      'narrators': 'Narrator',
+      'hadiths': 'Hadith',
+      'isnads': 'Route',
+      'madars': 'Madar',
+      'hadith_relations': 'Hadith relation',
+      'critic_statements': 'Critic statement',
+      'narrator_links': 'Shaykh–student link',
+      'ayah_hadith_links': 'Ayah–hadith link',
+      'fiqh_issues': 'Fiqh issue',
+      'fiqh_positions': 'Fiqh position',
+      'fiqh_evidences': 'Evidence',
+      'fiqh_editorial_notes': 'Scholarly editing',
+      'other': '$entity',
+    });
+    return '$_temp0';
+  }
 }
