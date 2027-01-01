@@ -1874,4 +1874,47 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get accountSignOutNote =>
       'بعد الخروج تبقى بيانات حسابك على الجهاز معزولة ولا يراها الضيف، وتعود عند الدخول مرة أخرى.';
+
+  @override
+  String get isnadImportTitle => 'استيراد من ملف';
+
+  @override
+  String get isnadImportIntro =>
+      'الصق ملف الاستيراد بصيغة JSON الموثقة في docs/IMPORT.md. يُفحص الملف أولًا، ثم يُحفظ كله مسودات أو لا يُحفظ منه شيء. لا يُعتمد شيء هنا: المسودات تُراجع وتُصحح ثم تُرسل للمراجعة الشرعية.';
+
+  @override
+  String get isnadImportPaste => 'نص ملف الاستيراد';
+
+  @override
+  String get isnadImportCheck => 'افحص الملف';
+
+  @override
+  String get isnadImportReady => 'الملف سليم: جاهز للحفظ مسودات';
+
+  @override
+  String get isnadImportBlocked => 'في الملف أخطاء: لن يُحفظ منه شيء حتى تُصحح';
+
+  @override
+  String isnadImportCounts(
+    int sources,
+    int narrators,
+    int hadiths,
+    int isnads,
+    int total,
+  ) {
+    return 'المصادر $sources، الرواة $narrators، الأحاديث $hadiths، الطرق $isnads؛ المجموع $total';
+  }
+
+  @override
+  String get isnadImportApply => 'احفظ مسودات';
+
+  @override
+  String isnadImportDone(int n) {
+    return 'حُفظ $n سجلًا مسودات. راجعها ثم أرسلها للمراجعة.';
+  }
+
+  @override
+  String isnadImportFailed(String error) {
+    return 'لم يُحفظ شيء: $error';
+  }
 }

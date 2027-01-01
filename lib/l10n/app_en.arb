@@ -558,5 +558,15 @@
   "accountSyncFailed": "Sync failed this time; changes are kept and it will retry",
   "accountSyncCounts": "Sent {pushed}, received {pulled}, waiting {pending}",
   "accountSignOut": "Sign out",
-  "accountSignOutNote": "After signing out, your account's data stays on the device, isolated from the guest, and returns when you sign in again."
+  "accountSignOutNote": "After signing out, your account's data stays on the device, isolated from the guest, and returns when you sign in again.",
+  "isnadImportTitle": "Import from a file",
+  "isnadImportIntro": "Paste an import file in the JSON format documented in docs/IMPORT.md. The file is checked first, then saved entirely as drafts or not at all. Nothing is approved here: drafts are reviewed and corrected, then sent for scholarly review.",
+  "isnadImportPaste": "Import file text",
+  "isnadImportCheck": "Check the file",
+  "isnadImportReady": "The file is valid: ready to save as drafts",
+  "isnadImportBlocked": "The file has errors: nothing will be saved until they are fixed",
+  "isnadImportCounts": "Sources {sources}, narrators {narrators}, hadiths {hadiths}, routes {isnads}; total {total}",
+  "isnadImportApply": "Save as drafts",
+  "isnadImportDone": "Saved {n} records as drafts. Review them, then send them for review.",
+  "isnadImportFailed": "Nothing was saved: {error}"
 }

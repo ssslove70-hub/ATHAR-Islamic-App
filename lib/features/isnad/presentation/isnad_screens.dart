@@ -63,6 +63,11 @@ class _IsnadHomeState extends ConsumerState<IsnadHomeScreen> {
               value: AppRoutes.isnadNewSource,
               child: Text(l10n.isnadAddSource),
             ),
+            PopupMenuItem(
+              key: const Key('isnad-open-import'),
+              value: AppRoutes.isnadImport,
+              child: Text(l10n.isnadImportTitle),
+            ),
           ],
         ),
       ],

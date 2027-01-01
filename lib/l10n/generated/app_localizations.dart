@@ -3453,6 +3453,72 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'بعد الخروج تبقى بيانات حسابك على الجهاز معزولة ولا يراها الضيف، وتعود عند الدخول مرة أخرى.'**
   String get accountSignOutNote;
+
+  /// No description provided for @isnadImportTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'استيراد من ملف'**
+  String get isnadImportTitle;
+
+  /// No description provided for @isnadImportIntro.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصق ملف الاستيراد بصيغة JSON الموثقة في docs/IMPORT.md. يُفحص الملف أولًا، ثم يُحفظ كله مسودات أو لا يُحفظ منه شيء. لا يُعتمد شيء هنا: المسودات تُراجع وتُصحح ثم تُرسل للمراجعة الشرعية.'**
+  String get isnadImportIntro;
+
+  /// No description provided for @isnadImportPaste.
+  ///
+  /// In ar, this message translates to:
+  /// **'نص ملف الاستيراد'**
+  String get isnadImportPaste;
+
+  /// No description provided for @isnadImportCheck.
+  ///
+  /// In ar, this message translates to:
+  /// **'افحص الملف'**
+  String get isnadImportCheck;
+
+  /// No description provided for @isnadImportReady.
+  ///
+  /// In ar, this message translates to:
+  /// **'الملف سليم: جاهز للحفظ مسودات'**
+  String get isnadImportReady;
+
+  /// No description provided for @isnadImportBlocked.
+  ///
+  /// In ar, this message translates to:
+  /// **'في الملف أخطاء: لن يُحفظ منه شيء حتى تُصحح'**
+  String get isnadImportBlocked;
+
+  /// No description provided for @isnadImportCounts.
+  ///
+  /// In ar, this message translates to:
+  /// **'المصادر {sources}، الرواة {narrators}، الأحاديث {hadiths}، الطرق {isnads}؛ المجموع {total}'**
+  String isnadImportCounts(
+    int sources,
+    int narrators,
+    int hadiths,
+    int isnads,
+    int total,
+  );
+
+  /// No description provided for @isnadImportApply.
+  ///
+  /// In ar, this message translates to:
+  /// **'احفظ مسودات'**
+  String get isnadImportApply;
+
+  /// No description provided for @isnadImportDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'حُفظ {n} سجلًا مسودات. راجعها ثم أرسلها للمراجعة.'**
+  String isnadImportDone(int n);
+
+  /// No description provided for @isnadImportFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يُحفظ شيء: {error}'**
+  String isnadImportFailed(String error);
 }
 
 class _AppLocalizationsDelegate

@@ -15,6 +15,7 @@ import '../../features/qibla/presentation/qibla_screens.dart';
 import '../../features/quran/presentation/quran_screen.dart';
 import '../../features/quran/presentation/surah_reader_screen.dart';
 import '../../features/research_search/presentation/research_search_screen.dart';
+import '../../features/isnad/presentation/isnad_import_screen.dart';
 import '../../features/isnad/presentation/isnad_editors.dart';
 import '../../features/isnad/presentation/isnad_screens.dart';
 import '../../features/sciences/presentation/sciences_screen.dart';
@@ -94,6 +95,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                   GoRoute(
                     path: 'new/source',
                     pageBuilder: (context, state) => _page(state, const SourceEditorScreen()),
+                  ),
+                  GoRoute(
+                    path: 'import',
+                    pageBuilder: (context, state) => _page(state, const IsnadImportScreen()),
                   ),
                   GoRoute(
                     path: 'narrator/:id',

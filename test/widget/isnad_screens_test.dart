@@ -152,6 +152,60 @@ void main() {
     expect(find.text('مسودة'), findsOneWidget);
   });
 
+  testWidgets('الاستيراد: تقرير قبل الحفظ، ولا حفظ مع خطأ، ثم مسودات', (
+    tester,
+  ) async {
+    final (c, _) = await setup(tester, seed: false);
+    final router = c.read(appRouterProvider);
+    router.go(AppRoutes.isnad);
+    await settle(tester);
+    await tester.tap(find.byKey(const Key('isnad-add-menu')));
+    await settle(tester);
+    await tester.tap(find.byKey(const Key('isnad-open-import')));
+    await settle(tester);
+
+    // ملف بلا عزو للطريق: أخطاء، وزر الحفظ معطل.
+    await tester.enterText(
+      find.byKey(const Key('isnad-import-text')),
+      '{"format":"athar.isnad.import","version":1,'
+      '"hadiths":[{"ref":"h1","title":"حديث مستورد","matn":"نص اختبار"}],'
+      '"isnads":[{"ref":"i1","hadith":"h1","rawText":"نص","chain":[{"name":"راوي أ"}]}]}',
+    );
+    await tester.tap(find.byKey(const Key('isnad-import-check')));
+    await settle(tester);
+    expect(find.textContaining('لن يُحفظ منه شيء'), findsOneWidget);
+    expect(find.text('isnads[0].citation'), findsOneWidget);
+    final apply = find.byKey(const Key('isnad-import-apply'));
+    await tester.ensureVisible(apply);
+    await tester.pumpAndSettle();
+    await tester.tap(apply);
+    await settle(tester);
+    expect(find.byKey(const Key('isnad-import-done')), findsNothing);
+
+    await tester.enterText(
+      find.byKey(const Key('isnad-import-text')),
+      '{"format":"athar.isnad.import","version":1,"label":"ملف اختبار",'
+      '"sources":[{"ref":"s1","title":"مصدر اختبار"}],'
+      '"hadiths":[{"ref":"h1","title":"حديث مستورد","matn":"نص اختبار"}],'
+      '"isnads":[{"ref":"i1","hadith":"h1","citation":{"source":"s1","page":"1"},'
+      '"rawText":"نص إسناد اختبار","chain":[{"name":"راوي أ"}]}]}',
+    );
+    await tester.tap(find.byKey(const Key('isnad-import-check')));
+    await settle(tester);
+    expect(find.byKey(const Key('isnad-import-verdict')), findsOneWidget);
+    expect(find.textContaining('جاهز للحفظ مسودات'), findsOneWidget);
+    await tester.ensureVisible(apply);
+    await tester.pumpAndSettle();
+    await tester.tap(apply);
+    await settle(tester);
+    expect(find.byKey(const Key('isnad-import-done')), findsOneWidget);
+
+    router.go(AppRoutes.isnad);
+    await settle(tester);
+    expect(find.text('حديث مستورد'), findsOneWidget);
+    expect(find.text('مسودة'), findsOneWidget);
+  });
+
   for (final (lang, theme) in [
     ('en', ThemeMode.dark),
     ('ar', ThemeMode.dark),
@@ -170,6 +224,7 @@ void main() {
         AppRoutes.isnadNewSource,
         AppRoutes.isnadAddIsnad(s.hadith),
         AppRoutes.isnadAddMadar(s.hadith),
+        AppRoutes.isnadImport,
       ]) {
         router.go(r);
         await settle(tester);

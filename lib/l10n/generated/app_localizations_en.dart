@@ -1908,4 +1908,48 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get accountSignOutNote =>
       'After signing out, your account\'s data stays on the device, isolated from the guest, and returns when you sign in again.';
+
+  @override
+  String get isnadImportTitle => 'Import from a file';
+
+  @override
+  String get isnadImportIntro =>
+      'Paste an import file in the JSON format documented in docs/IMPORT.md. The file is checked first, then saved entirely as drafts or not at all. Nothing is approved here: drafts are reviewed and corrected, then sent for scholarly review.';
+
+  @override
+  String get isnadImportPaste => 'Import file text';
+
+  @override
+  String get isnadImportCheck => 'Check the file';
+
+  @override
+  String get isnadImportReady => 'The file is valid: ready to save as drafts';
+
+  @override
+  String get isnadImportBlocked =>
+      'The file has errors: nothing will be saved until they are fixed';
+
+  @override
+  String isnadImportCounts(
+    int sources,
+    int narrators,
+    int hadiths,
+    int isnads,
+    int total,
+  ) {
+    return 'Sources $sources, narrators $narrators, hadiths $hadiths, routes $isnads; total $total';
+  }
+
+  @override
+  String get isnadImportApply => 'Save as drafts';
+
+  @override
+  String isnadImportDone(int n) {
+    return 'Saved $n records as drafts. Review them, then send them for review.';
+  }
+
+  @override
+  String isnadImportFailed(String error) {
+    return 'Nothing was saved: $error';
+  }
 }

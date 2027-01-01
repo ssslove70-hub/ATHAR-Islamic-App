@@ -808,5 +808,18 @@
   "accountSyncCounts": "أُرسل {pushed}، ووصل {pulled}، وينتظر {pending}",
   "@accountSyncCounts": {"placeholders": {"pushed": {"type": "int"}, "pulled": {"type": "int"}, "pending": {"type": "int"}}},
   "accountSignOut": "الخروج",
-  "accountSignOutNote": "بعد الخروج تبقى بيانات حسابك على الجهاز معزولة ولا يراها الضيف، وتعود عند الدخول مرة أخرى."
+  "accountSignOutNote": "بعد الخروج تبقى بيانات حسابك على الجهاز معزولة ولا يراها الضيف، وتعود عند الدخول مرة أخرى.",
+  "isnadImportTitle": "استيراد من ملف",
+  "isnadImportIntro": "الصق ملف الاستيراد بصيغة JSON الموثقة في docs/IMPORT.md. يُفحص الملف أولًا، ثم يُحفظ كله مسودات أو لا يُحفظ منه شيء. لا يُعتمد شيء هنا: المسودات تُراجع وتُصحح ثم تُرسل للمراجعة الشرعية.",
+  "isnadImportPaste": "نص ملف الاستيراد",
+  "isnadImportCheck": "افحص الملف",
+  "isnadImportReady": "الملف سليم: جاهز للحفظ مسودات",
+  "isnadImportBlocked": "في الملف أخطاء: لن يُحفظ منه شيء حتى تُصحح",
+  "isnadImportCounts": "المصادر {sources}، الرواة {narrators}، الأحاديث {hadiths}، الطرق {isnads}؛ المجموع {total}",
+  "isnadImportApply": "احفظ مسودات",
+  "isnadImportDone": "حُفظ {n} سجلًا مسودات. راجعها ثم أرسلها للمراجعة.",
+  "isnadImportFailed": "لم يُحفظ شيء: {error}",
+  "@isnadImportCounts": {"placeholders": {"sources": {"type": "int"}, "narrators": {"type": "int"}, "hadiths": {"type": "int"}, "isnads": {"type": "int"}, "total": {"type": "int"}}},
+  "@isnadImportDone": {"placeholders": {"n": {"type": "int"}}},
+  "@isnadImportFailed": {"placeholders": {"error": {"type": "String"}}}
 }

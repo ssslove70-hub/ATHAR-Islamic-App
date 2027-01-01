@@ -576,6 +576,10 @@ class IsnadRepository extends UserDataRepository {
   });
 
   /// متابعة أو شاهد بين حديثين، بتحرير موثق.
+  /// يسجل أن السجل جاء من ملف استيراد، باسم الملف أو وصفه، في سجل المراجعات.
+  Future<void> logImport(String entity, String rowId, String? label) =>
+      _log(entity, rowId, 'import', note: _opt(label));
+
   /// قول ناقد في راوٍ أو في طريق، بنصه وموضعه. نقل لا حكم: لا يغيّر شيئًا
   /// في الراوي ولا في الحديث.
   Future<CriticStatement> addCriticStatement({
