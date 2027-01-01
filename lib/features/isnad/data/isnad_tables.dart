@@ -230,3 +230,28 @@ class NarratorLinks extends Table with SyncedRecord {
     'CHECK (shaykh_id <> student_id)',
   ];
 }
+
+/// آية وحديث متعلق بها بنص مصدر (تفسير أو تخريج)، بعزو. الربط نقل موثق، لا
+/// استنتاج من تشابه الألفاظ. `ayah_key` بصيغة «السورة:الآية».
+@TableIndex.sql(
+  'CREATE INDEX IF NOT EXISTS ayah_hadith_links_ayah ON ayah_hadith_links (ayah_key)',
+)
+class AyahHadithLinks extends Table with SyncedRecord {
+  TextColumn get ayahKey => text().withLength(min: 3, max: 7)();
+  TextColumn get hadithId => text()();
+  TextColumn get note => text().nullable()();
+  TextColumn get sourceId => text()();
+  TextColumn get volume => text().nullable()();
+  TextColumn get page => text().nullable()();
+  TextColumn get status => text().withDefault(const Constant('draft'))();
+
+  @override
+  List<String> get customConstraints => [
+    "CHECK (status IN ('draft', 'in_review', 'approved', 'rejected'))",
+    // الصيغة نفسها في Dart (isValidAyahKey) وعلى الخادم: أرقام بلا صفر في
+    // أولها، والسورة 1–114، والآية 1–286؛ وعدد آيات كل سورة في Dart والخادم.
+    "CHECK ((ayah_key GLOB '[1-9]:[1-9]' OR ayah_key GLOB '[1-9]:[1-9][0-9]' OR ayah_key GLOB '[1-9]:[1-9][0-9][0-9]' OR ayah_key GLOB '[1-9][0-9]:[1-9]' OR ayah_key GLOB '[1-9][0-9]:[1-9][0-9]' OR ayah_key GLOB '[1-9][0-9]:[1-9][0-9][0-9]' OR ayah_key GLOB '[1-9][0-9][0-9]:[1-9]' OR ayah_key GLOB '[1-9][0-9][0-9]:[1-9][0-9]' OR ayah_key GLOB '[1-9][0-9][0-9]:[1-9][0-9][0-9]') "
+        "AND CAST(substr(ayah_key, 1, instr(ayah_key, ':') - 1) AS INTEGER) BETWEEN 1 AND 114 "
+        "AND CAST(substr(ayah_key, instr(ayah_key, ':') + 1) AS INTEGER) BETWEEN 1 AND 286)",
+  ];
+}

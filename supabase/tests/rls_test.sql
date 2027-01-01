@@ -713,4 +713,66 @@ select pg_temp.as_service();
 select pg_temp.expect_denied($$delete from public.critic_statements$$, 'critics: no hard delete, even for service_role');
 reset role;
 
+-- ================================== آية وحديث متعلق بها (20270102000000)
+select pg_temp.as_user('00000000-0000-4000-8000-00000000000a');
+select pg_temp.expect_denied($$insert into public.ayah_hadith_links (id, created_at, updated_at, ayah_key, hadith_id)
+  values ('78000000-0000-4000-8000-000000000009', now(), now(), '2:255', '72000000-0000-4000-8000-000000000002')$$,
+  'ayah links: a link needs its source');
+select pg_temp.expect_denied($$insert into public.ayah_hadith_links (id, created_at, updated_at, ayah_key, hadith_id, source_id)
+  values ('78000000-0000-4000-8000-000000000008', now(), now(), 'two:255', '72000000-0000-4000-8000-000000000002',
+          '70000000-0000-4000-8000-000000000001')$$,
+  'ayah links: the ayah key is surah:ayah');
+select pg_temp.expect_denied($$insert into public.ayah_hadith_links (id, created_at, updated_at, ayah_key, hadith_id, source_id)
+  values ('78000000-0000-4000-8000-000000000006', now(), now(), '1:8', '72000000-0000-4000-8000-000000000002',
+          '70000000-0000-4000-8000-000000000001')$$,
+  'ayah links: al-Fatiha has 7 ayahs, so 1:8 is refused');
+select pg_temp.expect_denied($$insert into public.ayah_hadith_links (id, created_at, updated_at, ayah_key, hadith_id, source_id)
+  values ('78000000-0000-4000-8000-000000000005', now(), now(), '02:255', '72000000-0000-4000-8000-000000000002',
+          '70000000-0000-4000-8000-000000000001')$$,
+  'ayah links: no leading zeros, one form per ayah');
+select pg_temp.expect_count($$select 1 where public.is_valid_ayah_key('114:6') and public.is_valid_ayah_key('2:286')
+  and not public.is_valid_ayah_key('115:1') and not public.is_valid_ayah_key('2:287')$$, 1,
+  'ayah links: surah and ayah ranges follow the mushaf counts');
+select pg_temp.expect_denied($$insert into public.ayah_hadith_links (id, created_at, updated_at, ayah_key, hadith_id, source_id, status)
+  values ('78000000-0000-4000-8000-000000000007', now(), now(), '2:255', '72000000-0000-4000-8000-000000000002',
+          '70000000-0000-4000-8000-000000000001', 'approved')$$,
+  'ayah links: a new link cannot start approved');
+insert into public.ayah_hadith_links (id, created_at, updated_at, ayah_key, hadith_id, source_id, page, status)
+  values ('78000000-0000-4000-8000-000000000001', now(), now(), '2:255', '72000000-0000-4000-8000-000000000002',
+          '70000000-0000-4000-8000-000000000001', '4', 'in_review');
+select pg_temp.expect_denied($$update public.ayah_hadith_links set status = 'approved'
+  where id = '78000000-0000-4000-8000-000000000001'$$, 'ayah links: the author cannot approve');
+reset role;
+select pg_temp.as_user('00000000-0000-4000-8000-00000000000b');
+select pg_temp.expect_count('select * from public.ayah_hadith_links', 0, 'ayah links: links in review are private');
+reset role;
+select pg_temp.as_user('00000000-0000-4000-8000-0000000000e2');
+update public.ayah_hadith_links set status = 'approved' where id = '78000000-0000-4000-8000-000000000001';
+select pg_temp.expect_count($$select * from public.scholarly_revisions
+  where entity = 'ayah_hadith_links' and row_id = '78000000-0000-4000-8000-000000000001' and action = 'approve'
+    and source_id = '70000000-0000-4000-8000-000000000001'$$, 1, 'ayah links: the approval is logged with its source');
+reset role;
+select pg_temp.as_user('00000000-0000-4000-8000-00000000000b');
+select pg_temp.expect_count($$select * from public.ayah_hadith_links where ayah_key = '2:255'$$, 1,
+  'ayah links: approved links are readable by all users');
+reset role;
+select pg_temp.as_user('00000000-0000-4000-8000-00000000000a');
+select pg_temp.expect_denied($$update public.ayah_hadith_links set ayah_key = '2:256'
+  where id = '78000000-0000-4000-8000-000000000001'$$, 'ayah links: approved links are locked');
+reset role;
+select pg_temp.as_user('00000000-0000-4000-8000-0000000000e2');
+update public.ayah_hadith_links set status = 'in_review' where id = '78000000-0000-4000-8000-000000000001';
+reset role;
+select pg_temp.as_user('00000000-0000-4000-8000-00000000000b');
+select pg_temp.expect_count($$select * from public.scholarly_withdrawn('2000-01-01')
+  where entity = 'ayah_hadith_links' and id = '78000000-0000-4000-8000-000000000001'$$, 1,
+  'ayah links: a withdrawn link is reported to other devices');
+reset role;
+set role anon;
+select pg_temp.expect_denied($$select * from public.ayah_hadith_links$$, 'ayah links: anon cannot read');
+reset role;
+select pg_temp.as_service();
+select pg_temp.expect_denied($$delete from public.ayah_hadith_links$$, 'ayah links: no hard delete, even for service_role');
+reset role;
+
 \echo 'ALL RLS TESTS PASSED'

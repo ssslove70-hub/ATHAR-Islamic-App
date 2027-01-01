@@ -11876,6 +11876,758 @@ class NarratorLinksCompanion extends UpdateCompanion<NarratorLink> {
   }
 }
 
+class $AyahHadithLinksTable extends AyahHadithLinks
+    with TableInfo<$AyahHadithLinksTable, AyahHadithLink> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $AyahHadithLinksTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    additionalChecks: GeneratedColumn.checkTextLength(
+      minTextLength: 36,
+      maxTextLength: 36,
+    ),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _ownerIdMeta = const VerificationMeta(
+    'ownerId',
+  );
+  @override
+  late final GeneratedColumn<String> ownerId = GeneratedColumn<String>(
+    'owner_id',
+    aliasedName,
+    false,
+    additionalChecks: GeneratedColumn.checkTextLength(
+      minTextLength: 1,
+      maxTextLength: 128,
+    ),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> deletedAt = GeneratedColumn<DateTime>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _versionMeta = const VerificationMeta(
+    'version',
+  );
+  @override
+  late final GeneratedColumn<int> version = GeneratedColumn<int>(
+    'version',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(1),
+  );
+  static const VerificationMeta _ayahKeyMeta = const VerificationMeta(
+    'ayahKey',
+  );
+  @override
+  late final GeneratedColumn<String> ayahKey = GeneratedColumn<String>(
+    'ayah_key',
+    aliasedName,
+    false,
+    additionalChecks: GeneratedColumn.checkTextLength(
+      minTextLength: 3,
+      maxTextLength: 7,
+    ),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _hadithIdMeta = const VerificationMeta(
+    'hadithId',
+  );
+  @override
+  late final GeneratedColumn<String> hadithId = GeneratedColumn<String>(
+    'hadith_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _noteMeta = const VerificationMeta('note');
+  @override
+  late final GeneratedColumn<String> note = GeneratedColumn<String>(
+    'note',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _sourceIdMeta = const VerificationMeta(
+    'sourceId',
+  );
+  @override
+  late final GeneratedColumn<String> sourceId = GeneratedColumn<String>(
+    'source_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _volumeMeta = const VerificationMeta('volume');
+  @override
+  late final GeneratedColumn<String> volume = GeneratedColumn<String>(
+    'volume',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _pageMeta = const VerificationMeta('page');
+  @override
+  late final GeneratedColumn<String> page = GeneratedColumn<String>(
+    'page',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+    'status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('draft'),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    ownerId,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    version,
+    ayahKey,
+    hadithId,
+    note,
+    sourceId,
+    volume,
+    page,
+    status,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'ayah_hadith_links';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<AyahHadithLink> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('owner_id')) {
+      context.handle(
+        _ownerIdMeta,
+        ownerId.isAcceptableOrUnknown(data['owner_id']!, _ownerIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_ownerIdMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    if (data.containsKey('version')) {
+      context.handle(
+        _versionMeta,
+        version.isAcceptableOrUnknown(data['version']!, _versionMeta),
+      );
+    }
+    if (data.containsKey('ayah_key')) {
+      context.handle(
+        _ayahKeyMeta,
+        ayahKey.isAcceptableOrUnknown(data['ayah_key']!, _ayahKeyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_ayahKeyMeta);
+    }
+    if (data.containsKey('hadith_id')) {
+      context.handle(
+        _hadithIdMeta,
+        hadithId.isAcceptableOrUnknown(data['hadith_id']!, _hadithIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_hadithIdMeta);
+    }
+    if (data.containsKey('note')) {
+      context.handle(
+        _noteMeta,
+        note.isAcceptableOrUnknown(data['note']!, _noteMeta),
+      );
+    }
+    if (data.containsKey('source_id')) {
+      context.handle(
+        _sourceIdMeta,
+        sourceId.isAcceptableOrUnknown(data['source_id']!, _sourceIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_sourceIdMeta);
+    }
+    if (data.containsKey('volume')) {
+      context.handle(
+        _volumeMeta,
+        volume.isAcceptableOrUnknown(data['volume']!, _volumeMeta),
+      );
+    }
+    if (data.containsKey('page')) {
+      context.handle(
+        _pageMeta,
+        page.isAcceptableOrUnknown(data['page']!, _pageMeta),
+      );
+    }
+    if (data.containsKey('status')) {
+      context.handle(
+        _statusMeta,
+        status.isAcceptableOrUnknown(data['status']!, _statusMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  AyahHadithLink map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return AyahHadithLink(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      ownerId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}owner_id'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      version: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}version'],
+      )!,
+      ayahKey: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}ayah_key'],
+      )!,
+      hadithId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}hadith_id'],
+      )!,
+      note: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}note'],
+      ),
+      sourceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}source_id'],
+      )!,
+      volume: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}volume'],
+      ),
+      page: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}page'],
+      ),
+      status: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}status'],
+      )!,
+    );
+  }
+
+  @override
+  $AyahHadithLinksTable createAlias(String alias) {
+    return $AyahHadithLinksTable(attachedDatabase, alias);
+  }
+}
+
+class AyahHadithLink extends DataClass implements Insertable<AyahHadithLink> {
+  final String id;
+  final String ownerId;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  final DateTime? deletedAt;
+  final int version;
+  final String ayahKey;
+  final String hadithId;
+  final String? note;
+  final String sourceId;
+  final String? volume;
+  final String? page;
+  final String status;
+  const AyahHadithLink({
+    required this.id,
+    required this.ownerId,
+    required this.createdAt,
+    required this.updatedAt,
+    this.deletedAt,
+    required this.version,
+    required this.ayahKey,
+    required this.hadithId,
+    this.note,
+    required this.sourceId,
+    this.volume,
+    this.page,
+    required this.status,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['owner_id'] = Variable<String>(ownerId);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt);
+    }
+    map['version'] = Variable<int>(version);
+    map['ayah_key'] = Variable<String>(ayahKey);
+    map['hadith_id'] = Variable<String>(hadithId);
+    if (!nullToAbsent || note != null) {
+      map['note'] = Variable<String>(note);
+    }
+    map['source_id'] = Variable<String>(sourceId);
+    if (!nullToAbsent || volume != null) {
+      map['volume'] = Variable<String>(volume);
+    }
+    if (!nullToAbsent || page != null) {
+      map['page'] = Variable<String>(page);
+    }
+    map['status'] = Variable<String>(status);
+    return map;
+  }
+
+  AyahHadithLinksCompanion toCompanion(bool nullToAbsent) {
+    return AyahHadithLinksCompanion(
+      id: Value(id),
+      ownerId: Value(ownerId),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      version: Value(version),
+      ayahKey: Value(ayahKey),
+      hadithId: Value(hadithId),
+      note: note == null && nullToAbsent ? const Value.absent() : Value(note),
+      sourceId: Value(sourceId),
+      volume: volume == null && nullToAbsent
+          ? const Value.absent()
+          : Value(volume),
+      page: page == null && nullToAbsent ? const Value.absent() : Value(page),
+      status: Value(status),
+    );
+  }
+
+  factory AyahHadithLink.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return AyahHadithLink(
+      id: serializer.fromJson<String>(json['id']),
+      ownerId: serializer.fromJson<String>(json['ownerId']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
+      version: serializer.fromJson<int>(json['version']),
+      ayahKey: serializer.fromJson<String>(json['ayahKey']),
+      hadithId: serializer.fromJson<String>(json['hadithId']),
+      note: serializer.fromJson<String?>(json['note']),
+      sourceId: serializer.fromJson<String>(json['sourceId']),
+      volume: serializer.fromJson<String?>(json['volume']),
+      page: serializer.fromJson<String?>(json['page']),
+      status: serializer.fromJson<String>(json['status']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'ownerId': serializer.toJson<String>(ownerId),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'deletedAt': serializer.toJson<DateTime?>(deletedAt),
+      'version': serializer.toJson<int>(version),
+      'ayahKey': serializer.toJson<String>(ayahKey),
+      'hadithId': serializer.toJson<String>(hadithId),
+      'note': serializer.toJson<String?>(note),
+      'sourceId': serializer.toJson<String>(sourceId),
+      'volume': serializer.toJson<String?>(volume),
+      'page': serializer.toJson<String?>(page),
+      'status': serializer.toJson<String>(status),
+    };
+  }
+
+  AyahHadithLink copyWith({
+    String? id,
+    String? ownerId,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    Value<DateTime?> deletedAt = const Value.absent(),
+    int? version,
+    String? ayahKey,
+    String? hadithId,
+    Value<String?> note = const Value.absent(),
+    String? sourceId,
+    Value<String?> volume = const Value.absent(),
+    Value<String?> page = const Value.absent(),
+    String? status,
+  }) => AyahHadithLink(
+    id: id ?? this.id,
+    ownerId: ownerId ?? this.ownerId,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    version: version ?? this.version,
+    ayahKey: ayahKey ?? this.ayahKey,
+    hadithId: hadithId ?? this.hadithId,
+    note: note.present ? note.value : this.note,
+    sourceId: sourceId ?? this.sourceId,
+    volume: volume.present ? volume.value : this.volume,
+    page: page.present ? page.value : this.page,
+    status: status ?? this.status,
+  );
+  AyahHadithLink copyWithCompanion(AyahHadithLinksCompanion data) {
+    return AyahHadithLink(
+      id: data.id.present ? data.id.value : this.id,
+      ownerId: data.ownerId.present ? data.ownerId.value : this.ownerId,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      version: data.version.present ? data.version.value : this.version,
+      ayahKey: data.ayahKey.present ? data.ayahKey.value : this.ayahKey,
+      hadithId: data.hadithId.present ? data.hadithId.value : this.hadithId,
+      note: data.note.present ? data.note.value : this.note,
+      sourceId: data.sourceId.present ? data.sourceId.value : this.sourceId,
+      volume: data.volume.present ? data.volume.value : this.volume,
+      page: data.page.present ? data.page.value : this.page,
+      status: data.status.present ? data.status.value : this.status,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AyahHadithLink(')
+          ..write('id: $id, ')
+          ..write('ownerId: $ownerId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('version: $version, ')
+          ..write('ayahKey: $ayahKey, ')
+          ..write('hadithId: $hadithId, ')
+          ..write('note: $note, ')
+          ..write('sourceId: $sourceId, ')
+          ..write('volume: $volume, ')
+          ..write('page: $page, ')
+          ..write('status: $status')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    ownerId,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    version,
+    ayahKey,
+    hadithId,
+    note,
+    sourceId,
+    volume,
+    page,
+    status,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is AyahHadithLink &&
+          other.id == this.id &&
+          other.ownerId == this.ownerId &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.version == this.version &&
+          other.ayahKey == this.ayahKey &&
+          other.hadithId == this.hadithId &&
+          other.note == this.note &&
+          other.sourceId == this.sourceId &&
+          other.volume == this.volume &&
+          other.page == this.page &&
+          other.status == this.status);
+}
+
+class AyahHadithLinksCompanion extends UpdateCompanion<AyahHadithLink> {
+  final Value<String> id;
+  final Value<String> ownerId;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<DateTime?> deletedAt;
+  final Value<int> version;
+  final Value<String> ayahKey;
+  final Value<String> hadithId;
+  final Value<String?> note;
+  final Value<String> sourceId;
+  final Value<String?> volume;
+  final Value<String?> page;
+  final Value<String> status;
+  final Value<int> rowid;
+  const AyahHadithLinksCompanion({
+    this.id = const Value.absent(),
+    this.ownerId = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.version = const Value.absent(),
+    this.ayahKey = const Value.absent(),
+    this.hadithId = const Value.absent(),
+    this.note = const Value.absent(),
+    this.sourceId = const Value.absent(),
+    this.volume = const Value.absent(),
+    this.page = const Value.absent(),
+    this.status = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  AyahHadithLinksCompanion.insert({
+    required String id,
+    required String ownerId,
+    required DateTime createdAt,
+    required DateTime updatedAt,
+    this.deletedAt = const Value.absent(),
+    this.version = const Value.absent(),
+    required String ayahKey,
+    required String hadithId,
+    this.note = const Value.absent(),
+    required String sourceId,
+    this.volume = const Value.absent(),
+    this.page = const Value.absent(),
+    this.status = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       ownerId = Value(ownerId),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt),
+       ayahKey = Value(ayahKey),
+       hadithId = Value(hadithId),
+       sourceId = Value(sourceId);
+  static Insertable<AyahHadithLink> custom({
+    Expression<String>? id,
+    Expression<String>? ownerId,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<DateTime>? deletedAt,
+    Expression<int>? version,
+    Expression<String>? ayahKey,
+    Expression<String>? hadithId,
+    Expression<String>? note,
+    Expression<String>? sourceId,
+    Expression<String>? volume,
+    Expression<String>? page,
+    Expression<String>? status,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (ownerId != null) 'owner_id': ownerId,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (version != null) 'version': version,
+      if (ayahKey != null) 'ayah_key': ayahKey,
+      if (hadithId != null) 'hadith_id': hadithId,
+      if (note != null) 'note': note,
+      if (sourceId != null) 'source_id': sourceId,
+      if (volume != null) 'volume': volume,
+      if (page != null) 'page': page,
+      if (status != null) 'status': status,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  AyahHadithLinksCompanion copyWith({
+    Value<String>? id,
+    Value<String>? ownerId,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<DateTime?>? deletedAt,
+    Value<int>? version,
+    Value<String>? ayahKey,
+    Value<String>? hadithId,
+    Value<String?>? note,
+    Value<String>? sourceId,
+    Value<String?>? volume,
+    Value<String?>? page,
+    Value<String>? status,
+    Value<int>? rowid,
+  }) {
+    return AyahHadithLinksCompanion(
+      id: id ?? this.id,
+      ownerId: ownerId ?? this.ownerId,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      version: version ?? this.version,
+      ayahKey: ayahKey ?? this.ayahKey,
+      hadithId: hadithId ?? this.hadithId,
+      note: note ?? this.note,
+      sourceId: sourceId ?? this.sourceId,
+      volume: volume ?? this.volume,
+      page: page ?? this.page,
+      status: status ?? this.status,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (ownerId.present) {
+      map['owner_id'] = Variable<String>(ownerId.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt.value);
+    }
+    if (version.present) {
+      map['version'] = Variable<int>(version.value);
+    }
+    if (ayahKey.present) {
+      map['ayah_key'] = Variable<String>(ayahKey.value);
+    }
+    if (hadithId.present) {
+      map['hadith_id'] = Variable<String>(hadithId.value);
+    }
+    if (note.present) {
+      map['note'] = Variable<String>(note.value);
+    }
+    if (sourceId.present) {
+      map['source_id'] = Variable<String>(sourceId.value);
+    }
+    if (volume.present) {
+      map['volume'] = Variable<String>(volume.value);
+    }
+    if (page.present) {
+      map['page'] = Variable<String>(page.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AyahHadithLinksCompanion(')
+          ..write('id: $id, ')
+          ..write('ownerId: $ownerId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('version: $version, ')
+          ..write('ayahKey: $ayahKey, ')
+          ..write('hadithId: $hadithId, ')
+          ..write('note: $note, ')
+          ..write('sourceId: $sourceId, ')
+          ..write('volume: $volume, ')
+          ..write('page: $page, ')
+          ..write('status: $status, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AtharDatabase extends GeneratedDatabase {
   _$AtharDatabase(QueryExecutor e) : super(e);
   $AtharDatabaseManager get managers => $AtharDatabaseManager(this);
@@ -11911,6 +12663,9 @@ abstract class _$AtharDatabase extends GeneratedDatabase {
     this,
   );
   late final $NarratorLinksTable narratorLinks = $NarratorLinksTable(this);
+  late final $AyahHadithLinksTable ayahHadithLinks = $AyahHadithLinksTable(
+    this,
+  );
   late final Index tasbeehSessionsSingleActive = Index(
     'tasbeeh_sessions_single_active',
     'CREATE UNIQUE INDEX tasbeeh_sessions_single_active ON tasbeeh_sessions ((1)) WHERE ended_at IS NULL',
@@ -11979,6 +12734,10 @@ abstract class _$AtharDatabase extends GeneratedDatabase {
     'narrator_links_pair',
     'CREATE INDEX IF NOT EXISTS narrator_links_pair ON narrator_links (shaykh_id, student_id)',
   );
+  late final Index ayahHadithLinksAyah = Index(
+    'ayah_hadith_links_ayah',
+    'CREATE INDEX IF NOT EXISTS ayah_hadith_links_ayah ON ayah_hadith_links (ayah_key)',
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -12003,6 +12762,7 @@ abstract class _$AtharDatabase extends GeneratedDatabase {
     scholarlyRevisions,
     criticStatements,
     narratorLinks,
+    ayahHadithLinks,
     tasbeehSessionsSingleActive,
     bookmarksOwnerRef,
     favoritesOwnerRef,
@@ -12020,6 +12780,7 @@ abstract class _$AtharDatabase extends GeneratedDatabase {
     scholarlyRevisionsRow,
     criticStatementsTarget,
     narratorLinksPair,
+    ayahHadithLinksAyah,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -18141,6 +18902,373 @@ typedef $$NarratorLinksTableProcessedTableManager =
       NarratorLink,
       PrefetchHooks Function()
     >;
+typedef $$AyahHadithLinksTableCreateCompanionBuilder =
+    AyahHadithLinksCompanion Function({
+      required String id,
+      required String ownerId,
+      required DateTime createdAt,
+      required DateTime updatedAt,
+      Value<DateTime?> deletedAt,
+      Value<int> version,
+      required String ayahKey,
+      required String hadithId,
+      Value<String?> note,
+      required String sourceId,
+      Value<String?> volume,
+      Value<String?> page,
+      Value<String> status,
+      Value<int> rowid,
+    });
+typedef $$AyahHadithLinksTableUpdateCompanionBuilder =
+    AyahHadithLinksCompanion Function({
+      Value<String> id,
+      Value<String> ownerId,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<DateTime?> deletedAt,
+      Value<int> version,
+      Value<String> ayahKey,
+      Value<String> hadithId,
+      Value<String?> note,
+      Value<String> sourceId,
+      Value<String?> volume,
+      Value<String?> page,
+      Value<String> status,
+      Value<int> rowid,
+    });
+
+class $$AyahHadithLinksTableFilterComposer
+    extends Composer<_$AtharDatabase, $AyahHadithLinksTable> {
+  $$AyahHadithLinksTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get ownerId => $composableBuilder(
+    column: $table.ownerId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get version => $composableBuilder(
+    column: $table.version,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get ayahKey => $composableBuilder(
+    column: $table.ayahKey,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get hadithId => $composableBuilder(
+    column: $table.hadithId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get sourceId => $composableBuilder(
+    column: $table.sourceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get volume => $composableBuilder(
+    column: $table.volume,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get page => $composableBuilder(
+    column: $table.page,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$AyahHadithLinksTableOrderingComposer
+    extends Composer<_$AtharDatabase, $AyahHadithLinksTable> {
+  $$AyahHadithLinksTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get ownerId => $composableBuilder(
+    column: $table.ownerId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get version => $composableBuilder(
+    column: $table.version,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get ayahKey => $composableBuilder(
+    column: $table.ayahKey,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get hadithId => $composableBuilder(
+    column: $table.hadithId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get sourceId => $composableBuilder(
+    column: $table.sourceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get volume => $composableBuilder(
+    column: $table.volume,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get page => $composableBuilder(
+    column: $table.page,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$AyahHadithLinksTableAnnotationComposer
+    extends Composer<_$AtharDatabase, $AyahHadithLinksTable> {
+  $$AyahHadithLinksTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get ownerId =>
+      $composableBuilder(column: $table.ownerId, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get version =>
+      $composableBuilder(column: $table.version, builder: (column) => column);
+
+  GeneratedColumn<String> get ayahKey =>
+      $composableBuilder(column: $table.ayahKey, builder: (column) => column);
+
+  GeneratedColumn<String> get hadithId =>
+      $composableBuilder(column: $table.hadithId, builder: (column) => column);
+
+  GeneratedColumn<String> get note =>
+      $composableBuilder(column: $table.note, builder: (column) => column);
+
+  GeneratedColumn<String> get sourceId =>
+      $composableBuilder(column: $table.sourceId, builder: (column) => column);
+
+  GeneratedColumn<String> get volume =>
+      $composableBuilder(column: $table.volume, builder: (column) => column);
+
+  GeneratedColumn<String> get page =>
+      $composableBuilder(column: $table.page, builder: (column) => column);
+
+  GeneratedColumn<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => column);
+}
+
+class $$AyahHadithLinksTableTableManager
+    extends
+        RootTableManager<
+          _$AtharDatabase,
+          $AyahHadithLinksTable,
+          AyahHadithLink,
+          $$AyahHadithLinksTableFilterComposer,
+          $$AyahHadithLinksTableOrderingComposer,
+          $$AyahHadithLinksTableAnnotationComposer,
+          $$AyahHadithLinksTableCreateCompanionBuilder,
+          $$AyahHadithLinksTableUpdateCompanionBuilder,
+          (
+            AyahHadithLink,
+            BaseReferences<
+              _$AtharDatabase,
+              $AyahHadithLinksTable,
+              AyahHadithLink
+            >,
+          ),
+          AyahHadithLink,
+          PrefetchHooks Function()
+        > {
+  $$AyahHadithLinksTableTableManager(
+    _$AtharDatabase db,
+    $AyahHadithLinksTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$AyahHadithLinksTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$AyahHadithLinksTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$AyahHadithLinksTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> ownerId = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<int> version = const Value.absent(),
+                Value<String> ayahKey = const Value.absent(),
+                Value<String> hadithId = const Value.absent(),
+                Value<String?> note = const Value.absent(),
+                Value<String> sourceId = const Value.absent(),
+                Value<String?> volume = const Value.absent(),
+                Value<String?> page = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => AyahHadithLinksCompanion(
+                id: id,
+                ownerId: ownerId,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                version: version,
+                ayahKey: ayahKey,
+                hadithId: hadithId,
+                note: note,
+                sourceId: sourceId,
+                volume: volume,
+                page: page,
+                status: status,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String ownerId,
+                required DateTime createdAt,
+                required DateTime updatedAt,
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<int> version = const Value.absent(),
+                required String ayahKey,
+                required String hadithId,
+                Value<String?> note = const Value.absent(),
+                required String sourceId,
+                Value<String?> volume = const Value.absent(),
+                Value<String?> page = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => AyahHadithLinksCompanion.insert(
+                id: id,
+                ownerId: ownerId,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                version: version,
+                ayahKey: ayahKey,
+                hadithId: hadithId,
+                note: note,
+                sourceId: sourceId,
+                volume: volume,
+                page: page,
+                status: status,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$AyahHadithLinksTable, AyahHadithLink>(table),
+                  BaseReferences<
+                    _$AtharDatabase,
+                    $AyahHadithLinksTable,
+                    AyahHadithLink
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$AyahHadithLinksTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AtharDatabase,
+      $AyahHadithLinksTable,
+      AyahHadithLink,
+      $$AyahHadithLinksTableFilterComposer,
+      $$AyahHadithLinksTableOrderingComposer,
+      $$AyahHadithLinksTableAnnotationComposer,
+      $$AyahHadithLinksTableCreateCompanionBuilder,
+      $$AyahHadithLinksTableUpdateCompanionBuilder,
+      (
+        AyahHadithLink,
+        BaseReferences<_$AtharDatabase, $AyahHadithLinksTable, AyahHadithLink>,
+      ),
+      AyahHadithLink,
+      PrefetchHooks Function()
+    >;
 
 class $AtharDatabaseManager {
   final _$AtharDatabase _db;
@@ -18183,4 +19311,6 @@ class $AtharDatabaseManager {
       $$CriticStatementsTableTableManager(_db, _db.criticStatements);
   $$NarratorLinksTableTableManager get narratorLinks =>
       $$NarratorLinksTableTableManager(_db, _db.narratorLinks);
+  $$AyahHadithLinksTableTableManager get ayahHadithLinks =>
+      $$AyahHadithLinksTableTableManager(_db, _db.ayahHadithLinks);
 }

@@ -106,6 +106,7 @@ void main() {
         'relations': 1,
         'criticStatements': 1,
         'narratorLinks': 1,
+        'ayahHadithLinks': 0,
       });
       // الاسمان المتطابقان تنبيه للمراجع، والحلقة غير المربوطة تبقى كما كُتبت.
       expect(
@@ -261,5 +262,52 @@ void main() {
     await IsnadImporter(repo).apply(report);
     final isnad = await db.select(db.isnads).getSingle();
     expect((isnad.hadithId, isnad.sourceId), (hadith.id, source.id));
+  });
+
+  test('ayah links: checked as surah:ayah with a source, then saved as drafts', () async {
+    final bad = _valid()
+      ..['ayahHadithLinks'] = [
+        {'ayah': '2-255', 'hadith': 'h1', 'citation': {'source': 's1'}},
+        {'ayah': '115:1', 'hadith': 'h1', 'citation': {'source': 's1'}},
+        {'ayah': '2:255', 'hadith': 'h9', 'citation': {'source': 's1'}},
+        {'ayah': '2:255', 'hadith': 'h1'},
+      ];
+    final r = checkImport(jsonEncode(bad));
+    expect(r.ok, isFalse);
+    expect(
+      r.errors.map((e) => e.path),
+      containsAll([
+        'ayahHadithLinks[0].ayah',
+        'ayahHadithLinks[1].ayah',
+        'ayahHadithLinks[2].hadith',
+        'ayahHadithLinks[3].citation',
+      ]),
+    );
+
+    final good = _valid()
+      ..['ayahHadithLinks'] = [
+        {
+          'ayah': '2:255',
+          'hadith': 'h1',
+          'note': 'وجه اختبار',
+          'citation': {'source': 's1', 'volume': '1', 'page': '30'},
+        },
+      ];
+    final report = checkImport(jsonEncode(good));
+    expect(report.errors, isEmpty);
+    expect(report.counts['ayahHadithLinks'], 1);
+    await IsnadImporter(repo).apply(report, label: 'ملف اختبار');
+    final links = await db.select(db.ayahHadithLinks).get();
+    expect(links, hasLength(1));
+    expect((links.single.ayahKey, links.single.page), ('2:255', '30'));
+    expect(links.single.status, 'draft');
+    final found = await repo.hadithsOfAyah('2:255');
+    expect(found.single.hadith.title, 'حديث اختبار');
+    expect(
+      await db.customSelect(
+        "SELECT * FROM sync_outbox WHERE entity = 'ayah_hadith_links'",
+      ).get(),
+      hasLength(1),
+    );
   });
 }

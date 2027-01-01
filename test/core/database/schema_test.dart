@@ -8,6 +8,7 @@ import '../../generated_migrations/schema.dart';
 import '../../generated_migrations/schema_v1.dart' as v1;
 import '../../generated_migrations/schema_v2.dart' as v2;
 import '../../generated_migrations/schema_v3.dart' as v3;
+import '../../generated_migrations/schema_v4.dart' as v4;
 
 /// لقطات المخطط في drift_schemas/athar_database/ تُولَّد بـ:
 ///   dart run drift_dev schema dump lib/core/database/athar_database.dart drift_schemas/athar_database/
@@ -28,24 +29,24 @@ void main() {
     );
   });
 
-  test('القاعدة المنشأة بالكود الحالي تطابق لقطة v4', () async {
+  test('القاعدة المنشأة بالكود الحالي تطابق لقطة v5', () async {
     // قاعدة فارغة: ينشئها onCreate من تعريفات الكود الحالي، ثم تُقارَن باللقطة.
     final db = AtharDatabase(NativeDatabase.memory());
-    await verifier.migrateAndValidate(db, 4);
+    await verifier.migrateAndValidate(db, 5);
     await db.close();
   });
 
-  test('الترقية من v2 إلى v4 تطابق لقطة v4', () async {
+  test('الترقية من v2 إلى v5 تطابق لقطة v5', () async {
     final schema = await verifier.schemaAt(2);
     final db = AtharDatabase(schema.newConnection());
-    await verifier.migrateAndValidate(db, 4);
+    await verifier.migrateAndValidate(db, 5);
     await db.close();
   });
 
-  test('الترقية من v1 إلى v4 تطابق لقطة v4', () async {
+  test('الترقية من v1 إلى v5 تطابق لقطة v5', () async {
     final schema = await verifier.schemaAt(1);
     final db = AtharDatabase(schema.newConnection());
-    await verifier.migrateAndValidate(db, 4);
+    await verifier.migrateAndValidate(db, 5);
     await db.close();
   });
 
@@ -126,7 +127,7 @@ void main() {
     await old.close();
 
     final db = AtharDatabase(schema.newConnection());
-    await verifier.migrateAndValidate(db, 4);
+    await verifier.migrateAndValidate(db, 5);
     final s = await db.select(db.tasbeehSessions).getSingle();
     expect((s.count, s.target), (99, 100));
     final days = await db.select(db.tasbeehDayCounts).get();
@@ -158,7 +159,7 @@ void main() {
         );
     await old.close();
     final db = AtharDatabase(schema.newConnection());
-    await verifier.migrateAndValidate(db, 4);
+    await verifier.migrateAndValidate(db, 5);
     final notes = await db.select(db.notes).get();
     expect(
       (notes.single.refKey, notes.single.body, notes.single.version),
@@ -178,7 +179,7 @@ void main() {
           .into(db1.userSettings)
           .insert(UserSettingsCompanion.insert(key: 'k', value: 'v'));
       // تحاكي قاعدة كتبها إصدار مستقبلي.
-      await db1.customStatement('PRAGMA user_version = 5');
+      await db1.customStatement('PRAGMA user_version = 6');
       await db1.close();
 
       final db = AtharDatabase(schema.newConnection());
@@ -253,7 +254,7 @@ void main() {
     await v2db.close();
 
     final db = AtharDatabase(schema.newConnection());
-    await verifier.migrateAndValidate(db, 4);
+    await verifier.migrateAndValidate(db, 5);
     expect((await db.select(db.bookmarks).getSingle()).refKey, '2:255');
     expect((await db.select(db.notes).getSingle()).body, 'تبقى');
     expect((await db.select(db.tasbeehSessions).getSingle()).count, 33);
@@ -282,12 +283,12 @@ void main() {
     await db1.close();
 
     final db = AtharDatabase(schema.newConnection());
-    await verifier.migrateAndValidate(db, 4);
+    await verifier.migrateAndValidate(db, 5);
     expect((await db.select(db.hadiths).getSingle()).title, 'عنوان اختبار');
     await db.close();
   });
 
-  test('الترقية من v3 إلى v4 تطابق لقطة v4 وتبقى الأسانيد', () async {
+  test('الترقية من v3 إلى v5 تطابق لقطة v5 وتبقى الأسانيد', () async {
     final schema = await verifier.schemaAt(3);
     // قاعدة v3 حقيقية بصنف اللقطة، لا بالكود الحالي.
     final db3 = v3.DatabaseAtV3(schema.newConnection());
@@ -308,7 +309,7 @@ void main() {
     await db3.close();
 
     final db = AtharDatabase(schema.newConnection());
-    await verifier.migrateAndValidate(db, 4);
+    await verifier.migrateAndValidate(db, 5);
     expect((await db.select(db.hadiths).getSingle()).title, 'عنوان اختبار');
     expect(await db.select(db.criticStatements).get(), isEmpty);
     await db.close();
@@ -336,11 +337,96 @@ void main() {
     await db1.close();
 
     final db = AtharDatabase(schema.newConnection());
-    await verifier.migrateAndValidate(db, 4);
+    await verifier.migrateAndValidate(db, 5);
     expect(
       (await db.select(db.criticStatements).getSingle()).statement,
       'قول اختبار',
     );
+    await db.close();
+  });
+
+  test('الترقية من v4 إلى v5 تطابق لقطة v5 وتبقى أقوال النقاد', () async {
+    final schema = await verifier.schemaAt(4);
+    // قاعدة v4 حقيقية بصنف اللقطة، لا بالكود الحالي.
+    final db4 = v4.DatabaseAtV4(schema.newConnection());
+    final t = DateTime.utc(2027, 1, 2).millisecondsSinceEpoch ~/ 1000;
+    await db4
+        .into(db4.criticStatements)
+        .insert(
+          v4.CriticStatementsCompanion.insert(
+            id: '7b7f2a1c-3d4e-4f5a-8b6c-7d8e9f0a1b2c',
+            ownerId: 'o',
+            createdAt: t,
+            updatedAt: t,
+            narratorId: const Value('5b7f2a1c-3d4e-4f5a-8b6c-7d8e9f0a1b2c'),
+            critic: 'ناقد اختبار',
+            statement: 'قول اختبار',
+            sourceId: '6b7f2a1c-3d4e-4f5a-8b6c-7d8e9f0a1b2c',
+          ),
+        );
+    await db4.close();
+
+    final db = AtharDatabase(schema.newConnection());
+    await verifier.migrateAndValidate(db, 5);
+    expect(
+      (await db.select(db.criticStatements).getSingle()).statement,
+      'قول اختبار',
+    );
+    expect(await db.select(db.ayahHadithLinks).get(), isEmpty);
+    await db.close();
+  });
+
+  test('ترقية مكررة بعد الرجوع إلى v4 لا تفشل ولا تمس روابط الآيات', () async {
+    final schema = await verifier.schemaAt(4);
+    final db1 = AtharDatabase(schema.newConnection());
+    final t = DateTime.utc(2027, 1, 2);
+    await db1
+        .into(db1.ayahHadithLinks)
+        .insert(
+          AyahHadithLinksCompanion.insert(
+            id: '8b7f2a1c-3d4e-4f5a-8b6c-7d8e9f0a1b2c',
+            ownerId: 'o',
+            createdAt: t,
+            updatedAt: t,
+            ayahKey: '2:255',
+            hadithId: '3b7f2a1c-3d4e-4f5a-8b6c-7d8e9f0a1b2c',
+            sourceId: '6b7f2a1c-3d4e-4f5a-8b6c-7d8e9f0a1b2c',
+          ),
+        );
+    await db1.customStatement('PRAGMA user_version = 4');
+    await db1.close();
+
+    final db = AtharDatabase(schema.newConnection());
+    await verifier.migrateAndValidate(db, 5);
+    expect((await db.select(db.ayahHadithLinks).getSingle()).ayahKey, '2:255');
+    await db.close();
+  });
+
+  test('SQLite refuses malformed ayah keys, as the server and Dart do', () async {
+    final db = AtharDatabase(NativeDatabase.memory());
+    final t = DateTime.utc(2027, 1, 2);
+    // إدخال مباشر بـSQL: يختبر قيد SQLite نفسه لا تحقق Drift قبله.
+    Future<void> put(String key, int i) => db.customStatement(
+      'INSERT INTO ayah_hadith_links (id, owner_id, created_at, updated_at, '
+      'ayah_key, hadith_id, source_id) VALUES (?, ?, ?, ?, ?, ?, ?)',
+      [
+        '9b7f2a1c-3d4e-4f5a-8b6c-7d8e9f0a1b${i.toString().padLeft(2, '0')}',
+        'o',
+        t.millisecondsSinceEpoch ~/ 1000,
+        t.millisecondsSinceEpoch ~/ 1000,
+        key,
+        '3b7f2a1c-3d4e-4f5a-8b6c-7d8e9f0a1b2c',
+        '6b7f2a1c-3d4e-4f5a-8b6c-7d8e9f0a1b2c',
+      ],
+    );
+    var i = 0;
+    for (final ok in ['1:1', '2:255', '2:286', '114:6']) {
+      await put(ok, i++);
+    }
+    for (final bad in ['02:255', '2:0', '0:1', '115:1', '2:287', '1:1:1', 'a:1', '2:', ':2', '2-255', '1234:1']) {
+      await expectLater(put(bad, i++), throwsA(isA<SqliteException>()), reason: bad);
+    }
+    expect(await db.select(db.ayahHadithLinks).get(), hasLength(4));
     await db.close();
   });
 }
