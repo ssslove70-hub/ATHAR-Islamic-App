@@ -24,6 +24,9 @@ class FakeSupabase {
   /// جداول يرفضها «حارس» الخادم (لاختبار SyncRejected).
   final rejectTables = <String>{};
   bool confirmEmail = false;
+
+  /// يرد كل طلب PostgREST بخطأ خادم 500 (لاختبار حالة الإخفاق المؤقت).
+  bool failAll = false;
   int requests = 0;
   int _clock = 0;
   int _token = 0;
@@ -149,6 +152,9 @@ class FakeSupabase {
                   },
           ];
         }
+      } else if (failAll && path.startsWith('/rest/v1/')) {
+        status = 500;
+        out = {'message': 'server unavailable'};
       } else if (path == '/rest/v1/user_roles') {
         // RLS: يقرأ المستخدم أدواره وحده.
         out = uid == null

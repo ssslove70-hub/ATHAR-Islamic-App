@@ -2,7 +2,6 @@ import 'package:athar/core/auth/auth_gateway.dart';
 import 'package:athar/core/cloud/cloud_auth.dart';
 import 'package:athar/core/cloud/cloud_sync.dart';
 import 'package:athar/core/database/athar_database.dart';
-import 'package:athar/core/sync/outbox_processor.dart';
 import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:drift/native.dart';
 import 'package:drift_dev/api/migrations_native.dart';
