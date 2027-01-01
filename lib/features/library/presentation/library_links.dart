@@ -10,6 +10,7 @@ import '../../../core/widgets/athar_page.dart';
 import '../../../core/widgets/athar_scholarly_text.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../fiqh/presentation/fiqh_providers.dart';
 import '../../isnad/presentation/isnad_providers.dart';
 import '../domain/library_registry.dart';
 import 'library_registry_screen.dart';
@@ -94,6 +95,7 @@ class HadithLibraryScreen extends ConsumerWidget {
                     l10n.libNoneDocumented,
                     style: theme.textTheme.bodySmall,
                   ),
+                FiqhCitingList(hadithId: hadithId),
                 _Heading(l10n.libHadithWorks),
                 for (final id in const [
                   'hadith-takhrij',
@@ -181,6 +183,7 @@ class AyahLibraryCard extends ConsumerWidget {
               ),
               onTap: () => context.push(AppRoutes.isnadHadith(hadith.id)),
             ),
+          FiqhCitingList(ayahKey: key),
           Wrap(
             spacing: AtharSpacing.xs,
             children: [
@@ -217,6 +220,42 @@ class AyahLibraryCard extends ConsumerWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// المسائل الفقهية التي يُستدل فيها بالآية أو بالحديث. لا يظهر شيء إن لم
+/// توجد مسألة موثقة.
+class FiqhCitingList extends ConsumerWidget {
+  const FiqhCitingList({super.key, this.ayahKey, this.hadithId});
+
+  final String? ayahKey;
+  final String? hadithId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final issues =
+        ref
+            .watch(
+              fiqhIssuesCitingProvider((ayahKey: ayahKey, hadithId: hadithId)),
+            )
+            .value ??
+        const [];
+    if (issues.isEmpty) return const SizedBox.shrink();
+    return Column(
+      key: const Key('fiqh-citing'),
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _Heading(l10n.fiqhCitingIssues),
+        for (final i in issues)
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.balance_rounded),
+            title: Text(i.title),
+            onTap: () => context.push(AppRoutes.fiqhIssue(i.id)),
+          ),
+      ],
     );
   }
 }

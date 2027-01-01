@@ -9,6 +9,10 @@ import '../domain/isnad_chain.dart';
 import '../domain/isnad_graph.dart';
 import 'isnad_sync.dart';
 
+// موسوعة المسائل الفقهية: تستعمل مساعدات هذا المستودع نفسها (السجل والعزو
+// والرؤية والمراجعة) دون نسخها.
+part '../../fiqh/data/fiqh_repository.dart';
+
 /// حالة سجل علمي. «معتمد» و«مردود» قراران على الخادم فقط (PR #8)؛ الجهاز
 /// ينقل بين المسودة والمراجعة.
 abstract final class ScholarlyStatus {
@@ -826,6 +830,13 @@ class IsnadRepository extends UserDataRepository {
     SyncEntity.isnads => db.isnads,
     SyncEntity.madars => db.madars,
     SyncEntity.hadithRelations => db.hadithRelations,
+    SyncEntity.criticStatements => db.criticStatements,
+    SyncEntity.narratorLinks => db.narratorLinks,
+    SyncEntity.ayahHadithLinks => db.ayahHadithLinks,
+    SyncEntity.fiqhIssues => db.fiqhIssues,
+    SyncEntity.fiqhPositions => db.fiqhPositions,
+    SyncEntity.fiqhEvidences => db.fiqhEvidences,
+    SyncEntity.fiqhEditorialNotes => db.fiqhEditorialNotes,
     _ => throw ArgumentError.value(entity, 'entity'),
   } as TableInfo<Table, DataClass>;
 

@@ -95,6 +95,22 @@ final libraryRegistry = <LibrarySource>[
     storage: StoragePermission.userOwned,
     lastVerifiedAt: _checked,
   ),
+  const LibrarySource(
+    id: 'fiqh-local',
+    nameAr: 'موسوعة المسائل الفقهية (بياناتك الموثقة)',
+    nameEn: 'Fiqh issues encyclopedia (your documented data)',
+    categories: {_C.fiqh},
+    capabilities: {_K.fiqhIssue, _K.madhahib, _K.evidence},
+    provider: ProviderType.local,
+    method: IntegrationMethod.localDatabase,
+    status: IntegrationStatus.connected,
+    phase: 1,
+    license: 'User-entered records, each citing its source',
+    attribution: 'Each position and evidence cites its source, volume and page',
+    storage: StoragePermission.userOwned,
+    lastVerifiedAt: _checked,
+    note: 'Starts empty: no fiqh content is bundled. Nothing is ranked.',
+  ),
   // ------------------------------------------------- المرحلة الأولى
   const LibrarySource(
     id: 'shamela',

@@ -24,6 +24,10 @@ abstract final class SyncEntity {
   static const criticStatements = 'critic_statements';
   static const narratorLinks = 'narrator_links';
   static const ayahHadithLinks = 'ayah_hadith_links';
+  static const fiqhIssues = 'fiqh_issues';
+  static const fiqhPositions = 'fiqh_positions';
+  static const fiqhEvidences = 'fiqh_evidences';
+  static const fiqhEditorialNotes = 'fiqh_editorial_notes';
   static const scholarlyRevisions = 'scholarly_revisions';
 
   static const userData = [
@@ -43,6 +47,10 @@ abstract final class SyncEntity {
     criticStatements,
     narratorLinks,
     ayahHadithLinks,
+    fiqhIssues,
+    fiqhPositions,
+    fiqhEvidences,
+    fiqhEditorialNotes,
     scholarlyRevisions,
   ];
   static const all = [...userData, ...scholarly];
@@ -58,7 +66,8 @@ enum RefType {
   ayah('ayah'),
   hadith('hadith'),
   dhikr('dhikr'),
-  bookPage('book_page');
+  bookPage('book_page'),
+  fiqhIssue('fiqh_issue');
 
   const RefType(this.sql);
   final String sql;

@@ -61,6 +61,9 @@ class ImportBundle {
   final criticStatements = <Map<String, Object?>>[];
   final narratorLinks = <Map<String, Object?>>[];
   final ayahHadithLinks = <Map<String, Object?>>[];
+  final fiqhIssues = <Map<String, Object?>>[];
+  final fiqhPositions = <Map<String, Object?>>[];
+  final fiqhEvidences = <Map<String, Object?>>[];
 
   int get total =>
       sources.length +
@@ -71,7 +74,10 @@ class ImportBundle {
       relations.length +
       criticStatements.length +
       narratorLinks.length +
-      ayahHadithLinks.length;
+      ayahHadithLinks.length +
+      fiqhIssues.length +
+      fiqhPositions.length +
+      fiqhEvidences.length;
 }
 
 class ImportReport {
@@ -97,6 +103,9 @@ class ImportReport {
     'criticStatements': bundle.criticStatements.length,
     'narratorLinks': bundle.narratorLinks.length,
     'ayahHadithLinks': bundle.ayahHadithLinks.length,
+    'fiqhIssues': bundle.fiqhIssues.length,
+    'fiqhPositions': bundle.fiqhPositions.length,
+    'fiqhEvidences': bundle.fiqhEvidences.length,
   };
 
   String describe() {
@@ -152,6 +161,9 @@ ImportReport checkImport(String text) {
     'criticStatements',
     'narratorLinks',
     'ayahHadithLinks',
+    'fiqhIssues',
+    'fiqhPositions',
+    'fiqhEvidences',
   };
   for (final k in root.keys) {
     if (!known.contains(k)) errors.add(ImportIssue(k, 'unknown section'));
@@ -162,6 +174,8 @@ ImportReport checkImport(String text) {
     'narrator': {},
     'hadith': {},
     'isnad': {},
+    'fiqhIssue': {},
+    'fiqhPosition': {},
   };
 
   List<Map<String, Object?>> section(String name) {
@@ -487,6 +501,73 @@ ImportReport checkImport(String text) {
     str(m, 'note', at, max: 5000);
     citation(m, 'citation', at);
     bundle.ayahHadithLinks.add(m);
+  }
+
+  // موسوعة المسائل الفقهية: كل قول ودليل بمصدره، ولا حكم ولا ترجيح في الملف.
+  final issues = section('fiqhIssues');
+  for (var i = 0; i < issues.length; i++) {
+    final at = 'fiqhIssues[$i]';
+    final m = issues[i];
+    defineRef('fiqhIssue', m, at);
+    str(m, 'title', at, required: true, max: 300);
+    str(m, 'chapter', at, required: true, max: 60);
+    for (final k in ['description', 'topic', 'classification', 'keywords']) {
+      str(m, k, at);
+    }
+    bundle.fiqhIssues.add(m);
+  }
+
+  final positions = section('fiqhPositions');
+  for (var i = 0; i < positions.length; i++) {
+    final at = 'fiqhPositions[$i]';
+    final m = positions[i];
+    defineRef('fiqhPosition', m, at);
+    useRef('fiqhIssue', m, 'issue', at);
+    final school = str(m, 'school', at, max: 40);
+    final scholar = str(m, 'scholar', at, max: 300);
+    if (school == null && scholar == null) {
+      errors.add(ImportIssue(at, 'give the "school" or the "scholar"'));
+    }
+    if (school != null && !RegExp(r'^[a-z_]{2,40}$').hasMatch(school)) {
+      errors.add(ImportIssue('$at.school', 'a lowercase key such as "hanafi"'));
+    }
+    str(m, 'position', at, required: true, max: 2000);
+    str(m, 'quotedText', at, required: true);
+    str(m, 'internalNote', at, max: 5000);
+    citation(m, 'citation', at);
+    bundle.fiqhPositions.add(m);
+  }
+
+  const evidenceKinds = {'quran', 'hadith', 'ijma', 'qiyas', 'other'};
+  final evidences = section('fiqhEvidences');
+  for (var i = 0; i < evidences.length; i++) {
+    final at = 'fiqhEvidences[$i]';
+    final m = evidences[i];
+    useRef('fiqhIssue', m, 'issue', at);
+    useRef('fiqhPosition', m, 'position', at, required: false);
+    final kind = str(m, 'kind', at, required: true, max: 20);
+    if (kind != null && !evidenceKinds.contains(kind)) {
+      errors.add(ImportIssue('$at.kind', 'one of ${evidenceKinds.join(', ')}'));
+    }
+    final key = m['ayah'];
+    if (key != null) {
+      if (key is! String || !isValidAyahKey(key)) {
+        errors.add(ImportIssue('$at.ayah', 'no such ayah "$key"'));
+      }
+    } else if (kind == 'quran') {
+      errors.add(ImportIssue('$at.ayah', 'quran evidence names its ayah'));
+    }
+    if (m['hadith'] != null) {
+      useRef('hadith', m, 'hadith', at);
+    } else if (kind == 'hadith') {
+      errors.add(ImportIssue('$at.hadith', 'hadith evidence names its hadith'));
+    }
+    str(m, 'text', at, required: true);
+    str(m, 'istidlal', at);
+    str(m, 'notes', at, max: 5000);
+    citation(m, 'citation', at);
+    if (m['takhrij'] != null) citation(m, 'takhrij', at);
+    bundle.fiqhEvidences.add(m);
   }
 
   for (final (kind, ref, path) in pending) {

@@ -184,3 +184,12 @@ final pairHadithsProvider =
       final r = await ref.watch(isnadRepositoryProvider.future);
       return r.hadithsOfPair(p.$1, p.$2);
     }, retry: (_, _) => null);
+
+/// مستودع موسوعة المسائل الفقهية (على القاعدة والمالك أنفسهما).
+final fiqhRepositoryProvider = FutureProvider<FiqhRepository>(
+  (ref) async => FiqhRepository(
+    ref.watch(atharDatabaseProvider),
+    await ref.watch(currentOwnerIdProvider.future),
+  ),
+  retry: (_, _) => null,
+);

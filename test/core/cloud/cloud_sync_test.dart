@@ -110,6 +110,10 @@ void main() {
         SyncEntity.criticStatements: db.criticStatements,
         SyncEntity.narratorLinks: db.narratorLinks,
         SyncEntity.ayahHadithLinks: db.ayahHadithLinks,
+        SyncEntity.fiqhIssues: db.fiqhIssues,
+        SyncEntity.fiqhPositions: db.fiqhPositions,
+        SyncEntity.fiqhEvidences: db.fiqhEvidences,
+        SyncEntity.fiqhEditorialNotes: db.fiqhEditorialNotes,
         SyncEntity.scholarlyRevisions: db.scholarlyRevisions,
       };
       expect(tables.keys.toSet(), SyncEntity.all.toSet());

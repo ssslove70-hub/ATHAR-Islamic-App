@@ -31,7 +31,7 @@ enum DocumentationLevel {
 }
 
 /// نوع المادة (فلتر «نوع المادة»).
-enum HitMaterial { ayah, hadith, narrator, criticStatement, book, other }
+enum HitMaterial { ayah, hadith, narrator, criticStatement, fiqh, book, other }
 
 /// فقرة من مصدر واحد. لا تُدمج فقرات المصادر المختلفة أبدًا.
 class LibraryHit {

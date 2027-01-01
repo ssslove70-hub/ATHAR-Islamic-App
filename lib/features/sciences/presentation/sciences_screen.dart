@@ -136,6 +136,16 @@ class ScienceSectionScreen extends StatelessWidget {
             ),
             const SizedBox(height: AtharSpacing.lg),
           ],
+          if (section == ScienceSection.fiqh) ...[
+            AtharFeatureCard(
+              key: const Key('science-fiqh-encyclopedia'),
+              icon: Icons.balance_rounded,
+              title: l10n.fiqhTitle,
+              description: l10n.fiqhCardDesc,
+              onTap: () => context.go(AppRoutes.fiqh),
+            ),
+            const SizedBox(height: AtharSpacing.lg),
+          ],
           AtharSectionHeader(title: l10n.sciTopicsTitle),
           AtharCard(
             child: Wrap(

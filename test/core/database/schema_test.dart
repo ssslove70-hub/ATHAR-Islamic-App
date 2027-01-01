@@ -9,6 +9,7 @@ import '../../generated_migrations/schema_v1.dart' as v1;
 import '../../generated_migrations/schema_v2.dart' as v2;
 import '../../generated_migrations/schema_v3.dart' as v3;
 import '../../generated_migrations/schema_v4.dart' as v4;
+import '../../generated_migrations/schema_v5.dart' as v5;
 
 /// لقطات المخطط في drift_schemas/athar_database/ تُولَّد بـ:
 ///   dart run drift_dev schema dump lib/core/database/athar_database.dart drift_schemas/athar_database/
@@ -29,24 +30,24 @@ void main() {
     );
   });
 
-  test('القاعدة المنشأة بالكود الحالي تطابق لقطة v5', () async {
+  test('القاعدة المنشأة بالكود الحالي تطابق لقطة v6', () async {
     // قاعدة فارغة: ينشئها onCreate من تعريفات الكود الحالي، ثم تُقارَن باللقطة.
     final db = AtharDatabase(NativeDatabase.memory());
-    await verifier.migrateAndValidate(db, 5);
+    await verifier.migrateAndValidate(db, 6);
     await db.close();
   });
 
-  test('الترقية من v2 إلى v5 تطابق لقطة v5', () async {
+  test('الترقية من v2 إلى v6 تطابق لقطة v6', () async {
     final schema = await verifier.schemaAt(2);
     final db = AtharDatabase(schema.newConnection());
-    await verifier.migrateAndValidate(db, 5);
+    await verifier.migrateAndValidate(db, 6);
     await db.close();
   });
 
-  test('الترقية من v1 إلى v5 تطابق لقطة v5', () async {
+  test('الترقية من v1 إلى v6 تطابق لقطة v6', () async {
     final schema = await verifier.schemaAt(1);
     final db = AtharDatabase(schema.newConnection());
-    await verifier.migrateAndValidate(db, 5);
+    await verifier.migrateAndValidate(db, 6);
     await db.close();
   });
 
@@ -127,7 +128,7 @@ void main() {
     await old.close();
 
     final db = AtharDatabase(schema.newConnection());
-    await verifier.migrateAndValidate(db, 5);
+    await verifier.migrateAndValidate(db, 6);
     final s = await db.select(db.tasbeehSessions).getSingle();
     expect((s.count, s.target), (99, 100));
     final days = await db.select(db.tasbeehDayCounts).get();
@@ -159,7 +160,7 @@ void main() {
         );
     await old.close();
     final db = AtharDatabase(schema.newConnection());
-    await verifier.migrateAndValidate(db, 5);
+    await verifier.migrateAndValidate(db, 6);
     final notes = await db.select(db.notes).get();
     expect(
       (notes.single.refKey, notes.single.body, notes.single.version),
@@ -179,7 +180,7 @@ void main() {
           .into(db1.userSettings)
           .insert(UserSettingsCompanion.insert(key: 'k', value: 'v'));
       // تحاكي قاعدة كتبها إصدار مستقبلي.
-      await db1.customStatement('PRAGMA user_version = 6');
+      await db1.customStatement('PRAGMA user_version = 7');
       await db1.close();
 
       final db = AtharDatabase(schema.newConnection());
@@ -254,7 +255,7 @@ void main() {
     await v2db.close();
 
     final db = AtharDatabase(schema.newConnection());
-    await verifier.migrateAndValidate(db, 5);
+    await verifier.migrateAndValidate(db, 6);
     expect((await db.select(db.bookmarks).getSingle()).refKey, '2:255');
     expect((await db.select(db.notes).getSingle()).body, 'تبقى');
     expect((await db.select(db.tasbeehSessions).getSingle()).count, 33);
@@ -283,12 +284,12 @@ void main() {
     await db1.close();
 
     final db = AtharDatabase(schema.newConnection());
-    await verifier.migrateAndValidate(db, 5);
+    await verifier.migrateAndValidate(db, 6);
     expect((await db.select(db.hadiths).getSingle()).title, 'عنوان اختبار');
     await db.close();
   });
 
-  test('الترقية من v3 إلى v5 تطابق لقطة v5 وتبقى الأسانيد', () async {
+  test('الترقية من v3 إلى v6 تطابق لقطة v6 وتبقى الأسانيد', () async {
     final schema = await verifier.schemaAt(3);
     // قاعدة v3 حقيقية بصنف اللقطة، لا بالكود الحالي.
     final db3 = v3.DatabaseAtV3(schema.newConnection());
@@ -309,7 +310,7 @@ void main() {
     await db3.close();
 
     final db = AtharDatabase(schema.newConnection());
-    await verifier.migrateAndValidate(db, 5);
+    await verifier.migrateAndValidate(db, 6);
     expect((await db.select(db.hadiths).getSingle()).title, 'عنوان اختبار');
     expect(await db.select(db.criticStatements).get(), isEmpty);
     await db.close();
@@ -337,7 +338,7 @@ void main() {
     await db1.close();
 
     final db = AtharDatabase(schema.newConnection());
-    await verifier.migrateAndValidate(db, 5);
+    await verifier.migrateAndValidate(db, 6);
     expect(
       (await db.select(db.criticStatements).getSingle()).statement,
       'قول اختبار',
@@ -345,7 +346,7 @@ void main() {
     await db.close();
   });
 
-  test('الترقية من v4 إلى v5 تطابق لقطة v5 وتبقى أقوال النقاد', () async {
+  test('الترقية من v4 إلى v6 تطابق لقطة v6 وتبقى أقوال النقاد', () async {
     final schema = await verifier.schemaAt(4);
     // قاعدة v4 حقيقية بصنف اللقطة، لا بالكود الحالي.
     final db4 = v4.DatabaseAtV4(schema.newConnection());
@@ -367,7 +368,7 @@ void main() {
     await db4.close();
 
     final db = AtharDatabase(schema.newConnection());
-    await verifier.migrateAndValidate(db, 5);
+    await verifier.migrateAndValidate(db, 6);
     expect(
       (await db.select(db.criticStatements).getSingle()).statement,
       'قول اختبار',
@@ -397,7 +398,7 @@ void main() {
     await db1.close();
 
     final db = AtharDatabase(schema.newConnection());
-    await verifier.migrateAndValidate(db, 5);
+    await verifier.migrateAndValidate(db, 6);
     expect((await db.select(db.ayahHadithLinks).getSingle()).ayahKey, '2:255');
     await db.close();
   });
@@ -429,4 +430,117 @@ void main() {
     expect(await db.select(db.ayahHadithLinks).get(), hasLength(4));
     await db.close();
   });
+
+  test(
+    'الترقية من v5 إلى v6 تطابق لقطة v6 وتبقى المفضلة وروابط الآيات',
+    () async {
+      final schema = await verifier.schemaAt(5);
+      // قاعدة v5 حقيقية بصنف اللقطة: مفضلة وربط آية، ثم إعادة بناء favorites.
+      final db5 = v5.DatabaseAtV5(schema.newConnection());
+      final t = DateTime.utc(2027, 1, 3).millisecondsSinceEpoch ~/ 1000;
+      await db5
+          .into(db5.favorites)
+          .insert(
+            v5.FavoritesCompanion.insert(
+              id: '1c7f2a1c-3d4e-4f5a-8b6c-7d8e9f0a1b2c',
+              ownerId: 'o',
+              createdAt: t,
+              updatedAt: t,
+              refType: 'ayah',
+              refKey: '2:255',
+            ),
+          );
+      await db5
+          .into(db5.ayahHadithLinks)
+          .insert(
+            v5.AyahHadithLinksCompanion.insert(
+              id: '2c7f2a1c-3d4e-4f5a-8b6c-7d8e9f0a1b2c',
+              ownerId: 'o',
+              createdAt: t,
+              updatedAt: t,
+              ayahKey: '2:255',
+              hadithId: '3b7f2a1c-3d4e-4f5a-8b6c-7d8e9f0a1b2c',
+              sourceId: '6b7f2a1c-3d4e-4f5a-8b6c-7d8e9f0a1b2c',
+            ),
+          );
+      await db5.close();
+
+      final db = AtharDatabase(schema.newConnection());
+      await verifier.migrateAndValidate(db, 6);
+      final fav = await db.select(db.favorites).getSingle();
+      expect(
+        (fav.id, fav.refType, fav.refKey),
+        ('1c7f2a1c-3d4e-4f5a-8b6c-7d8e9f0a1b2c', 'ayah', '2:255'),
+      );
+      expect(
+        (await db.select(db.ayahHadithLinks).getSingle()).ayahKey,
+        '2:255',
+      );
+      expect(
+        await db.select(db.fiqhIssues).get(),
+        isEmpty,
+        reason: 'no bundled fiqh content',
+      );
+      // المفضلة تقبل الآن مسائل الموسوعة.
+      await db
+          .into(db.favorites)
+          .insert(
+            FavoritesCompanion.insert(
+              id: '4c7f2a1c-3d4e-4f5a-8b6c-7d8e9f0a1b2c',
+              ownerId: 'o',
+              createdAt: DateTime.utc(2027, 1, 3),
+              updatedAt: DateTime.utc(2027, 1, 3),
+              refType: 'fiqh_issue',
+              refKey: '5c7f2a1c-3d4e-4f5a-8b6c-7d8e9f0a1b2c',
+            ),
+          );
+      expect(await db.select(db.favorites).get(), hasLength(2));
+      await db.close();
+    },
+  );
+
+  test(
+    'ترقية مكررة بعد الرجوع إلى v5 لا تفشل ولا تمس المسائل والمفضلة',
+    () async {
+      final schema = await verifier.schemaAt(5);
+      final db1 = AtharDatabase(schema.newConnection());
+      final t = DateTime.utc(2027, 1, 3);
+      await db1
+          .into(db1.fiqhIssues)
+          .insert(
+            FiqhIssuesCompanion.insert(
+              id: '6c7f2a1c-3d4e-4f5a-8b6c-7d8e9f0a1b2c',
+              ownerId: 'o',
+              createdAt: t,
+              updatedAt: t,
+              title: 'مسألة اختبار',
+              chapter: 'taharah',
+              searchText: 'مسالة اختبار',
+            ),
+          );
+      await db1
+          .into(db1.favorites)
+          .insert(
+            FavoritesCompanion.insert(
+              id: '7c7f2a1c-3d4e-4f5a-8b6c-7d8e9f0a1b2c',
+              ownerId: 'o',
+              createdAt: t,
+              updatedAt: t,
+              refType: 'fiqh_issue',
+              refKey: '6c7f2a1c-3d4e-4f5a-8b6c-7d8e9f0a1b2c',
+            ),
+          );
+      await db1.customStatement('PRAGMA user_version = 5');
+      await db1.close();
+
+      final db = AtharDatabase(schema.newConnection());
+      await verifier.migrateAndValidate(db, 6);
+      expect(
+        (await db.select(db.fiqhIssues).getSingle()).title,
+        'مسألة اختبار',
+      );
+      expect((await db.select(db.favorites).getSingle()).refType, 'fiqh_issue');
+      await db.close();
+    },
+  );
 }

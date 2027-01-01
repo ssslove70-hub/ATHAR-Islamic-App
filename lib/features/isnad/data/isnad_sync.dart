@@ -19,6 +19,10 @@ abstract final class IsnadSync {
         SyncEntity.criticStatements => db.criticStatements,
         SyncEntity.narratorLinks => db.narratorLinks,
         SyncEntity.ayahHadithLinks => db.ayahHadithLinks,
+        SyncEntity.fiqhIssues => db.fiqhIssues,
+        SyncEntity.fiqhPositions => db.fiqhPositions,
+        SyncEntity.fiqhEvidences => db.fiqhEvidences,
+        SyncEntity.fiqhEditorialNotes => db.fiqhEditorialNotes,
         SyncEntity.scholarlyRevisions => db.scholarlyRevisions,
         _ => throw ArgumentError.value(entity, 'entity'),
       } as TableInfo<Table, DataClass>;
@@ -93,6 +97,28 @@ abstract final class IsnadSync {
             .into(db.ayahHadithLinks)
             .insertOnConflictUpdate(
               AyahHadithLink.fromJson(j).toCompanion(false),
+            );
+      case SyncEntity.fiqhIssues:
+        await db
+            .into(db.fiqhIssues)
+            .insertOnConflictUpdate(FiqhIssue.fromJson(j).toCompanion(false));
+      case SyncEntity.fiqhPositions:
+        await db
+            .into(db.fiqhPositions)
+            .insertOnConflictUpdate(
+              FiqhPosition.fromJson(j).toCompanion(false),
+            );
+      case SyncEntity.fiqhEvidences:
+        await db
+            .into(db.fiqhEvidences)
+            .insertOnConflictUpdate(
+              FiqhEvidence.fromJson(j).toCompanion(false),
+            );
+      case SyncEntity.fiqhEditorialNotes:
+        await db
+            .into(db.fiqhEditorialNotes)
+            .insertOnConflictUpdate(
+              FiqhEditorialNote.fromJson(j).toCompanion(false),
             );
       case SyncEntity.scholarlyRevisions:
         await db

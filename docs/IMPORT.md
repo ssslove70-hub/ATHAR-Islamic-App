@@ -88,6 +88,21 @@
   "ayahHadithLinks": [
     {"ayah": "2:255", "hadith": "h1", "note": "…",
      "citation": {"source": "s1", "volume": "…", "page": "…"}}
+  ],
+  "fiqhIssues": [
+    {"ref": "f1", "title": "…", "chapter": "taharah", "description": "…",
+     "topic": "…", "classification": "…", "keywords": "…"}
+  ],
+  "fiqhPositions": [
+    {"ref": "p1", "issue": "f1", "school": "hanafi", "scholar": "…",
+     "position": "…", "quotedText": "…", "internalNote": "…",
+     "citation": {"source": "s1", "volume": "…", "page": "…"}}
+  ],
+  "fiqhEvidences": [
+    {"issue": "f1", "position": "p1", "kind": "hadith", "hadith": "h1",
+     "text": "…", "istidlal": "…", "notes": "…",
+     "citation": {"source": "s1", "page": "…"},
+     "takhrij": {"source": "s1", "volume": "…", "page": "…"}}
   ]
 }
 ```
@@ -104,6 +119,19 @@
 - `ayah` بصيغة `سورة:آية` دون أصفار في أولها، وموضع موجود في المصحف: السورة من 1 إلى 114، والآية ضمن عدد آيات سورتها في بيانات Tanzil المضمّنة.
 - `hadith` مرجع في الملف أو `id:` لحديث موجود.
 - لا يُستنتج الربط من تشابه الألفاظ.
+
+**موسوعة المسائل الفقهية** (docs/FIQH_ENCYCLOPEDIA.md):
+- `fiqhIssues`: `title` و`chapter` إلزاميان. `chapter` مفتاح باب مثل `taharah`.
+- `fiqhPositions`:
+  - `school` مفتاح لاتيني صغير (`hanafi` و`maliki` و`shafii` و`hanbali` أو غيرها)، أو `scholar`، أو كلاهما؛
+  - `quotedText` هو النص المنقول حرفيًا؛
+  - `citation` إلزامي.
+- `fiqhEvidences`:
+  - `kind` واحد من `quran` و`hadith` و`ijma` و`qiyas` و`other`؛
+  - `quran` يلزمه `ayah` صحيح، و`hadith` يلزمه `hadith`؛
+  - `position` اختياري (دليل للمسألة عامة)؛
+  - `citation` إلزامي، و`takhrij` اختياري بمصدره.
+- لا حكم ولا ترجيح في الملف. التحليل والترجيح يكتبهما محرر في التطبيق.
 
 **الحدود:**
 - `tabaqa`: من 1 إلى 20.
