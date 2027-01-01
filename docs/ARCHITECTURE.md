@@ -109,6 +109,14 @@ docs/
 - `CompassDial` قرص ثابت (الشمال للأعلى) لا يقرأ أي مستشعر. الوسيط الاختياري `qiblaBearing` يرسم خط الاتجاه، ويُرسم في `QiblaReady` فقط. شاشة البوصلة `/compass` معاينة كما كانت.
 - التقريب الكروي مقيس بمرجع جيوديسي: أكبر فرق عن GeographicLib (إهليلج WGS84) في 22 مدينة 0.18° في الزاوية و0.47% في المسافة. التفاصيل في `test/fixtures/qibla/README.md`.
 
+### موسوعة المسائل الفقهية (`lib/features/fiqh/`)
+- تعيد استعمال طبقة الأسانيد بدل تكرارها:
+  - `FiqhRepository` يرث `IsnadRepository`، وهو جزء من مكتبته (`part`)، فيستعمل قاعدة الرؤية وسجل المراجعات والعزو وانتقالات المراجعة والحذف المنطقي نفسها.
+  - المحررات جزء من `isnad_editors.dart`.
+- لا طبقة مزامنة جديدة: الكيانات في `SyncEntity.scholarly`.
+- الموصل `FiqhConnector` في محرك المكتبة الموحد.
+- التفاصيل في docs/FIQH_ENCYCLOPEDIA.md.
+
 ## 5. التنقل
 الملفات في `lib/core/router/`: المسارات في `app_router.dart`، وثوابتها في `app_routes.dart`، والإطار في `app_shell.dart`.
 
@@ -117,7 +125,7 @@ docs/
   - الرئيسية `/home`.
   - القرآن `/quran`.
   - التحفيظ `/memorization`، ومعها `tool/:id`.
-  - العلوم `/sciences`، ومعها `section/:id`.
+  - العلوم `/sciences`، ومعها `section/:id`، والمكتبة `library`، وشجرة الأسانيد `isnad`، وموسوعة المسائل الفقهية `fiqh` (المسألة `issue/:id` ومقارنتها `compare` ومحرراتها).
   - رفيق أثر `/assistant`.
 - **عرض الفروع:** يعرضها `FadingBranchContainer`، وهو يحفظ حالة كل فرع ويبدّل بينها بتلاشٍ 250ms (يُلغى مع «تقليل الحركة»).
 - **`AppShell`:**

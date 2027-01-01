@@ -236,11 +236,26 @@ RLS لا يُطبَّق على ما يتجاوزه (service_role ومالك ال
   - SQLite يتحقق من الصيغة (1–3 أرقام على كل جانب، بلا صفر في أولها)، ومن المدى: السورة 1–114، والآية 1–286.
 - الحارس وRLS والسجل والسحب كبقية الجداول العلمية.
 
+### 4.5 موسوعة المسائل الفقهية (`20270103000000_fiqh_encyclopedia.sql`، المخطط v6)
+
+- `fiqh_issues` و`fiqh_positions` و`fiqh_evidences` و`fiqh_editorial_notes`. التفاصيل في docs/FIQH_ENCYCLOPEDIA.md §3.
+- القول: المذهب أو العالم إلزامي، والنص المنقول إلزامي، و`source_id` إلزامي.
+- الدليل:
+  - `source_id` إلزامي؛
+  - `kind` واحد من `quran` و`hadith` و`ijma` و`qiyas` و`other`؛
+  - دليل القرآن بآية صحيحة (`is_valid_ayah_key`)، ودليل الحديث بـ `hadith_id`.
+- الحارس وRLS ومنع TRUNCATE وسحب صلاحية anon وختم وقت الخادم كبقية الجداول العلمية. `scholarly_withdrawn` يشمل الجداول الأربعة.
+- `fiqh_revisions`: منظور على `scholarly_revisions` (`entity like 'fiqh\_%'`) بـ `security_invoker`، فلا يرى المستخدم إلا ما تسمح به سياسات السجل. ليس جدولًا ثانيًا.
+- `favorites.ref_type` يقبل `fiqh_issue`. لم تُوسَّع العلامات ولا الملاحظات.
+
 ## 5. الترحيل (Migrations)
 - محليًا: `schemaVersion` في Drift مع `MigrationStrategy` واختبار لكل ترقية.
   - لقطة المخطط v1 في `drift_schemas/athar_database/drift_schema_v1.json`، ومساعداتها المولّدة في `test/generated_migrations/`. يختبر `test/core/database/schema_test.dart` أن آخر لقطة تساوي `schemaVersion`، وأن القاعدة الجديدة تطابق اللقطة، وأن بيانات v1 تبقى عند فتحها بالكود الحالي.
   - عند أي رفع للإصدار: `dart run drift_dev schema dump lib/core/database/athar_database.dart drift_schemas/athar_database/` ثم `dart run drift_dev schema generate --data-classes --companions drift_schemas/athar_database/ test/generated_migrations/`، ثم اختبار ترقية لكل إصدار سابق.
   - إعدادات الصلاة لا تحتاج ترقية مخطط: صيغتها رقم داخل الجدول (`prayer.format`).
+  - **v6:** إضافة جداول الموسوعة الأربعة وفهارسها، وإعادة بناء `favorites` بـ `TableMigration`، فتُنقل صفوفها كما هي ويقبل قيدها `fiqh_issue`. الخطوة قابلة للتكرار. تختبر `schema_test.dart`:
+    - الترقية من قاعدة v5 حقيقية، مع بقاء المفضلة وروابط الآيات؛
+    - الترقية المكررة بعد الرجوع إلى v5.
   - **v5:** إضافة `ayah_hadith_links` وفهرسها فقط، بخطوة قابلة للتكرار. تختبر `schema_test.dart` الترقية من قاعدة v4 حقيقية مع بقاء أقوال النقاد، والترقية المكررة، وقيد SQLite بإدخال SQL مباشر.
   - **v2 (المرحلة 3):** إضافة فقط؛ جداول v1 (المسبحة و`user_settings`) لا تُمس. قاعدة من إصدار أحدث تُفتح وتبقى بياناتها كما هي (لا ترقية عكسية تحذف شيئًا).
   - **قاعدة إلزامية لكل ترحيل:** Drift يعيد كتابة `user_version` إلى `schemaVersion` الحالي عند فتح قاعدة بإصدار مختلف. فبعد تثبيت نسخة أقدم ثم العودة إلى الأحدث تُعاد خطوات الترقية على مخطط موجود. لذلك كل خطوة يجب أن تكون قابلة للتكرار: الجداول بـ `IF NOT EXISTS` (يفعله `createTable`)، والفهارس بـ `CREATE INDEX IF NOT EXISTS`، وإضافة عمود بعد التحقق من وجوده. يختبر ذلك «ترقية مكررة بعد الرجوع إلى v1» في `schema_test.dart`.
