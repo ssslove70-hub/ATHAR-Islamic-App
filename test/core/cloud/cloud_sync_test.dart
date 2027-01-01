@@ -109,6 +109,7 @@ void main() {
         SyncEntity.hadithRelations: db.hadithRelations,
         SyncEntity.criticStatements: db.criticStatements,
         SyncEntity.narratorLinks: db.narratorLinks,
+        SyncEntity.ayahHadithLinks: db.ayahHadithLinks,
         SyncEntity.scholarlyRevisions: db.scholarlyRevisions,
       };
       expect(tables.keys.toSet(), SyncEntity.all.toSet());

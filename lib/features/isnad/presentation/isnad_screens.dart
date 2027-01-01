@@ -12,6 +12,7 @@ import '../../../core/widgets/athar_empty_state.dart';
 import '../../../core/widgets/athar_page.dart';
 import '../../../core/widgets/athar_scholarly_text.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../library/presentation/library_links.dart';
 import '../data/isnad_repository.dart';
 import '../domain/isnad_chain.dart';
 import '../domain/isnad_graph.dart';
@@ -178,6 +179,16 @@ class HadithScreen extends ConsumerWidget {
       child: AtharPage(
         title: v.value?.hadith.title ?? l10n.isnadTitle,
         actions: [
+          IconButton(
+            key: const Key('hadith-library'),
+            tooltip: l10n.libHadithLinks,
+            icon: const Icon(Icons.local_library_outlined),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => HadithLibraryScreen(hadithId: hadithId),
+              ),
+            ),
+          ),
           if (v.value?.isMine ?? false) ...[
             IconButton(
               tooltip: l10n.isnadAddIsnad,

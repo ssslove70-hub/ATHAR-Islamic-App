@@ -40,11 +40,11 @@ void main() {
     tearDown(() => db.close());
 
     // v2 (المرحلة 3) أضاف جداول بيانات المستخدم دون تغيير جداول v1.
-    test('schemaVersion is 4', () {
-      expect(db.schemaVersion, 4);
+    test('schemaVersion is 5', () {
+      expect(db.schemaVersion, 5);
     });
 
-    test('creates exactly the v1, v2 user-data, v3 isnad and v4 tables and indexes', () async {
+    test('creates exactly the v1, v2 user-data, v3 isnad, v4 and v5 tables and indexes', () async {
       final rows = await db
           .customSelect(
             'SELECT type, name FROM sqlite_master '
@@ -53,6 +53,7 @@ void main() {
           .get();
       final objects = rows.map((r) => '${r.read<String>('type')}:${r.read<String>('name')}').toList();
       expect(objects, [
+        'index:ayah_hadith_links_ayah',
         'index:bookmarks_owner_ref',
         'index:critic_statements_target',
         'index:favorites_owner_ref',
@@ -70,6 +71,7 @@ void main() {
         'index:sync_outbox_due',
         'index:tasbeeh_sessions_single_active',
         'index:user_plans_owner',
+        'table:ayah_hadith_links',
         'table:bookmarks',
         'table:critic_statements',
         'table:favorites',

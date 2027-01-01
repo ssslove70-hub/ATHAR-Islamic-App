@@ -98,3 +98,19 @@ jobs:
 
       - name: RLS and approval tests
         run: supabase/tests/run_local.sh
+
+  # وسيط المكتبات (Edge Function): اختبارات Deno دون شبكة ولا أسرار.
+  relay:
+    name: library-relay (Deno)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Deno tests and type check
+        run: |
+          npx --yes deno@2.9.10 test --no-remote supabase/functions/library-relay/relay_test.ts
+          npx --yes deno@2.9.10 check --no-remote supabase/functions/library-relay/index.ts

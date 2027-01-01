@@ -1,7 +1,9 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/router/app_routes.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../core/widgets/athar_card.dart';
 import '../../../core/widgets/athar_page.dart';
@@ -180,6 +182,20 @@ class _ResearchSearchScreenState extends ConsumerState<ResearchSearchScreen> {
               },
             ),
           ],
+          const SizedBox(height: AtharSpacing.lg),
+          // المكتبة المركزية: بحث موحد وسجل المكتبات (في آخر الصفحة).
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: FilledButton.tonalIcon(
+              key: const Key('research-open-library'),
+              onPressed: () => context.push(
+                hasQuery ? AppRoutes.librarySearch(query.trim()) : AppRoutes.library,
+              ),
+              icon: const Icon(Icons.local_library_outlined, size: AtharSizes.iconSm + 2),
+              label: Text(l10n.libTitle),
+              style: FilledButton.styleFrom(minimumSize: const Size(AtharSizes.minTouch, AtharSizes.minTouch)),
+            ),
+          ),
           const SizedBox(height: AtharSpacing.xl),
         ],
       ),

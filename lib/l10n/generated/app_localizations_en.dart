@@ -1952,4 +1952,277 @@ class AppLocalizationsEn extends AppLocalizations {
   String isnadImportFailed(String error) {
     return 'Nothing was saved: $error';
   }
+
+  @override
+  String get libTitle => 'Central library';
+
+  @override
+  String get libIntro =>
+      'One search across the sources of the Islamic sciences. Each source\'s results stay separate, with its state and citation; no text is merged with another.';
+
+  @override
+  String get libQuery => 'Search phrase';
+
+  @override
+  String get libSearch => 'Search';
+
+  @override
+  String get libFilters => 'Filters';
+
+  @override
+  String get libFilterScience => 'Science';
+
+  @override
+  String get libFilterSourceType => 'Source type';
+
+  @override
+  String get libFilterMaterial => 'Material type';
+
+  @override
+  String get libFilterDocumentation => 'Documentation level';
+
+  @override
+  String get libFilterBook => 'Book';
+
+  @override
+  String get libFilterAuthor => 'Author';
+
+  @override
+  String get libFilterEdition => 'Edition';
+
+  @override
+  String get libFilterDeath => 'Died by year (AH)';
+
+  @override
+  String get libSeparateNote =>
+      'Results are separated by source. External libraries open in the browser; nothing is copied from them.';
+
+  @override
+  String get libFilteredOut => 'No result matches the filters.';
+
+  @override
+  String get libOpenSearch => 'Open the site\'s search';
+
+  @override
+  String get libOpenSite => 'Open the official site';
+
+  @override
+  String get libCopyPhrase => 'Copy the phrase';
+
+  @override
+  String get libOpenInApp => 'Open in the app';
+
+  @override
+  String get libSelectForCompare => 'Select to compare';
+
+  @override
+  String libCompare(int count) {
+    return 'Compare $count texts';
+  }
+
+  @override
+  String get libComparison => 'Comparison';
+
+  @override
+  String get libComparisonNote =>
+      'Each text as its source gives it. The comparison only shows them; nothing is ranked automatically.';
+
+  @override
+  String get libBook => 'Book';
+
+  @override
+  String get libAuthor => 'Author';
+
+  @override
+  String get libEdition => 'Edition';
+
+  @override
+  String get libVolume => 'Volume';
+
+  @override
+  String get libPage => 'Page';
+
+  @override
+  String get libPosition => 'Position';
+
+  @override
+  String get libSourceLink => 'Source link';
+
+  @override
+  String get libNotStated => 'Not given by the source';
+
+  @override
+  String get libRegistry => 'Library registry';
+
+  @override
+  String get libRegistryIntro =>
+      'Every source with its documented integration state and the date it was last checked. Connected means a real search has passed.';
+
+  @override
+  String libEntries(int count) {
+    return '$count entries';
+  }
+
+  @override
+  String get libLastVerified => 'Last checked';
+
+  @override
+  String get libHeldBy => 'Held by:';
+
+  @override
+  String get libCatHadith => 'Hadith and Sunnah';
+
+  @override
+  String get libCatQuran => 'Quran and tafsir';
+
+  @override
+  String get libCatFiqh => 'Fiqh and its principles';
+
+  @override
+  String get libCatAqidah => 'Creed and sects';
+
+  @override
+  String get libCatRijal => 'Narrators and biographies';
+
+  @override
+  String get libCatLugha => 'Arabic language';
+
+  @override
+  String get libCatTarikh => 'History and sira';
+
+  @override
+  String get libCatManuscripts => 'Manuscripts';
+
+  @override
+  String get libCatGeneral => 'General libraries';
+
+  @override
+  String get libStatusConnected => 'Connected';
+
+  @override
+  String get libStatusNeedsKey => 'Documented API, awaiting a key';
+
+  @override
+  String get libStatusMcp => 'Documented MCP';
+
+  @override
+  String get libStatusExternal => 'External search link';
+
+  @override
+  String get libStatusCatalog => 'Catalog only';
+
+  @override
+  String get libStatusRights => 'Needs rights approval';
+
+  @override
+  String get libStatusStudy => 'Under study';
+
+  @override
+  String get libStateOk => 'Results';
+
+  @override
+  String get libStateEmpty => 'No results';
+
+  @override
+  String get libStateOffline => 'Offline';
+
+  @override
+  String get libStateFailed => 'Search failed';
+
+  @override
+  String get libStateTimedOut => 'Timed out';
+
+  @override
+  String get libStateNeedsKey => 'Awaiting the server key';
+
+  @override
+  String get libStateNeedsAccount => 'Sign in first';
+
+  @override
+  String get libStateExternal => 'External link';
+
+  @override
+  String get libStateRights => 'Awaiting permission';
+
+  @override
+  String get libStateNotLinked => 'Address not verified';
+
+  @override
+  String get libProvTransmitted => 'Transmitted';
+
+  @override
+  String get libProvUser => 'User-documented';
+
+  @override
+  String get libProvAutomated => 'Automated';
+
+  @override
+  String get libDocVerified => 'Verified text';
+
+  @override
+  String get libDocApproved => 'Approved';
+
+  @override
+  String get libDocDraft => 'Draft';
+
+  @override
+  String get libDocProvider => 'Provider text';
+
+  @override
+  String get libMatAyah => 'Ayah';
+
+  @override
+  String get libMatHadith => 'Hadith';
+
+  @override
+  String get libMatNarrator => 'Narrator';
+
+  @override
+  String get libMatCritic => 'Critic\'s statement';
+
+  @override
+  String get libMatBook => 'Book';
+
+  @override
+  String get libMatOther => 'Other';
+
+  @override
+  String get libProvBundled => 'Bundled';
+
+  @override
+  String get libProvLocal => 'Local';
+
+  @override
+  String get libProvApi => 'API';
+
+  @override
+  String get libProvWebsite => 'Website';
+
+  @override
+  String get libProvCatalog => 'Catalog';
+
+  @override
+  String get libHadithLinks => 'Hadith in the library';
+
+  @override
+  String get libSearchLibraries => 'Search the libraries';
+
+  @override
+  String get libRoutes => 'Routes and their sources';
+
+  @override
+  String get libNarratorsAndCritics => 'Narrators and critics\' statements';
+
+  @override
+  String get libHadithWorks => 'Takhrij, ilal, commentaries and terminology';
+
+  @override
+  String get libNoneDocumented => 'Nothing documented yet.';
+
+  @override
+  String get libAyahLinks => 'This ayah in the library';
+
+  @override
+  String get libAyahLinksNote =>
+      'Hadiths a source links to this ayah, and tafsir, asbab al-nuzul and qiraat libraries. No tafsir text is shown until a licensed one exists.';
 }

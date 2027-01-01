@@ -159,6 +159,15 @@ class IsnadImporter {
         );
         await mark(SyncEntity.narratorLinks, r.id);
       }
+      for (final m in b.ayahHadithLinks) {
+        final r = await repo.addAyahHadithLink(
+          ayahKey: m['ayah']! as String,
+          hadithId: id('hadith', m['hadith']),
+          note: opt(m, 'note'),
+          citation: cite(m['citation']),
+        );
+        await mark(SyncEntity.ayahHadithLinks, r.id);
+      }
       return ImportResult(report.counts);
     });
   }

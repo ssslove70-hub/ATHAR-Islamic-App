@@ -23,6 +23,7 @@ abstract final class SyncEntity {
   static const hadithRelations = 'hadith_relations';
   static const criticStatements = 'critic_statements';
   static const narratorLinks = 'narrator_links';
+  static const ayahHadithLinks = 'ayah_hadith_links';
   static const scholarlyRevisions = 'scholarly_revisions';
 
   static const userData = [
@@ -41,6 +42,7 @@ abstract final class SyncEntity {
     hadithRelations,
     criticStatements,
     narratorLinks,
+    ayahHadithLinks,
     scholarlyRevisions,
   ];
   static const all = [...userData, ...scholarly];

@@ -3,6 +3,7 @@ import 'package:drift/drift.dart';
 import '../../../core/data/ids.dart';
 import '../../../core/data/user_data.dart';
 import '../../../core/database/athar_database.dart';
+import '../../quran/domain/ayah_counts.dart';
 import '../domain/arabic_normalize.dart';
 import '../domain/isnad_chain.dart';
 import '../domain/isnad_graph.dart';
@@ -663,6 +664,64 @@ class IsnadRepository extends UserDataRepository {
       sourceId: citation.sourceId,
     );
   });
+
+  /// حديث متعلق بآية بنص مصدر (تفسير أو تخريج)، بعزو.
+  Future<AyahHadithLink> addAyahHadithLink({
+    required String ayahKey,
+    required String hadithId,
+    required Citation citation,
+    String? note,
+  }) => db.transaction(() async {
+    if (!isValidAyahKey(ayahKey)) {
+      throw ArgumentError.value(ayahKey, 'ayahKey', 'no such surah:ayah');
+    }
+    await _requireVisible(db.hadiths, hadithId, 'hadith');
+    await _requireVisible(db.scholarlySources, citation.sourceId, 'source');
+    final t = stamp();
+    final id = newUuidV4();
+    final row = await db
+        .into(db.ayahHadithLinks)
+        .insertReturning(
+          AyahHadithLinksCompanion.insert(
+            id: id,
+            ownerId: ownerId,
+            createdAt: t,
+            updatedAt: t,
+            ayahKey: ayahKey,
+            hadithId: hadithId,
+            note: Value(_opt(note)),
+            sourceId: citation.sourceId,
+            volume: Value(citation.volume),
+            page: Value(citation.page),
+          ),
+        );
+    return _created(
+      SyncEntity.ayahHadithLinks,
+      id,
+      row,
+      sourceId: citation.sourceId,
+    );
+  });
+
+  /// الأحاديث المربوطة بآية بعزو، مع الربط نفسه (مصدره وموضعه وحالته).
+  Future<List<({AyahHadithLink link, Hadith hadith})>> hadithsOfAyah(
+    String ayahKey,
+  ) async {
+    final links =
+        await (db.select(db.ayahHadithLinks)
+              ..where(
+                (l) =>
+                    l.ayahKey.equals(ayahKey) &
+                    l.deletedAt.isNull() &
+                    (l.ownerId.equals(ownerId) | l.status.equals('approved')),
+              )
+              ..orderBy([(l) => OrderingTerm.asc(l.createdAt)]))
+            .get();
+    return [
+      for (final l in links)
+        if (await hadith(l.hadithId) case final h?) (link: l, hadith: h),
+    ];
+  }
 
   /// أقوال النقاد في راوٍ، بالأحدث أولًا.
   Future<List<CriticStatement>> criticStatementsOf(String narratorId) =>

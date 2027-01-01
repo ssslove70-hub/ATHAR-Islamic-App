@@ -12,6 +12,8 @@
 
 import 'dart:convert';
 
+import '../../quran/domain/ayah_counts.dart';
+
 const importFormat = 'athar.isnad.import';
 const importVersion = 1;
 
@@ -58,6 +60,7 @@ class ImportBundle {
   final relations = <Map<String, Object?>>[];
   final criticStatements = <Map<String, Object?>>[];
   final narratorLinks = <Map<String, Object?>>[];
+  final ayahHadithLinks = <Map<String, Object?>>[];
 
   int get total =>
       sources.length +
@@ -67,7 +70,8 @@ class ImportBundle {
       madars.length +
       relations.length +
       criticStatements.length +
-      narratorLinks.length;
+      narratorLinks.length +
+      ayahHadithLinks.length;
 }
 
 class ImportReport {
@@ -92,6 +96,7 @@ class ImportReport {
     'relations': bundle.relations.length,
     'criticStatements': bundle.criticStatements.length,
     'narratorLinks': bundle.narratorLinks.length,
+    'ayahHadithLinks': bundle.ayahHadithLinks.length,
   };
 
   String describe() {
@@ -146,6 +151,7 @@ ImportReport checkImport(String text) {
     'relations',
     'criticStatements',
     'narratorLinks',
+    'ayahHadithLinks',
   };
   for (final k in root.keys) {
     if (!known.contains(k)) errors.add(ImportIssue(k, 'unknown section'));
@@ -465,6 +471,22 @@ ImportReport checkImport(String text) {
     str(m, 'note', at, max: 5000);
     citation(m, 'citation', at);
     bundle.narratorLinks.add(m);
+  }
+
+  final ayahLinks = section('ayahHadithLinks');
+  for (var i = 0; i < ayahLinks.length; i++) {
+    final at = 'ayahHadithLinks[$i]';
+    final m = ayahLinks[i];
+    final key = m['ayah'];
+    if (key is! String || !RegExp(r'^\d{1,3}:\d{1,3}$').hasMatch(key)) {
+      errors.add(ImportIssue('$at.ayah', 'an ayah is given as "surah:ayah"'));
+    } else if (!isValidAyahKey(key)) {
+      errors.add(ImportIssue('$at.ayah', 'no such ayah "$key"'));
+    }
+    useRef('hadith', m, 'hadith', at);
+    str(m, 'note', at, max: 5000);
+    citation(m, 'citation', at);
+    bundle.ayahHadithLinks.add(m);
   }
 
   for (final (kind, ref, path) in pending) {

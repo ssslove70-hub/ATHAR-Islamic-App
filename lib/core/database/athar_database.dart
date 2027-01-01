@@ -37,13 +37,14 @@ part 'athar_database.g.dart';
     ScholarlyRevisions,
     CriticStatements,
     NarratorLinks,
+    AyahHadithLinks,
   ],
 )
 class AtharDatabase extends _$AtharDatabase {
   AtharDatabase(super.executor);
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -107,6 +108,10 @@ class AtharDatabase extends _$AtharDatabase {
         await m.createTable(narratorLinks);
         await m.createIndex(criticStatementsTarget);
         await m.createIndex(narratorLinksPair);
+      }
+      if (from < 5) {
+        await m.createTable(ayahHadithLinks);
+        await m.createIndex(ayahHadithLinksAyah);
       }
     },
     beforeOpen: (details) async {
