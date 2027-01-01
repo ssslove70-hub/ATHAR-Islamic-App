@@ -186,7 +186,7 @@ flutter test integration_test   # يتطلب جهازًا أو محاكيًا
   - نسختا الملاحظة.
   - سجل أعاده الخادم حيًا (علامة أو موضع) وعند الجهاز سجل حي آخر بالمرجع نفسه: يعود حيًا ويُحذف المكرر منطقيًا مع تسجيل حذفه.
   - الدفع بالترتيب، ودون شبكة، والإعادة بمهلة متزايدة، والرفض، وتأجيل تغييرات الصف الفاشل، والدفع لصاحب البيانات فقط.
-- RLS وحماية الاعتماد وشجرة الأسانيد: `supabase/tests/run_local.sh`، وهو 150 تأكيدًا على PostgreSQL محلي مؤقت. يعمل في CI (مهمة `rls` في `.github/workflows/ci.yml`) ويدويًا.
+- RLS وحماية الاعتماد وشجرة الأسانيد: `supabase/tests/run_local.sh`، وهو 164 تأكيدًا على PostgreSQL محلي مؤقت. يعمل في CI (مهمة `rls` في `.github/workflows/ci.yml`) ويدويًا.
   - دور `service_role` في المحاكاة يتجاوز RLS كما في Supabase. تثبت الاختبارات أنه لا ينتحل هوية المعتمد، ولا يصل إلى المسار الموثوق، ولا يزوّر سجله.
   - اختبار تزامن حقيقي بـ `dblink`: معاملتان تمنحان `tech_admin` ودورًا شرعيًا للمستخدم نفسه، والثانية تُرفض بقيد الفصل.
   - يغطي عزل بيانات المستخدم، و`anon`، والملف الشخصي.
@@ -223,6 +223,19 @@ flutter test integration_test   # يتطلب جهازًا أو محاكيًا
   - يختبر كذلك أن كل عمود محلي موجود في مخطط الخادم، بقراءة ملفات الترحيل نفسها.
 - `test/widget/account_screen_test.dart`: شاشة الحساب محليًا ومع الإعداد، بالعربية والإنجليزية في الوضع الداكن.
 - **حد هذه الاختبارات:** الخادم محاكى. الاتصال بمشروع Supabase حقيقي يُتحقق منه بخطوات docs/SUPABASE_SETUP.md §6 بعد إنشاء المشروع.
+
+## 5هـ. المكتبة المركزية
+
+- الموصلات والمحرك والسجل والمرشحات: `test/features/library/`.
+- الواجهات: `test/widget/library_screens_test.dart`.
+- الوسيط الخادمي: `supabase/functions/library-relay/relay_test.ts`. التشغيل:
+
+```bash
+deno test --no-remote supabase/functions/library-relay/relay_test.ts
+```
+
+- أعداد آيات السور مقابل بيانات Tanzil: `test/features/quran/ayah_counts_test.dart`.
+- التفاصيل: docs/LIBRARY_INTEGRATIONS.md §6.
 
 ## 6. اختبارات Golden
 الإعداد في `test/goldens/flutter_test_config.dart`، ويسري على هذا المجلد فقط:

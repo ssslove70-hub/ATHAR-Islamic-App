@@ -228,11 +228,20 @@ RLS لا يُطبَّق على ما يتجاوزه (service_role ومالك ال
   - الحارس يسجل الآن مصدر كل سجل له مصدر عند القرار.
 - التفاصيل في docs/SYNC.md، وخطوات الإعداد في docs/SUPABASE_SETUP.md.
 
+### 4.4 ربط الآية بالحديث (`20270102000000_ayah_hadith_links.sql`، المخطط v5)
+
+- `ayah_hadith_links`: آية وحديث ربطهما مصدر (تفسير أو تخريج)، و`source_id` إلزامي مع الجزء والصفحة.
+- `ayah_key` يُتحقق منه بالطريقة نفسها في كل طبقة:
+  - Dart (`isValidAyahKey`) والخادم (`public.is_valid_ayah_key`) يتحققان من الصيغة، ومن أن الآية ضمن عدد آيات سورتها في بيانات Tanzil (`lib/features/quran/domain/ayah_counts.dart`، ويطابقها اختبار مع الملف).
+  - SQLite يتحقق من الصيغة (1–3 أرقام على كل جانب، بلا صفر في أولها)، ومن المدى: السورة 1–114، والآية 1–286.
+- الحارس وRLS والسجل والسحب كبقية الجداول العلمية.
+
 ## 5. الترحيل (Migrations)
 - محليًا: `schemaVersion` في Drift مع `MigrationStrategy` واختبار لكل ترقية.
   - لقطة المخطط v1 في `drift_schemas/athar_database/drift_schema_v1.json`، ومساعداتها المولّدة في `test/generated_migrations/`. يختبر `test/core/database/schema_test.dart` أن آخر لقطة تساوي `schemaVersion`، وأن القاعدة الجديدة تطابق اللقطة، وأن بيانات v1 تبقى عند فتحها بالكود الحالي.
   - عند أي رفع للإصدار: `dart run drift_dev schema dump lib/core/database/athar_database.dart drift_schemas/athar_database/` ثم `dart run drift_dev schema generate --data-classes --companions drift_schemas/athar_database/ test/generated_migrations/`، ثم اختبار ترقية لكل إصدار سابق.
   - إعدادات الصلاة لا تحتاج ترقية مخطط: صيغتها رقم داخل الجدول (`prayer.format`).
+  - **v5:** إضافة `ayah_hadith_links` وفهرسها فقط، بخطوة قابلة للتكرار. تختبر `schema_test.dart` الترقية من قاعدة v4 حقيقية مع بقاء أقوال النقاد، والترقية المكررة، وقيد SQLite بإدخال SQL مباشر.
   - **v2 (المرحلة 3):** إضافة فقط؛ جداول v1 (المسبحة و`user_settings`) لا تُمس. قاعدة من إصدار أحدث تُفتح وتبقى بياناتها كما هي (لا ترقية عكسية تحذف شيئًا).
   - **قاعدة إلزامية لكل ترحيل:** Drift يعيد كتابة `user_version` إلى `schemaVersion` الحالي عند فتح قاعدة بإصدار مختلف. فبعد تثبيت نسخة أقدم ثم العودة إلى الأحدث تُعاد خطوات الترقية على مخطط موجود. لذلك كل خطوة يجب أن تكون قابلة للتكرار: الجداول بـ `IF NOT EXISTS` (يفعله `createTable`)، والفهارس بـ `CREATE INDEX IF NOT EXISTS`، وإضافة عمود بعد التحقق من وجوده. يختبر ذلك «ترقية مكررة بعد الرجوع إلى v1» في `schema_test.dart`.
 - سحابيًا: ملفات `supabase/migrations/<timestamp>_<name>.sql` تُراجع في PR.
