@@ -77,3 +77,23 @@ jobs:
           path: test/goldens/failures/
           retention-days: 7
           if-no-files-found: ignore
+
+  # RLS وحماية الاعتماد الشرعي على PostgreSQL مؤقت في المشغّل نفسه؛
+  # لا اتصال بمشروع Supabase ولا أسرار.
+  rls:
+    name: Supabase RLS + approval guard (PostgreSQL)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: PostgreSQL version
+        run: |
+          ls /usr/lib/postgresql/
+          psql --version
+
+      - name: RLS and approval tests
+        run: supabase/tests/run_local.sh

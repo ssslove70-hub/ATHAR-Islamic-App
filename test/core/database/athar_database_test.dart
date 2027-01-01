@@ -33,17 +33,18 @@ Future<TasbeehSession?> _active(AtharDatabase db) =>
         .getSingleOrNull();
 
 void main() {
-  group('AtharDatabase schema v1', () {
+  group('AtharDatabase schema', () {
     late AtharDatabase db;
 
     setUp(() => db = AtharDatabase(NativeDatabase.memory()));
     tearDown(() => db.close());
 
-    test('schemaVersion is 1', () {
-      expect(db.schemaVersion, 1);
+    // v2 (المرحلة 3) أضاف جداول بيانات المستخدم دون تغيير جداول v1.
+    test('schemaVersion is 2', () {
+      expect(db.schemaVersion, 2);
     });
 
-    test('creates exactly the tasbeeh tables, settings table and active index', () async {
+    test('creates exactly the v1 tables plus the v2 user-data tables and indexes', () async {
       final rows = await db
           .customSelect(
             'SELECT type, name FROM sqlite_master '
@@ -52,9 +53,21 @@ void main() {
           .get();
       final objects = rows.map((r) => '${r.read<String>('type')}:${r.read<String>('name')}').toList();
       expect(objects, [
+        'index:bookmarks_owner_ref',
+        'index:favorites_owner_ref',
+        'index:notes_owner_ref',
+        'index:reading_positions_owner_scope',
+        'index:sync_outbox_due',
         'index:tasbeeh_sessions_single_active',
+        'index:user_plans_owner',
+        'table:bookmarks',
+        'table:favorites',
+        'table:notes',
+        'table:reading_positions',
+        'table:sync_outbox',
         'table:tasbeeh_day_counts',
         'table:tasbeeh_sessions',
+        'table:user_plans',
         'table:user_settings',
       ]);
     });
