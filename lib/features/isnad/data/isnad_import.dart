@@ -39,6 +39,8 @@ class IsnadImporter {
         'narrator': {},
         'hadith': {},
         'isnad': {},
+        'fiqhIssue': {},
+        'fiqhPosition': {},
       };
       String id(String kind, Object? ref) {
         final r = ref! as String;
@@ -167,6 +169,51 @@ class IsnadImporter {
           citation: cite(m['citation']),
         );
         await mark(SyncEntity.ayahHadithLinks, r.id);
+      }
+      final fiqh = repo is FiqhRepository
+          ? repo as FiqhRepository
+          : FiqhRepository(repo.db, repo.ownerId, clock: repo.now);
+      for (final m in b.fiqhIssues) {
+        final r = await fiqh.addIssue(
+          title: m['title']! as String,
+          chapter: m['chapter']! as String,
+          description: opt(m, 'description'),
+          topic: opt(m, 'topic'),
+          classification: opt(m, 'classification'),
+          keywords: opt(m, 'keywords'),
+        );
+        ids['fiqhIssue']![m['ref']! as String] = r.id;
+        await mark(SyncEntity.fiqhIssues, r.id);
+      }
+      for (final m in b.fiqhPositions) {
+        final r = await fiqh.addPosition(
+          issueId: id('fiqhIssue', m['issue']),
+          school: opt(m, 'school'),
+          scholar: opt(m, 'scholar'),
+          position: m['position']! as String,
+          quotedText: m['quotedText']! as String,
+          internalNote: opt(m, 'internalNote'),
+          citation: cite(m['citation']),
+        );
+        ids['fiqhPosition']![m['ref']! as String] = r.id;
+        await mark(SyncEntity.fiqhPositions, r.id);
+      }
+      for (final m in b.fiqhEvidences) {
+        final r = await fiqh.addEvidence(
+          issueId: id('fiqhIssue', m['issue']),
+          positionId: m['position'] == null
+              ? null
+              : id('fiqhPosition', m['position']),
+          kind: m['kind']! as String,
+          ayahKey: m['ayah'] as String?,
+          hadithId: m['hadith'] == null ? null : id('hadith', m['hadith']),
+          text: m['text']! as String,
+          istidlal: opt(m, 'istidlal'),
+          notes: opt(m, 'notes'),
+          citation: cite(m['citation']),
+          takhrij: m['takhrij'] == null ? null : cite(m['takhrij']),
+        );
+        await mark(SyncEntity.fiqhEvidences, r.id);
       }
       return ImportResult(report.counts);
     });

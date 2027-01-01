@@ -107,6 +107,9 @@ void main() {
         'criticStatements': 1,
         'narratorLinks': 1,
         'ayahHadithLinks': 0,
+        'fiqhIssues': 0,
+        'fiqhPositions': 0,
+        'fiqhEvidences': 0,
       });
       // الاسمان المتطابقان تنبيه للمراجع، والحلقة غير المربوطة تبقى كما كُتبت.
       expect(
