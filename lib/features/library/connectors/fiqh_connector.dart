@@ -1,4 +1,5 @@
 import '../../../core/router/app_routes.dart';
+import '../../../core/database/athar_database.dart';
 import '../../isnad/data/isnad_repository.dart';
 import '../domain/library_search.dart';
 import 'library_connector.dart';
@@ -24,7 +25,7 @@ class FiqhConnector implements LibraryConnector {
     if (q.isEmpty) return ConnectorOutcome(sourceId, SourceState.empty);
     final repo = await _repo();
     final hits = <LibraryHit>[];
-    for (final i in (await repo.issues(query: q)).take(limit)) {
+    for (final i in await repo.issues(query: q, limit: limit)) {
       hits.add(
         LibraryHit(
           sourceId: sourceId,
@@ -37,8 +38,12 @@ class FiqhConnector implements LibraryConnector {
         ),
       );
     }
-    for (final p in (await repo.searchPositions(q)).take(limit)) {
-      final src = await repo.source(p.sourceId);
+    // مصدر واحد تشترك فيه أقوال كثيرة يُقرأ مرة واحدة.
+    final sources = <String, ScholarlySource?>{};
+    for (final p in await repo.searchPositions(q, limit: limit)) {
+      final src = sources.containsKey(p.sourceId)
+          ? sources[p.sourceId]
+          : sources[p.sourceId] = await repo.source(p.sourceId);
       final at = [?p.volume, ?p.page].join('/');
       hits.add(
         LibraryHit(
