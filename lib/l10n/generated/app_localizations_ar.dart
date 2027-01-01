@@ -2448,4 +2448,117 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get fiqhCitingIssues => 'مسائل فقهية يُستدل فيها بهذا';
+
+  @override
+  String get reviewTitle => 'قائمة المراجعة';
+
+  @override
+  String get reviewEntry => 'قائمة المراجعة';
+
+  @override
+  String get reviewEntrySubtitle => 'ما أُرسل للمراجعة من المحتوى العلمي';
+
+  @override
+  String get reviewNoCloud => 'المراجعة تحتاج حسابًا سحابيًا مسجلًا.';
+
+  @override
+  String get reviewNoRole =>
+      'ليس لحسابك دور مراجعة أو اعتماد. تُمنح الأدوار على الخادم فقط.';
+
+  @override
+  String get reviewEmpty => 'لا شيء في المراجعة الآن.';
+
+  @override
+  String get reviewLoadFailed =>
+      'تعذر تحميل قائمة المراجعة. تحقق من الاتصال ثم أعد المحاولة.';
+
+  @override
+  String get reviewReviewerNotice =>
+      'دورك مراجع: تطّلع على ما في المراجعة، والقرار للمعتمد الشرعي.';
+
+  @override
+  String get reviewServerNotice =>
+      'القرار يحكم فيه الخادم ويسجله. لا تعتمد ما ليس له مصدر موثق، ولا تعتمد ما كتبته بنفسك.';
+
+  @override
+  String get reviewApprove => 'اعتماد';
+
+  @override
+  String get reviewReject => 'رد';
+
+  @override
+  String get reviewCancel => 'إلغاء';
+
+  @override
+  String get reviewRefresh => 'تحديث';
+
+  @override
+  String get reviewConfirmApprove =>
+      'اعتماد هذا السجل؟ سيظهر لكل القراء بعد المزامنة.';
+
+  @override
+  String get reviewConfirmReject => 'رد هذا السجل إلى كاتبه؟';
+
+  @override
+  String get reviewDone => 'سُجّل القرار.';
+
+  @override
+  String get reviewOffline => 'لا اتصال. لم يُسجَّل القرار.';
+
+  @override
+  String reviewRefused(String reason) {
+    return 'رفض الخادم القرار: $reason';
+  }
+
+  @override
+  String reviewEntity(String entity) {
+    String _temp0 = intl.Intl.selectLogic(entity, {
+      'scholarly_sources': 'مصدر',
+      'narrators': 'راوٍ',
+      'hadiths': 'حديث',
+      'isnads': 'طريق',
+      'madars': 'مدار',
+      'hadith_relations': 'علاقة بين حديثين',
+      'critic_statements': 'قول ناقد',
+      'narrator_links': 'صلة شيخ بتلميذ',
+      'ayah_hadith_links': 'ربط آية بحديث',
+      'fiqh_issues': 'مسألة فقهية',
+      'fiqh_positions': 'قول فقهي',
+      'fiqh_evidences': 'دليل',
+      'fiqh_editorial_notes': 'تحرير علمي',
+      'other': '$entity',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get reviewTabQueue => 'في المراجعة';
+
+  @override
+  String get reviewTabLog => 'سجل القرارات';
+
+  @override
+  String get reviewLogEmpty => 'لا قيود في السجل بعد.';
+
+  @override
+  String get reviewLogMore => 'تحميل المزيد';
+
+  @override
+  String reviewAction(String action) {
+    String _temp0 = intl.Intl.selectLogic(action, {
+      'approve': 'اعتماد',
+      'reject': 'رد',
+      'withdraw': 'سحب اعتماد',
+      'create': 'إنشاء',
+      'update': 'تعديل',
+      'submit': 'إرسال للمراجعة',
+      'return_to_draft': 'إعادة إلى مسودة',
+      'delete': 'حذف',
+      'edit_chain': 'تعديل السلسلة',
+      'merge': 'دمج راويين',
+      'relink_after_merge': 'إعادة ربط بعد الدمج',
+      'other': '$action',
+    });
+    return '$_temp0';
+  }
 }

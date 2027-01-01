@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../features/account/presentation/account_screen.dart';
+import '../../features/review/presentation/review_screen.dart';
 import '../../features/adhkar/presentation/adhkar_screens.dart';
 import '../../features/assistant/presentation/assistant_screen.dart';
 import '../../features/clock/presentation/calendar_screen.dart';
@@ -263,6 +264,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       _route(AppRoutes.about, (_) => const AboutScreen()),
       _route(AppRoutes.privacy, (_) => const PrivacyScreen()),
       _route(AppRoutes.account, (_) => const AccountScreen()),
+      _route(AppRoutes.review, (_) => const ReviewScreen()),
     ],
   );
   ref.onDispose(router.dispose);

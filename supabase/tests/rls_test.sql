@@ -844,6 +844,34 @@ select pg_temp.as_user('00000000-0000-4000-8000-00000000000b');
 select pg_temp.expect_count($$select * from public.scholarly_withdrawn('2000-01-01')
   where entity = 'fiqh_positions' and id = '79100000-0000-4000-8000-000000000001'$$, 1, 'fiqh: a withdrawn position is reported to other devices');
 reset role;
+-- قائمة المراجعة في التطبيق: الاستعلام والقرار نفسيهما (review_gateway.dart).
+-- مراجع بلا اعتماد (e1 رُقّي إلى معتمد في قسم سابق).
+insert into auth.users values ('00000000-0000-4000-8000-0000000000e3');
+select private.admin_grant_role('00000000-0000-4000-8000-0000000000e3', 'sharia_reviewer', 'مراجع لاختبار قائمة المراجعة');
+select pg_temp.as_user('00000000-0000-4000-8000-0000000000e3');
+select pg_temp.expect_count($$select * from public.fiqh_positions
+  where status = 'in_review' and deleted_at is null and owner_id <> auth.uid()$$, 1,
+  'review queue: a reviewer sees what is in review');
+select pg_temp.expect_affected($$update public.fiqh_positions set status = 'approved'
+  where id = '79100000-0000-4000-8000-000000000001' and status = 'in_review'$$, 0,
+  'review queue: a reviewer cannot decide');
+reset role;
+select pg_temp.as_user('00000000-0000-4000-8000-00000000000a');
+select pg_temp.expect_count($$select * from public.fiqh_positions
+  where status = 'in_review' and deleted_at is null and owner_id <> auth.uid()$$, 0,
+  'review queue: an author without a role sees nothing of others in review');
+reset role;
+select pg_temp.as_user('00000000-0000-4000-8000-0000000000e2');
+select pg_temp.expect_affected($$update public.fiqh_evidences set status = 'rejected'
+  where id = '79200000-0000-4000-8000-000000000001' and status = 'in_review'$$, 1,
+  'review queue: an approver rejects what is in review');
+select pg_temp.expect_count($$select * from public.fiqh_revisions
+  where entity = 'fiqh_evidences' and row_id = '79200000-0000-4000-8000-000000000001' and action = 'reject'$$, 1,
+  'review queue: the rejection is logged');
+select pg_temp.expect_affected($$update public.fiqh_evidences set status = 'approved'
+  where id = '79200000-0000-4000-8000-000000000001' and status = 'in_review'$$, 0,
+  'review queue: a decided record is no longer in the queue');
+reset role;
 set role anon;
 select pg_temp.expect_denied($$select * from public.fiqh_issues$$, 'fiqh: anon cannot read issues');
 select pg_temp.expect_denied($$select * from public.fiqh_revisions$$, 'fiqh: anon cannot read revisions');

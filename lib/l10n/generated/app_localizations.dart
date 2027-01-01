@@ -4545,6 +4545,150 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'مسائل فقهية يُستدل فيها بهذا'**
   String get fiqhCitingIssues;
+
+  /// No description provided for @reviewTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'قائمة المراجعة'**
+  String get reviewTitle;
+
+  /// No description provided for @reviewEntry.
+  ///
+  /// In ar, this message translates to:
+  /// **'قائمة المراجعة'**
+  String get reviewEntry;
+
+  /// No description provided for @reviewEntrySubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما أُرسل للمراجعة من المحتوى العلمي'**
+  String get reviewEntrySubtitle;
+
+  /// No description provided for @reviewNoCloud.
+  ///
+  /// In ar, this message translates to:
+  /// **'المراجعة تحتاج حسابًا سحابيًا مسجلًا.'**
+  String get reviewNoCloud;
+
+  /// No description provided for @reviewNoRole.
+  ///
+  /// In ar, this message translates to:
+  /// **'ليس لحسابك دور مراجعة أو اعتماد. تُمنح الأدوار على الخادم فقط.'**
+  String get reviewNoRole;
+
+  /// No description provided for @reviewEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا شيء في المراجعة الآن.'**
+  String get reviewEmpty;
+
+  /// No description provided for @reviewLoadFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذر تحميل قائمة المراجعة. تحقق من الاتصال ثم أعد المحاولة.'**
+  String get reviewLoadFailed;
+
+  /// No description provided for @reviewReviewerNotice.
+  ///
+  /// In ar, this message translates to:
+  /// **'دورك مراجع: تطّلع على ما في المراجعة، والقرار للمعتمد الشرعي.'**
+  String get reviewReviewerNotice;
+
+  /// No description provided for @reviewServerNotice.
+  ///
+  /// In ar, this message translates to:
+  /// **'القرار يحكم فيه الخادم ويسجله. لا تعتمد ما ليس له مصدر موثق، ولا تعتمد ما كتبته بنفسك.'**
+  String get reviewServerNotice;
+
+  /// No description provided for @reviewApprove.
+  ///
+  /// In ar, this message translates to:
+  /// **'اعتماد'**
+  String get reviewApprove;
+
+  /// No description provided for @reviewReject.
+  ///
+  /// In ar, this message translates to:
+  /// **'رد'**
+  String get reviewReject;
+
+  /// No description provided for @reviewCancel.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء'**
+  String get reviewCancel;
+
+  /// No description provided for @reviewRefresh.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحديث'**
+  String get reviewRefresh;
+
+  /// No description provided for @reviewConfirmApprove.
+  ///
+  /// In ar, this message translates to:
+  /// **'اعتماد هذا السجل؟ سيظهر لكل القراء بعد المزامنة.'**
+  String get reviewConfirmApprove;
+
+  /// No description provided for @reviewConfirmReject.
+  ///
+  /// In ar, this message translates to:
+  /// **'رد هذا السجل إلى كاتبه؟'**
+  String get reviewConfirmReject;
+
+  /// No description provided for @reviewDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'سُجّل القرار.'**
+  String get reviewDone;
+
+  /// No description provided for @reviewOffline.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا اتصال. لم يُسجَّل القرار.'**
+  String get reviewOffline;
+
+  /// No description provided for @reviewRefused.
+  ///
+  /// In ar, this message translates to:
+  /// **'رفض الخادم القرار: {reason}'**
+  String reviewRefused(String reason);
+
+  /// No description provided for @reviewEntity.
+  ///
+  /// In ar, this message translates to:
+  /// **'{entity, select, scholarly_sources{مصدر} narrators{راوٍ} hadiths{حديث} isnads{طريق} madars{مدار} hadith_relations{علاقة بين حديثين} critic_statements{قول ناقد} narrator_links{صلة شيخ بتلميذ} ayah_hadith_links{ربط آية بحديث} fiqh_issues{مسألة فقهية} fiqh_positions{قول فقهي} fiqh_evidences{دليل} fiqh_editorial_notes{تحرير علمي} other{{entity}}}'**
+  String reviewEntity(String entity);
+
+  /// No description provided for @reviewTabQueue.
+  ///
+  /// In ar, this message translates to:
+  /// **'في المراجعة'**
+  String get reviewTabQueue;
+
+  /// No description provided for @reviewTabLog.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجل القرارات'**
+  String get reviewTabLog;
+
+  /// No description provided for @reviewLogEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا قيود في السجل بعد.'**
+  String get reviewLogEmpty;
+
+  /// No description provided for @reviewLogMore.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحميل المزيد'**
+  String get reviewLogMore;
+
+  /// No description provided for @reviewAction.
+  ///
+  /// In ar, this message translates to:
+  /// **'{action, select, approve{اعتماد} reject{رد} withdraw{سحب اعتماد} create{إنشاء} update{تعديل} submit{إرسال للمراجعة} return_to_draft{إعادة إلى مسودة} delete{حذف} edit_chain{تعديل السلسلة} merge{دمج راويين} relink_after_merge{إعادة ربط بعد الدمج} other{{action}}}'**
+  String reviewAction(String action);
 }
 
 class _AppLocalizationsDelegate
