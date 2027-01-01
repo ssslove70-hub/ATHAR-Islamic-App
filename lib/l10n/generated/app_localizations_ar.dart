@@ -2561,4 +2561,9 @@ class AppLocalizationsAr extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String isnadSelectRoute(int n) {
+    return 'تحديد الطريق $n للمقارنة';
+  }
 }

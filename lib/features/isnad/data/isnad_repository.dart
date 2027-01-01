@@ -58,14 +58,16 @@ class IsnadRepository extends UserDataRepository {
     String where,
     List<Object> args, {
     String order = 'updated_at DESC',
+    int? limit,
   }) async {
     final rows = await db
         .customSelect(
           'SELECT * FROM ${t.actualTableName} WHERE $_visible AND ($where) '
-          'ORDER BY $order',
+          'ORDER BY $order${limit == null ? '' : ' LIMIT ?'}',
           variables: [
             Variable.withString(ownerId),
             for (final a in args) Variable(a),
+            if (limit != null) Variable.withInt(limit),
           ],
           readsFrom: {t},
         )

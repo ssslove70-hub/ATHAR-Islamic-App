@@ -18,9 +18,15 @@ class FakeSupabase {
   final tables = <String, Map<String, Map<String, dynamic>>>{};
   final everApproved = <String>{};
 
+  /// أدوار المراجعة لكل مستخدم (`user_roles`)، كما يمنحها الخادم.
+  final roles = <String, Set<String>>{};
+
   /// جداول يرفضها «حارس» الخادم (لاختبار SyncRejected).
   final rejectTables = <String>{};
   bool confirmEmail = false;
+
+  /// يرد كل طلب PostgREST بخطأ خادم 500 (لاختبار حالة الإخفاق المؤقت).
+  bool failAll = false;
   int requests = 0;
   int _clock = 0;
   int _token = 0;
@@ -146,12 +152,27 @@ class FakeSupabase {
                   },
           ];
         }
+      } else if (failAll && path.startsWith('/rest/v1/')) {
+        status = 500;
+        out = {'message': 'server unavailable'};
+      } else if (path == '/rest/v1/user_roles') {
+        // RLS: يقرأ المستخدم أدواره وحده.
+        out = uid == null
+            ? const []
+            : [
+                for (final r in roles[uid] ?? const <String>{})
+                  {'user_id': uid, 'role': r},
+              ];
       } else if (path.startsWith('/rest/v1/')) {
         final table = path.substring('/rest/v1/'.length);
         final rows = tables.putIfAbsent(table, () => {});
         if (uid == null) {
           status = 401;
           out = {'code': '42501', 'message': 'permission denied'};
+        } else if (req.method == 'PATCH') {
+          final r = _decide(table, rows, uid, q, jsonDecode(body) as Map);
+          status = r.status;
+          out = r.out;
         } else if (req.method == 'POST') {
           final decoded = jsonDecode(body);
           final list = decoded is List ? decoded : [decoded];
@@ -181,15 +202,11 @@ class FakeSupabase {
         } else {
           final gt = q['server_updated_at']?.replaceFirst('gt.', '');
           final limit = int.parse(q['limit'] ?? '1000');
+          final offset = int.parse(q['offset'] ?? '0');
           final visible =
               rows.values
-                  .where(
-                    (r) =>
-                        r['owner_id'] == uid ||
-                        (SyncEntity.scholarly.contains(table) &&
-                            r['status'] == 'approved' &&
-                            r['deleted_at'] == null),
-                  )
+                  .where((r) => _visible(table, r, uid))
+                  .where((r) => _matches(r, q))
                   .where(
                     (r) =>
                         gt == null ||
@@ -204,7 +221,9 @@ class FakeSupabase {
                     b['server_updated_at'] as String,
                   ),
                 );
-          out = visible.take(limit).toList();
+          final order = q['order'];
+          if (order != null) visible.sort(_orderBy(order));
+          out = visible.skip(offset).take(limit).toList();
         }
       } else {
         status = 404;
@@ -219,6 +238,136 @@ class FakeSupabase {
     if (out != null) req.response.write(jsonEncode(out));
     await req.response.close();
   }
+
+  bool _reviewer(String uid) => (roles[uid] ?? const {}).any(
+    (r) => r == 'sharia_reviewer' || r == 'sharia_approver',
+  );
+
+  bool _approver(String uid) =>
+      (roles[uid] ?? const {}).contains('sharia_approver');
+
+  /// RLS القراءة كما في المخطط: صفوف المستخدم، والمعتمد، وما في المراجعة
+  /// للمراجع والمعتمد، وسجل المراجعات لصاحبه وللمراجع والمعتمد.
+  bool _visible(String table, Map<String, dynamic> r, String uid) {
+    if (r['owner_id'] == uid) return true;
+    if (table == SyncEntity.scholarlyRevisions) return _reviewer(uid);
+    if (!SyncEntity.scholarly.contains(table)) return false;
+    if (r['status'] == 'approved' && r['deleted_at'] == null) return true;
+    return _reviewer(uid) &&
+        const {'in_review', 'approved', 'rejected'}.contains(r['status']);
+  }
+
+  static const _notFilters = {
+    'select',
+    'order',
+    'limit',
+    'offset',
+    'on_conflict',
+    'columns',
+    'server_updated_at',
+  };
+
+  /// مرشحات PostgREST التي يستعملها التطبيق: eq وneq وis.null.
+  static bool _matches(Map<String, dynamic> r, Map<String, String> q) {
+    for (final e in q.entries) {
+      if (_notFilters.contains(e.key)) continue;
+      final v = r[e.key];
+      final f = e.value;
+      final ok = f == 'is.null'
+          ? v == null
+          : f.startsWith('eq.')
+          ? '$v' == f.substring(3)
+          : f.startsWith('neq.')
+          ? '$v' != f.substring(4)
+          : throw UnsupportedError('filter ${e.key}=$f');
+      if (!ok) return false;
+    }
+    return true;
+  }
+
+  static int Function(Map<String, dynamic>, Map<String, dynamic>) _orderBy(
+    String order,
+  ) {
+    final keys = [
+      for (final part in order.split(','))
+        (col: part.split('.')[0], desc: part.split('.').contains('desc')),
+    ];
+    return (a, b) {
+      for (final k in keys) {
+        final c = '${a[k.col] ?? ''}'.compareTo('${b[k.col] ?? ''}');
+        if (c != 0) return k.desc ? -c : c;
+      }
+      return 0;
+    };
+  }
+
+  /// تعديل الحالة بـ PATCH كما يحكم فيه `guard_scholarly()`: القرار للمعتمد
+  /// وحده، لغير ما كتبه، على ما في المراجعة، دون تغيير المحتوى، ويُسجَّل.
+  /// RLS تخفي الصف عمن لا يملك التعديل، فيُعاد صفر صفوف دون خطأ.
+  ({int status, Object? out}) _decide(
+    String table,
+    Map<String, Map<String, dynamic>> rows,
+    String uid,
+    Map<String, String> q,
+    Map body,
+  ) {
+    if (body.keys.any((k) => k != 'status')) {
+      return (
+        status: 400,
+        out: {
+          'code': '42501',
+          'message': 'a decision does not change the record',
+        },
+      );
+    }
+    final next = body['status'] as String;
+    final hit = rows.values
+        .where((r) => _matches(r, q))
+        .where(
+          (r) =>
+              r['owner_id'] == uid ||
+              (_approver(uid) &&
+                  const {'in_review', 'approved'}.contains(r['status'])),
+        );
+    final done = <Map<String, dynamic>>[];
+    for (final r in hit.toList()) {
+      final decision = next == 'approved' || next == 'rejected';
+      if (decision && (!_approver(uid) || r['owner_id'] == uid)) {
+        return (
+          status: 403,
+          out: {
+            'code': '42501',
+            'message': 'an approver does not decide on their own record',
+          },
+        );
+      }
+      if (next == 'approved' && r['status'] != 'in_review') {
+        return (
+          status: 403,
+          out: {
+            'code': '42501',
+            'message': 'only records in review are approved',
+          },
+        );
+      }
+      setStatus(table, r['id'] as String, next);
+      if (decision) {
+        seed(SyncEntity.scholarlyRevisions, {
+          'id': 'rev-${++_revision}',
+          'owner_id': uid,
+          'created_at': _stamp(),
+          'entity': table,
+          'row_id': r['id'],
+          'action': next == 'approved' ? 'approve' : 'reject',
+          'source_id': r['source_id'],
+        });
+      }
+      done.add({'id': r['id']});
+    }
+    return (status: 200, out: done);
+  }
+
+  int _revision = 0;
 
   // مقارنة نصية صحيحة لصيغة ISO واحدة بالثواني.
   static String _norm(String iso) =>

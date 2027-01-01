@@ -326,6 +326,7 @@ class _RoutesTabState extends ConsumerState<_RoutesTab> {
             child: ExpansionTile(
               key: Key('isnad-route-${i.id}'),
               leading: Checkbox(
+                semanticLabel: l10n.isnadSelectRoute(n + 1),
                 value: _selected.contains(i.id),
                 onChanged: (c) => setState(
                   () => c! ? _selected.add(i.id) : _selected.remove(i.id),

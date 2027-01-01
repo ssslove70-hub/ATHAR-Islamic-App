@@ -65,30 +65,41 @@ class FiqhRepository extends IsnadRepository {
       (await _query(db.fiqhIssues, 'id = ?', [id])).firstOrNull;
 
   /// المسائل، في باب أو بالبحث في العنوان والوصف والكلمات المفتاحية.
-  Future<List<FiqhIssue>> issues({String? chapter, String query = ''}) =>
-      _query(
-        db.fiqhIssues,
-        chapter == null
-            ? 'search_text LIKE ?'
-            : 'chapter = ? AND search_text LIKE ?',
-        [?chapter, '%${normalizeArabic(query)}%'],
-        order: 'title',
-      );
+  /// [limit] يقتطع في SQL بالترتيب نفسه، فلا تُحمَّل كل النتائج لعرض أولها.
+  Future<List<FiqhIssue>> issues({
+    String? chapter,
+    String query = '',
+    int? limit,
+  }) => _query(
+    db.fiqhIssues,
+    chapter == null
+        ? 'search_text LIKE ?'
+        : 'chapter = ? AND search_text LIKE ?',
+    [?chapter, '%${normalizeArabic(query)}%'],
+    order: 'title',
+    limit: limit,
+  );
 
   /// الأبواب التي فيها مسائل ظاهرة للمستخدم، وعدد مسائل كل باب.
+  /// تُعد في SQL بشرط الرؤية نفسه، دون تحميل المسائل.
   Future<Map<String, int>> chapters() async {
-    final out = <String, int>{};
-    for (final i in await _query(db.fiqhIssues, '1', const [])) {
-      out[i.chapter] = (out[i.chapter] ?? 0) + 1;
-    }
-    return out;
+    final rows = await db
+        .customSelect(
+          'SELECT chapter, COUNT(*) AS n FROM fiqh_issues WHERE $_visible '
+          'GROUP BY chapter',
+          variables: [Variable.withString(ownerId)],
+          readsFrom: {db.fiqhIssues},
+        )
+        .get();
+    return {for (final r in rows) r.read<String>('chapter'): r.read<int>('n')};
   }
 
   /// البحث داخل الأقوال ونصوصها المنقولة.
-  Future<List<FiqhPosition>> searchPositions(String q) => _query(
+  Future<List<FiqhPosition>> searchPositions(String q, {int? limit}) => _query(
     db.fiqhPositions,
     'search_text LIKE ?',
     ['%${normalizeArabic(q)}%'],
+    limit: limit,
   );
 
   Future<FiqhIssueView?> issueView(String id) async {

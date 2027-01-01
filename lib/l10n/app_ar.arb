@@ -1023,5 +1023,7 @@
   "reviewLogEmpty": "لا قيود في السجل بعد.",
   "reviewLogMore": "تحميل المزيد",
   "reviewAction": "{action, select, approve{اعتماد} reject{رد} withdraw{سحب اعتماد} create{إنشاء} update{تعديل} submit{إرسال للمراجعة} return_to_draft{إعادة إلى مسودة} delete{حذف} edit_chain{تعديل السلسلة} merge{دمج راويين} relink_after_merge{إعادة ربط بعد الدمج} other{{action}}}",
-  "@reviewAction": {"placeholders": {"action": {"type": "String"}}}
+  "@reviewAction": {"placeholders": {"action": {"type": "String"}}},
+  "isnadSelectRoute": "تحديد الطريق {n} للمقارنة",
+  "@isnadSelectRoute": {"placeholders": {"n": {"type": "int"}}}
 }

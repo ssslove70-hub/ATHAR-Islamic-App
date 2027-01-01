@@ -2597,4 +2597,9 @@ class AppLocalizationsEn extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String isnadSelectRoute(int n) {
+    return 'Select route $n for comparison';
+  }
 }

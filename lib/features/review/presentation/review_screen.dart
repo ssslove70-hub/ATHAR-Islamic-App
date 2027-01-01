@@ -242,22 +242,30 @@ class _ReviewCardState extends ConsumerState<_ReviewCard> {
               style: theme.textTheme.titleMedium,
             ),
             const SizedBox(height: AtharSpacing.sm),
-            // الحقول كما خزّنها كاتبها، بأسماء أعمدتها، دون تلخيص.
-            for (final f in item.shown)
-              Padding(
-                padding: const EdgeInsets.only(bottom: AtharSpacing.xs),
-                child: SelectableText.rich(
-                  TextSpan(
-                    children: [
-                      TextSpan(
-                        text: '${f.key}: ',
-                        style: theme.textTheme.labelMedium,
+            // الحقول كما خزّنها كاتبها، بأسماء أعمدتها، دون تلخيص. منطقة تحديد
+            // واحدة للبطاقة، لا عنصر ضغط مطوّل صغير لكل حقل.
+            SelectionArea(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  for (final f in item.shown)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: AtharSpacing.xs),
+                      child: Text.rich(
+                        TextSpan(
+                          children: [
+                            TextSpan(
+                              text: '${f.key}: ',
+                              style: theme.textTheme.labelMedium,
+                            ),
+                            TextSpan(text: '${f.value}'),
+                          ],
+                        ),
                       ),
-                      TextSpan(text: '${f.value}'),
-                    ],
-                  ),
-                ),
+                    ),
+                ],
               ),
+            ),
             if (widget.canDecide) ...[
               const SizedBox(height: AtharSpacing.sm),
               Wrap(
