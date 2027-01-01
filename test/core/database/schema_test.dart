@@ -403,52 +403,33 @@ void main() {
     await db.close();
   });
 
-  test(
-    'SQLite refuses malformed ayah keys, as the server and Dart do',
-    () async {
-      final db = AtharDatabase(NativeDatabase.memory());
-      final t = DateTime.utc(2027, 1, 2);
-      // إدخال مباشر بـSQL: يختبر قيد SQLite نفسه لا تحقق Drift قبله.
-      Future<void> put(String key, int i) => db.customStatement(
-        'INSERT INTO ayah_hadith_links (id, owner_id, created_at, updated_at, '
-        'ayah_key, hadith_id, source_id) VALUES (?, ?, ?, ?, ?, ?, ?)',
-        [
-          '9b7f2a1c-3d4e-4f5a-8b6c-7d8e9f0a1b${i.toString().padLeft(2, '0')}',
-          'o',
-          t.millisecondsSinceEpoch ~/ 1000,
-          t.millisecondsSinceEpoch ~/ 1000,
-          key,
-          '3b7f2a1c-3d4e-4f5a-8b6c-7d8e9f0a1b2c',
-          '6b7f2a1c-3d4e-4f5a-8b6c-7d8e9f0a1b2c',
-        ],
-      );
-      var i = 0;
-      for (final ok in ['1:1', '2:255', '2:286', '114:6']) {
-        await put(ok, i++);
-      }
-      for (final bad in [
-        '02:255',
-        '2:0',
-        '0:1',
-        '115:1',
-        '2:287',
-        '1:1:1',
-        'a:1',
-        '2:',
-        ':2',
-        '2-255',
-        '1234:1',
-      ]) {
-        await expectLater(
-          put(bad, i++),
-          throwsA(isA<SqliteException>()),
-          reason: bad,
-        );
-      }
-      expect(await db.select(db.ayahHadithLinks).get(), hasLength(4));
-      await db.close();
-    },
-  );
+  test('SQLite refuses malformed ayah keys, as the server and Dart do', () async {
+    final db = AtharDatabase(NativeDatabase.memory());
+    final t = DateTime.utc(2027, 1, 2);
+    // إدخال مباشر بـSQL: يختبر قيد SQLite نفسه لا تحقق Drift قبله.
+    Future<void> put(String key, int i) => db.customStatement(
+      'INSERT INTO ayah_hadith_links (id, owner_id, created_at, updated_at, '
+      'ayah_key, hadith_id, source_id) VALUES (?, ?, ?, ?, ?, ?, ?)',
+      [
+        '9b7f2a1c-3d4e-4f5a-8b6c-7d8e9f0a1b${i.toString().padLeft(2, '0')}',
+        'o',
+        t.millisecondsSinceEpoch ~/ 1000,
+        t.millisecondsSinceEpoch ~/ 1000,
+        key,
+        '3b7f2a1c-3d4e-4f5a-8b6c-7d8e9f0a1b2c',
+        '6b7f2a1c-3d4e-4f5a-8b6c-7d8e9f0a1b2c',
+      ],
+    );
+    var i = 0;
+    for (final ok in ['1:1', '2:255', '2:286', '114:6']) {
+      await put(ok, i++);
+    }
+    for (final bad in ['02:255', '2:0', '0:1', '115:1', '2:287', '1:1:1', 'a:1', '2:', ':2', '2-255', '1234:1']) {
+      await expectLater(put(bad, i++), throwsA(isA<SqliteException>()), reason: bad);
+    }
+    expect(await db.select(db.ayahHadithLinks).get(), hasLength(4));
+    await db.close();
+  });
 
   test(
     'الترقية من v5 إلى v6 تطابق لقطة v6 وتبقى المفضلة وروابط الآيات',
