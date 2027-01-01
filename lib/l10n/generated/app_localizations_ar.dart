@@ -1524,4 +1524,277 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get recitationVolume => 'مستوى الصوت';
+
+  @override
+  String get isnadTitle => 'شجرة الأسانيد ومداراتها';
+
+  @override
+  String get isnadCardDesc =>
+      'طرق الحديث ورواتها ومدار الأسانيد، بإدخال موثق ومراجعة شرعية.';
+
+  @override
+  String get isnadSearchHint => 'ابحث في المتن أو الرواة أو المصادر';
+
+  @override
+  String get isnadModeMatn => 'المتن';
+
+  @override
+  String get isnadModeNarrator => 'الراوي';
+
+  @override
+  String get isnadModeSource => 'المصدر';
+
+  @override
+  String get isnadEmptyTitle => 'لا أحاديث بعد';
+
+  @override
+  String get isnadEmptyMessage =>
+      'أضف حديثًا بمتنه كما في مصدره، ثم أضف طرقه كما وردت في المصادر. لا يظهر هنا شيء لم يُدخل ويوثق.';
+
+  @override
+  String get isnadNoResults => 'لا نتائج';
+
+  @override
+  String get isnadAddHadith => 'إضافة حديث';
+
+  @override
+  String get isnadAddIsnad => 'إضافة طريق';
+
+  @override
+  String get isnadAddNarrator => 'إضافة راوٍ';
+
+  @override
+  String get isnadAddSource => 'إضافة مصدر';
+
+  @override
+  String get isnadAddMadar => 'توثيق مدار';
+
+  @override
+  String get isnadTabRoutes => 'الطرق';
+
+  @override
+  String get isnadTabNetwork => 'الشبكة';
+
+  @override
+  String get isnadTabMadar => 'المدار';
+
+  @override
+  String isnadRouteN(int n) {
+    return 'الطريق $n';
+  }
+
+  @override
+  String get isnadRawText => 'نص الإسناد كما في المصدر';
+
+  @override
+  String get isnadVolume => 'الجزء';
+
+  @override
+  String get isnadPage => 'الصفحة';
+
+  @override
+  String get isnadNumber => 'الرقم';
+
+  @override
+  String get isnadEdition => 'الطبعة';
+
+  @override
+  String get isnadUnlinked => 'غير مربوط بهوية راوٍ';
+
+  @override
+  String get isnadShared => 'الرواة المشتركون';
+
+  @override
+  String get isnadConvergence => 'نقاط الالتقاء';
+
+  @override
+  String isnadLevel(int n) {
+    return 'المستوى $n من آخر الإسناد';
+  }
+
+  @override
+  String get isnadNetworkNote =>
+      'تجتمع الطرق في الشبكة بهوية الراوي المحررة فقط؛ الأسماء غير المربوطة تبقى منفصلة ولو تشابهت.';
+
+  @override
+  String get isnadMadarDocumented => 'مدارات موثقة';
+
+  @override
+  String get isnadMadarCandidates => 'مرشحون آليًا';
+
+  @override
+  String get isnadAutomatedBadge => 'اقتراح آلي — غير معتمد';
+
+  @override
+  String isnadCandidateStats(int routes, int students) {
+    return '$routes طرق · $students تلاميذ';
+  }
+
+  @override
+  String get isnadBranches => 'الرواة عن المدار';
+
+  @override
+  String isnadBranchRoutes(int n) {
+    return '$n طرق';
+  }
+
+  @override
+  String get isnadMutabaat => 'متابعات مقترحة';
+
+  @override
+  String get isnadShawahid => 'شواهد مقترحة';
+
+  @override
+  String get isnadRelations => 'متابعات وشواهد موثقة';
+
+  @override
+  String get isnadNoGradeNote =>
+      'اجتماع الطرق أو كثرتها لا يعني حكمًا على الحديث. الحكم يُنقل عن أهل العلم بعزوه.';
+
+  @override
+  String get isnadRationale => 'وجه اختيار المدار';
+
+  @override
+  String get isnadCriticQuote => 'قول الناقد كما في مصدره';
+
+  @override
+  String get isnadStatusDraft => 'مسودة';
+
+  @override
+  String get isnadStatusInReview => 'قيد المراجعة';
+
+  @override
+  String get isnadStatusApproved => 'معتمد';
+
+  @override
+  String get isnadStatusRejected => 'مردود';
+
+  @override
+  String get isnadProvTransmitted => 'منقول';
+
+  @override
+  String get isnadProvAutomated => 'آلي';
+
+  @override
+  String get isnadProvEditorial => 'تحرير علمي';
+
+  @override
+  String get isnadSubmit => 'إرسال للمراجعة';
+
+  @override
+  String get isnadShaykhs => 'شيوخه في الأسانيد';
+
+  @override
+  String get isnadStudents => 'تلاميذه في الأسانيد';
+
+  @override
+  String get isnadBio => 'الترجمة';
+
+  @override
+  String get isnadKunya => 'الكنية';
+
+  @override
+  String get isnadNisba => 'النسبة';
+
+  @override
+  String get isnadTabaqa => 'الطبقة';
+
+  @override
+  String get isnadDeathAh => 'سنة الوفاة (هـ)';
+
+  @override
+  String get isnadName => 'الاسم';
+
+  @override
+  String get isnadHadithTitle => 'العنوان';
+
+  @override
+  String get isnadMatn => 'المتن كما في المصدر';
+
+  @override
+  String get isnadRouteMatn => 'لفظ هذا الطريق';
+
+  @override
+  String get isnadSourceTitle => 'عنوان الكتاب';
+
+  @override
+  String get isnadAuthor => 'المؤلف';
+
+  @override
+  String get isnadPublisher => 'الناشر';
+
+  @override
+  String get isnadSource => 'المصدر';
+
+  @override
+  String get isnadNoSources => 'أضف مصدرًا أولًا';
+
+  @override
+  String get isnadSuggestChain => 'اقتراح تقسيم الرواة';
+
+  @override
+  String get isnadSuggestNote =>
+      'اقتراح آلي من صيغ الأداء. راجع كل حلقة، واربطها بهوية راوٍ أو اتركها غير مربوطة.';
+
+  @override
+  String get isnadAddLink => 'إضافة حلقة';
+
+  @override
+  String get isnadForm => 'صيغة الأداء';
+
+  @override
+  String get isnadLinkNarrator => 'ربط بهوية راوٍ';
+
+  @override
+  String get isnadUnlink => 'إلغاء الربط';
+
+  @override
+  String get isnadRemove => 'حذف';
+
+  @override
+  String get isnadChooseNarrator => 'اختر الراوي';
+
+  @override
+  String get isnadSave => 'حفظ';
+
+  @override
+  String get isnadRequired => 'مطلوب';
+
+  @override
+  String get isnadSaved => 'حُفظ مسودة';
+
+  @override
+  String get isnadBioNeedsSource => 'الترجمة تحتاج مصدرها';
+
+  @override
+  String isnadSaveFailed(String error) {
+    return 'تعذّر الحفظ: $error';
+  }
+
+  @override
+  String get isnadSelectedShared => 'المشترك بين الطرق المحددة';
+
+  @override
+  String get isnadPairHadiths => 'أحاديث بينهما رواية مباشرة';
+
+  @override
+  String get isnadOpenNarrator => 'صفحة الراوي';
+
+  @override
+  String get isnadHadithsAsNarrator => 'أحاديثه';
+
+  @override
+  String get isnadHadithsAsSahabi => 'أحاديثه في آخر الإسناد';
+
+  @override
+  String get isnadHadithsAsMadar => 'أحاديث هو مدارها';
+
+  @override
+  String get isnadMergedInto => 'دُمج هذا السجل في راوٍ آخر';
+
+  @override
+  String get isnadNone => 'لا شيء بعد';
+
+  @override
+  String get isnadNotFound => 'لم يُعثر على السجل';
 }

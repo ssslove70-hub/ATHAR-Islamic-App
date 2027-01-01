@@ -14,6 +14,8 @@ import '../../features/qibla/presentation/qibla_screens.dart';
 import '../../features/quran/presentation/quran_screen.dart';
 import '../../features/quran/presentation/surah_reader_screen.dart';
 import '../../features/research_search/presentation/research_search_screen.dart';
+import '../../features/isnad/presentation/isnad_editors.dart';
+import '../../features/isnad/presentation/isnad_screens.dart';
 import '../../features/sciences/presentation/sciences_screen.dart';
 import '../../features/settings/presentation/settings_screen.dart';
 import '../../features/splash/presentation/splash_screen.dart';
@@ -75,6 +77,54 @@ final appRouterProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: 'research-search',
                 pageBuilder: (context, state) => _page(state, const ResearchSearchScreen()),
+              ),
+              GoRoute(
+                path: 'isnad',
+                pageBuilder: (context, state) => _page(state, const IsnadHomeScreen()),
+                routes: [
+                  GoRoute(
+                    path: 'new/hadith',
+                    pageBuilder: (context, state) => _page(state, const HadithEditorScreen()),
+                  ),
+                  GoRoute(
+                    path: 'new/narrator',
+                    pageBuilder: (context, state) => _page(state, const NarratorEditorScreen()),
+                  ),
+                  GoRoute(
+                    path: 'new/source',
+                    pageBuilder: (context, state) => _page(state, const SourceEditorScreen()),
+                  ),
+                  GoRoute(
+                    path: 'narrator/:id',
+                    pageBuilder: (context, state) => _page(
+                      state,
+                      NarratorScreen(narratorId: state.pathParameters['id']!),
+                    ),
+                  ),
+                  GoRoute(
+                    path: 'hadith/:id',
+                    pageBuilder: (context, state) => _page(
+                      state,
+                      HadithScreen(hadithId: state.pathParameters['id']!),
+                    ),
+                    routes: [
+                      GoRoute(
+                        path: 'add-isnad',
+                        pageBuilder: (context, state) => _page(
+                          state,
+                          IsnadEditorScreen(hadithId: state.pathParameters['id']!),
+                        ),
+                      ),
+                      GoRoute(
+                        path: 'add-madar',
+                        pageBuilder: (context, state) => _page(
+                          state,
+                          MadarEditorScreen(hadithId: state.pathParameters['id']!),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
               ),
               GoRoute(
                 path: 'section/:id',

@@ -1556,4 +1556,278 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get recitationVolume => 'Volume';
+
+  @override
+  String get isnadTitle => 'Isnad tree and madars';
+
+  @override
+  String get isnadCardDesc =>
+      'Routes of a hadith, their narrators and the madar, with documented entry and sharia review.';
+
+  @override
+  String get isnadSearchHint => 'Search matn, narrators or sources';
+
+  @override
+  String get isnadModeMatn => 'Matn';
+
+  @override
+  String get isnadModeNarrator => 'Narrator';
+
+  @override
+  String get isnadModeSource => 'Source';
+
+  @override
+  String get isnadEmptyTitle => 'No hadiths yet';
+
+  @override
+  String get isnadEmptyMessage =>
+      'Add a hadith with its matn as in its source, then add its routes as the sources give them. Nothing shows here until it is entered and documented.';
+
+  @override
+  String get isnadNoResults => 'No results';
+
+  @override
+  String get isnadAddHadith => 'Add hadith';
+
+  @override
+  String get isnadAddIsnad => 'Add route';
+
+  @override
+  String get isnadAddNarrator => 'Add narrator';
+
+  @override
+  String get isnadAddSource => 'Add source';
+
+  @override
+  String get isnadAddMadar => 'Document a madar';
+
+  @override
+  String get isnadTabRoutes => 'Routes';
+
+  @override
+  String get isnadTabNetwork => 'Network';
+
+  @override
+  String get isnadTabMadar => 'Madar';
+
+  @override
+  String isnadRouteN(int n) {
+    return 'Route $n';
+  }
+
+  @override
+  String get isnadRawText => 'Isnad text as in the source';
+
+  @override
+  String get isnadVolume => 'Volume';
+
+  @override
+  String get isnadPage => 'Page';
+
+  @override
+  String get isnadNumber => 'Number';
+
+  @override
+  String get isnadEdition => 'Edition';
+
+  @override
+  String get isnadUnlinked => 'Not linked to a narrator identity';
+
+  @override
+  String get isnadShared => 'Shared narrators';
+
+  @override
+  String get isnadConvergence => 'Convergence points';
+
+  @override
+  String isnadLevel(int n) {
+    return 'Level $n from the end of the isnad';
+  }
+
+  @override
+  String get isnadNetworkNote =>
+      'Routes join in the network only through an edited narrator identity; unlinked names stay separate even when they look alike.';
+
+  @override
+  String get isnadMadarDocumented => 'Documented madars';
+
+  @override
+  String get isnadMadarCandidates => 'Automated candidates';
+
+  @override
+  String get isnadAutomatedBadge => 'Automated suggestion — not approved';
+
+  @override
+  String isnadCandidateStats(int routes, int students) {
+    return '$routes routes · $students students';
+  }
+
+  @override
+  String get isnadBranches => 'Narrators from the madar';
+
+  @override
+  String isnadBranchRoutes(int n) {
+    return '$n routes';
+  }
+
+  @override
+  String get isnadMutabaat => 'Suggested mutaba\'at';
+
+  @override
+  String get isnadShawahid => 'Suggested shawahid';
+
+  @override
+  String get isnadRelations => 'Documented mutaba\'at and shawahid';
+
+  @override
+  String get isnadNoGradeNote =>
+      'Many or converging routes are not a grading of the hadith. Gradings are quoted from scholars with their references.';
+
+  @override
+  String get isnadRationale => 'Why this narrator is the madar';
+
+  @override
+  String get isnadCriticQuote => 'Critic\'s words as in the source';
+
+  @override
+  String get isnadStatusDraft => 'Draft';
+
+  @override
+  String get isnadStatusInReview => 'In review';
+
+  @override
+  String get isnadStatusApproved => 'Approved';
+
+  @override
+  String get isnadStatusRejected => 'Rejected';
+
+  @override
+  String get isnadProvTransmitted => 'Transmitted';
+
+  @override
+  String get isnadProvAutomated => 'Automated';
+
+  @override
+  String get isnadProvEditorial => 'Editorial';
+
+  @override
+  String get isnadSubmit => 'Send for review';
+
+  @override
+  String get isnadShaykhs => 'Teachers in the isnads';
+
+  @override
+  String get isnadStudents => 'Students in the isnads';
+
+  @override
+  String get isnadBio => 'Biography';
+
+  @override
+  String get isnadKunya => 'Kunya';
+
+  @override
+  String get isnadNisba => 'Nisba';
+
+  @override
+  String get isnadTabaqa => 'Tabaqa';
+
+  @override
+  String get isnadDeathAh => 'Death year (AH)';
+
+  @override
+  String get isnadName => 'Name';
+
+  @override
+  String get isnadHadithTitle => 'Title';
+
+  @override
+  String get isnadMatn => 'Matn as in the source';
+
+  @override
+  String get isnadRouteMatn => 'Wording of this route';
+
+  @override
+  String get isnadSourceTitle => 'Book title';
+
+  @override
+  String get isnadAuthor => 'Author';
+
+  @override
+  String get isnadPublisher => 'Publisher';
+
+  @override
+  String get isnadSource => 'Source';
+
+  @override
+  String get isnadNoSources => 'Add a source first';
+
+  @override
+  String get isnadSuggestChain => 'Suggest narrator split';
+
+  @override
+  String get isnadSuggestNote =>
+      'An automated suggestion from transmission words. Review each link, then link it to a narrator identity or leave it unlinked.';
+
+  @override
+  String get isnadAddLink => 'Add link';
+
+  @override
+  String get isnadForm => 'Transmission form';
+
+  @override
+  String get isnadLinkNarrator => 'Link to a narrator';
+
+  @override
+  String get isnadUnlink => 'Unlink';
+
+  @override
+  String get isnadRemove => 'Remove';
+
+  @override
+  String get isnadChooseNarrator => 'Choose a narrator';
+
+  @override
+  String get isnadSave => 'Save';
+
+  @override
+  String get isnadRequired => 'Required';
+
+  @override
+  String get isnadSaved => 'Saved as draft';
+
+  @override
+  String get isnadBioNeedsSource => 'A biography needs its source';
+
+  @override
+  String isnadSaveFailed(String error) {
+    return 'Could not save: $error';
+  }
+
+  @override
+  String get isnadSelectedShared => 'Shared by the selected routes';
+
+  @override
+  String get isnadPairHadiths =>
+      'Hadiths with a direct transmission between them';
+
+  @override
+  String get isnadOpenNarrator => 'Narrator page';
+
+  @override
+  String get isnadHadithsAsNarrator => 'His hadiths';
+
+  @override
+  String get isnadHadithsAsSahabi => 'His hadiths at the end of the isnad';
+
+  @override
+  String get isnadHadithsAsMadar => 'Hadiths where he is the madar';
+
+  @override
+  String get isnadMergedInto => 'This record was merged into another narrator';
+
+  @override
+  String get isnadNone => 'Nothing yet';
+
+  @override
+  String get isnadNotFound => 'Record not found';
 }

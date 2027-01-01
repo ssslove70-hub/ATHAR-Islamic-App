@@ -68,14 +68,7 @@ class IsnadRepository extends UserDataRepository {
     return [for (final r in rows) await t.map(r.data)];
   }
 
-  Stream<List<Hadith>> watchHadiths() => db
-      .customSelect(
-        'SELECT * FROM hadiths WHERE $_visible ORDER BY updated_at DESC',
-        variables: [Variable.withString(ownerId)],
-        readsFrom: {db.hadiths},
-      )
-      .watch()
-      .asyncMap((rows) => [for (final r in rows) db.hadiths.map(r.data)]);
+  Future<List<Hadith>> allHadiths() => _query(db.hadiths, '1', const []);
 
   Future<Hadith?> hadith(String id) async =>
       (await _query(db.hadiths, 'id = ?', [id])).firstOrNull;
