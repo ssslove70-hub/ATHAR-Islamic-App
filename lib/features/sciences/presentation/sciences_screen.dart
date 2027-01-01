@@ -126,6 +126,16 @@ class ScienceSectionScreen extends StatelessWidget {
           AtharPageHeader(icon: icon, title: title, subtitle: desc),
           const SizedBox(height: AtharSpacing.lg),
           AtharStatusBanner(phase: section.phase),
+          if (section == ScienceSection.hadith) ...[
+            AtharFeatureCard(
+              key: const Key('science-isnad-tree'),
+              icon: Icons.account_tree_outlined,
+              title: l10n.isnadTitle,
+              description: l10n.isnadCardDesc,
+              onTap: () => context.go(AppRoutes.isnad),
+            ),
+            const SizedBox(height: AtharSpacing.lg),
+          ],
           AtharSectionHeader(title: l10n.sciTopicsTitle),
           AtharCard(
             child: Wrap(

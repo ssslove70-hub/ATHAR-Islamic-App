@@ -3,8 +3,9 @@
 name: CI
 
 on:
+  # طلبات الدمج المكدسة على فروع العمل (مثل PR #9 على فرع PR #8) تُفحص أيضًا.
   pull_request:
-    branches: [main]
+    branches: [main, 'claude/**']
   push:
     branches: [main]
 

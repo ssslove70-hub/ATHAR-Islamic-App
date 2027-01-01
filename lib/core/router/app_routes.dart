@@ -15,6 +15,16 @@ abstract final class AppRoutes {
   static String scienceSection(String id) => '$sciences/section/$id';
   static const researchSearch = '$sciences/research-search';
 
+  // شجرة الأسانيد ومداراتها (قسم الحديث وعلومه).
+  static const isnad = '$sciences/isnad';
+  static String isnadHadith(String id) => '$isnad/hadith/$id';
+  static String isnadNarrator(String id) => '$isnad/narrator/$id';
+  static String isnadAddIsnad(String hadithId) => '$isnad/hadith/$hadithId/add-isnad';
+  static String isnadAddMadar(String hadithId) => '$isnad/hadith/$hadithId/add-madar';
+  static const isnadNewHadith = '$isnad/new/hadith';
+  static const isnadNewNarrator = '$isnad/new/narrator';
+  static const isnadNewSource = '$isnad/new/source';
+
   /// السورة [surah]، مع آية مختارة اختياريًا.
   static String quranSurah(int surah, {int? ayah}) =>
       '$quran/surah/$surah${ayah == null ? '' : '?ayah=$ayah'}';

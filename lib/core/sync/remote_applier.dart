@@ -4,6 +4,7 @@ import 'package:drift/drift.dart';
 
 import '../data/ids.dart';
 import '../data/user_data.dart';
+import '../../features/isnad/data/isnad_sync.dart';
 import '../database/athar_database.dart';
 import 'conflict_resolver.dart';
 
@@ -21,6 +22,12 @@ enum RemoteOutcome {
   /// ملاحظة عُدّلت على الجهازين: نسخة الخادم في مكانها، والنسخة المحلية
   /// محفوظة ملاحظةً ثانية تشير إلى الأصل.
   keptBothNotes,
+
+  /// محتوى علمي معتمد لمستخدم آخر: نسخة للقراءة فقط.
+  sharedApproved,
+
+  /// محتوى علمي لمستخدم آخر لم يعد معتمدًا: أُزيلت نسخته المحلية أو لم تُكتب.
+  sharedWithdrawn,
 }
 
 /// يطبّق سجلات واردة من الخادم على القاعدة المحلية للمستخدم [ownerId].
@@ -44,12 +51,16 @@ class RemoteApplier {
     if (!SyncEntity.all.contains(entity)) {
       throw ArgumentError.value(entity, 'entity');
     }
+    final id = remote['id'];
+    if (id is! String || !isUuidV4(id)) throw ArgumentError.value(id, 'id');
     if (remote['ownerId'] != ownerId) {
+      // المحتوى العلمي المعتمد يُقرأ للجميع، ولا يُعدَّل ولا يُدفع من هنا.
+      if (SyncEntity.scholarly.contains(entity)) {
+        return _applyShared(entity, id, remote);
+      }
       // عزل المستخدمين: لا يُكتب سجل مستخدم آخر مهما كان مصدره.
       throw StateError('remote row belongs to another owner');
     }
-    final id = remote['id'];
-    if (id is! String || !isUuidV4(id)) throw ArgumentError.value(id, 'id');
 
     return db.transaction(() async {
       final local = await _localJson(entity, id);
@@ -96,6 +107,28 @@ class RemoteApplier {
     });
   }
 
+  Future<RemoteOutcome> _applyShared(
+    String entity,
+    String id,
+    Map<String, dynamic> remote,
+  ) => db.transaction(() async {
+    final local = await _localJson(entity, id);
+    if (local != null && local['ownerId'] == ownerId) {
+      throw StateError('local row belongs to another owner');
+    }
+    if (remote['status'] != 'approved' || remote['deletedAt'] != null) {
+      await IsnadSync.removeShared(db, entity, id);
+      return RemoteOutcome.sharedWithdrawn;
+    }
+    if (local != null &&
+        resolveConflict(local: _stampOf(local), remote: _stampOf(remote)) ==
+            SyncWinner.local) {
+      return RemoteOutcome.sharedApproved;
+    }
+    await IsnadSync.write(db, entity, remote);
+    return RemoteOutcome.sharedApproved;
+  });
+
   static SyncStamp _stampOf(Map<String, dynamic> j) => SyncStamp(
     version: j['version'] as int,
     updatedAt: DateTime.fromMillisecondsSinceEpoch(
@@ -105,6 +138,9 @@ class RemoteApplier {
   );
 
   Future<Map<String, dynamic>?> _localJson(String entity, String id) async {
+    if (SyncEntity.scholarly.contains(entity)) {
+      return IsnadSync.localJson(db, entity, id);
+    }
     final DataClass? row = switch (entity) {
       SyncEntity.bookmarks => await (db.select(
         db.bookmarks,
@@ -129,6 +165,11 @@ class RemoteApplier {
   // `deleted_at = NULL` فيبقى السجل الذي أعاده الخادم حيًا محذوفًا محليًا.
   Future<void> _write(String entity, Map<String, dynamic> j) =>
       switch (entity) {
+        _ when SyncEntity.scholarly.contains(entity) => IsnadSync.write(
+          db,
+          entity,
+          j,
+        ),
         SyncEntity.bookmarks =>
           db
               .into(db.bookmarks)

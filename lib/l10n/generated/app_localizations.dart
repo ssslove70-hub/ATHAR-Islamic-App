@@ -2805,6 +2805,522 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'مستوى الصوت'**
   String get recitationVolume;
+
+  /// No description provided for @isnadTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'شجرة الأسانيد ومداراتها'**
+  String get isnadTitle;
+
+  /// No description provided for @isnadCardDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'طرق الحديث ورواتها ومدار الأسانيد، بإدخال موثق ومراجعة شرعية.'**
+  String get isnadCardDesc;
+
+  /// No description provided for @isnadSearchHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث في المتن أو الرواة أو المصادر'**
+  String get isnadSearchHint;
+
+  /// No description provided for @isnadModeMatn.
+  ///
+  /// In ar, this message translates to:
+  /// **'المتن'**
+  String get isnadModeMatn;
+
+  /// No description provided for @isnadModeNarrator.
+  ///
+  /// In ar, this message translates to:
+  /// **'الراوي'**
+  String get isnadModeNarrator;
+
+  /// No description provided for @isnadModeSource.
+  ///
+  /// In ar, this message translates to:
+  /// **'المصدر'**
+  String get isnadModeSource;
+
+  /// No description provided for @isnadEmptyTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا أحاديث بعد'**
+  String get isnadEmptyTitle;
+
+  /// No description provided for @isnadEmptyMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'أضف حديثًا بمتنه كما في مصدره، ثم أضف طرقه كما وردت في المصادر. لا يظهر هنا شيء لم يُدخل ويوثق.'**
+  String get isnadEmptyMessage;
+
+  /// No description provided for @isnadNoResults.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا نتائج'**
+  String get isnadNoResults;
+
+  /// No description provided for @isnadAddHadith.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة حديث'**
+  String get isnadAddHadith;
+
+  /// No description provided for @isnadAddIsnad.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة طريق'**
+  String get isnadAddIsnad;
+
+  /// No description provided for @isnadAddNarrator.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة راوٍ'**
+  String get isnadAddNarrator;
+
+  /// No description provided for @isnadAddSource.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة مصدر'**
+  String get isnadAddSource;
+
+  /// No description provided for @isnadAddMadar.
+  ///
+  /// In ar, this message translates to:
+  /// **'توثيق مدار'**
+  String get isnadAddMadar;
+
+  /// No description provided for @isnadTabRoutes.
+  ///
+  /// In ar, this message translates to:
+  /// **'الطرق'**
+  String get isnadTabRoutes;
+
+  /// No description provided for @isnadTabNetwork.
+  ///
+  /// In ar, this message translates to:
+  /// **'الشبكة'**
+  String get isnadTabNetwork;
+
+  /// No description provided for @isnadTabMadar.
+  ///
+  /// In ar, this message translates to:
+  /// **'المدار'**
+  String get isnadTabMadar;
+
+  /// No description provided for @isnadRouteN.
+  ///
+  /// In ar, this message translates to:
+  /// **'الطريق {n}'**
+  String isnadRouteN(int n);
+
+  /// No description provided for @isnadRawText.
+  ///
+  /// In ar, this message translates to:
+  /// **'نص الإسناد كما في المصدر'**
+  String get isnadRawText;
+
+  /// No description provided for @isnadVolume.
+  ///
+  /// In ar, this message translates to:
+  /// **'الجزء'**
+  String get isnadVolume;
+
+  /// No description provided for @isnadPage.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصفحة'**
+  String get isnadPage;
+
+  /// No description provided for @isnadNumber.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرقم'**
+  String get isnadNumber;
+
+  /// No description provided for @isnadEdition.
+  ///
+  /// In ar, this message translates to:
+  /// **'الطبعة'**
+  String get isnadEdition;
+
+  /// No description provided for @isnadUnlinked.
+  ///
+  /// In ar, this message translates to:
+  /// **'غير مربوط بهوية راوٍ'**
+  String get isnadUnlinked;
+
+  /// No description provided for @isnadShared.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرواة المشتركون'**
+  String get isnadShared;
+
+  /// No description provided for @isnadConvergence.
+  ///
+  /// In ar, this message translates to:
+  /// **'نقاط الالتقاء'**
+  String get isnadConvergence;
+
+  /// No description provided for @isnadLevel.
+  ///
+  /// In ar, this message translates to:
+  /// **'المستوى {n} من آخر الإسناد'**
+  String isnadLevel(int n);
+
+  /// No description provided for @isnadNetworkNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'تجتمع الطرق في الشبكة بهوية الراوي المحررة فقط؛ الأسماء غير المربوطة تبقى منفصلة ولو تشابهت.'**
+  String get isnadNetworkNote;
+
+  /// No description provided for @isnadMadarDocumented.
+  ///
+  /// In ar, this message translates to:
+  /// **'مدارات موثقة'**
+  String get isnadMadarDocumented;
+
+  /// No description provided for @isnadMadarCandidates.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرشحون آليًا'**
+  String get isnadMadarCandidates;
+
+  /// No description provided for @isnadAutomatedBadge.
+  ///
+  /// In ar, this message translates to:
+  /// **'اقتراح آلي — غير معتمد'**
+  String get isnadAutomatedBadge;
+
+  /// No description provided for @isnadCandidateStats.
+  ///
+  /// In ar, this message translates to:
+  /// **'{routes} طرق · {students} تلاميذ'**
+  String isnadCandidateStats(int routes, int students);
+
+  /// No description provided for @isnadBranches.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرواة عن المدار'**
+  String get isnadBranches;
+
+  /// No description provided for @isnadBranchRoutes.
+  ///
+  /// In ar, this message translates to:
+  /// **'{n} طرق'**
+  String isnadBranchRoutes(int n);
+
+  /// No description provided for @isnadMutabaat.
+  ///
+  /// In ar, this message translates to:
+  /// **'متابعات مقترحة'**
+  String get isnadMutabaat;
+
+  /// No description provided for @isnadShawahid.
+  ///
+  /// In ar, this message translates to:
+  /// **'شواهد مقترحة'**
+  String get isnadShawahid;
+
+  /// No description provided for @isnadRelations.
+  ///
+  /// In ar, this message translates to:
+  /// **'متابعات وشواهد موثقة'**
+  String get isnadRelations;
+
+  /// No description provided for @isnadNoGradeNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'اجتماع الطرق أو كثرتها لا يعني حكمًا على الحديث. الحكم يُنقل عن أهل العلم بعزوه.'**
+  String get isnadNoGradeNote;
+
+  /// No description provided for @isnadRationale.
+  ///
+  /// In ar, this message translates to:
+  /// **'وجه اختيار المدار'**
+  String get isnadRationale;
+
+  /// No description provided for @isnadCriticQuote.
+  ///
+  /// In ar, this message translates to:
+  /// **'قول الناقد كما في مصدره'**
+  String get isnadCriticQuote;
+
+  /// No description provided for @isnadStatusDraft.
+  ///
+  /// In ar, this message translates to:
+  /// **'مسودة'**
+  String get isnadStatusDraft;
+
+  /// No description provided for @isnadStatusInReview.
+  ///
+  /// In ar, this message translates to:
+  /// **'قيد المراجعة'**
+  String get isnadStatusInReview;
+
+  /// No description provided for @isnadStatusApproved.
+  ///
+  /// In ar, this message translates to:
+  /// **'معتمد'**
+  String get isnadStatusApproved;
+
+  /// No description provided for @isnadStatusRejected.
+  ///
+  /// In ar, this message translates to:
+  /// **'مردود'**
+  String get isnadStatusRejected;
+
+  /// No description provided for @isnadProvTransmitted.
+  ///
+  /// In ar, this message translates to:
+  /// **'منقول'**
+  String get isnadProvTransmitted;
+
+  /// No description provided for @isnadProvAutomated.
+  ///
+  /// In ar, this message translates to:
+  /// **'آلي'**
+  String get isnadProvAutomated;
+
+  /// No description provided for @isnadProvEditorial.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحرير علمي'**
+  String get isnadProvEditorial;
+
+  /// No description provided for @isnadSubmit.
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال للمراجعة'**
+  String get isnadSubmit;
+
+  /// No description provided for @isnadShaykhs.
+  ///
+  /// In ar, this message translates to:
+  /// **'شيوخه في الأسانيد'**
+  String get isnadShaykhs;
+
+  /// No description provided for @isnadStudents.
+  ///
+  /// In ar, this message translates to:
+  /// **'تلاميذه في الأسانيد'**
+  String get isnadStudents;
+
+  /// No description provided for @isnadBio.
+  ///
+  /// In ar, this message translates to:
+  /// **'الترجمة'**
+  String get isnadBio;
+
+  /// No description provided for @isnadKunya.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكنية'**
+  String get isnadKunya;
+
+  /// No description provided for @isnadNisba.
+  ///
+  /// In ar, this message translates to:
+  /// **'النسبة'**
+  String get isnadNisba;
+
+  /// No description provided for @isnadTabaqa.
+  ///
+  /// In ar, this message translates to:
+  /// **'الطبقة'**
+  String get isnadTabaqa;
+
+  /// No description provided for @isnadDeathAh.
+  ///
+  /// In ar, this message translates to:
+  /// **'سنة الوفاة (هـ)'**
+  String get isnadDeathAh;
+
+  /// No description provided for @isnadName.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاسم'**
+  String get isnadName;
+
+  /// No description provided for @isnadHadithTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'العنوان'**
+  String get isnadHadithTitle;
+
+  /// No description provided for @isnadMatn.
+  ///
+  /// In ar, this message translates to:
+  /// **'المتن كما في المصدر'**
+  String get isnadMatn;
+
+  /// No description provided for @isnadRouteMatn.
+  ///
+  /// In ar, this message translates to:
+  /// **'لفظ هذا الطريق'**
+  String get isnadRouteMatn;
+
+  /// No description provided for @isnadSourceTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'عنوان الكتاب'**
+  String get isnadSourceTitle;
+
+  /// No description provided for @isnadAuthor.
+  ///
+  /// In ar, this message translates to:
+  /// **'المؤلف'**
+  String get isnadAuthor;
+
+  /// No description provided for @isnadPublisher.
+  ///
+  /// In ar, this message translates to:
+  /// **'الناشر'**
+  String get isnadPublisher;
+
+  /// No description provided for @isnadSource.
+  ///
+  /// In ar, this message translates to:
+  /// **'المصدر'**
+  String get isnadSource;
+
+  /// No description provided for @isnadNoSources.
+  ///
+  /// In ar, this message translates to:
+  /// **'أضف مصدرًا أولًا'**
+  String get isnadNoSources;
+
+  /// No description provided for @isnadSuggestChain.
+  ///
+  /// In ar, this message translates to:
+  /// **'اقتراح تقسيم الرواة'**
+  String get isnadSuggestChain;
+
+  /// No description provided for @isnadSuggestNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'اقتراح آلي من صيغ الأداء. راجع كل حلقة، واربطها بهوية راوٍ أو اتركها غير مربوطة.'**
+  String get isnadSuggestNote;
+
+  /// No description provided for @isnadAddLink.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة حلقة'**
+  String get isnadAddLink;
+
+  /// No description provided for @isnadForm.
+  ///
+  /// In ar, this message translates to:
+  /// **'صيغة الأداء'**
+  String get isnadForm;
+
+  /// No description provided for @isnadLinkNarrator.
+  ///
+  /// In ar, this message translates to:
+  /// **'ربط بهوية راوٍ'**
+  String get isnadLinkNarrator;
+
+  /// No description provided for @isnadUnlink.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء الربط'**
+  String get isnadUnlink;
+
+  /// No description provided for @isnadRemove.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف'**
+  String get isnadRemove;
+
+  /// No description provided for @isnadChooseNarrator.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر الراوي'**
+  String get isnadChooseNarrator;
+
+  /// No description provided for @isnadSave.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ'**
+  String get isnadSave;
+
+  /// No description provided for @isnadRequired.
+  ///
+  /// In ar, this message translates to:
+  /// **'مطلوب'**
+  String get isnadRequired;
+
+  /// No description provided for @isnadSaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'حُفظ مسودة'**
+  String get isnadSaved;
+
+  /// No description provided for @isnadBioNeedsSource.
+  ///
+  /// In ar, this message translates to:
+  /// **'الترجمة تحتاج مصدرها'**
+  String get isnadBioNeedsSource;
+
+  /// No description provided for @isnadSaveFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر الحفظ: {error}'**
+  String isnadSaveFailed(String error);
+
+  /// No description provided for @isnadSelectedShared.
+  ///
+  /// In ar, this message translates to:
+  /// **'المشترك بين الطرق المحددة'**
+  String get isnadSelectedShared;
+
+  /// No description provided for @isnadPairHadiths.
+  ///
+  /// In ar, this message translates to:
+  /// **'أحاديث بينهما رواية مباشرة'**
+  String get isnadPairHadiths;
+
+  /// No description provided for @isnadOpenNarrator.
+  ///
+  /// In ar, this message translates to:
+  /// **'صفحة الراوي'**
+  String get isnadOpenNarrator;
+
+  /// No description provided for @isnadHadithsAsNarrator.
+  ///
+  /// In ar, this message translates to:
+  /// **'أحاديثه'**
+  String get isnadHadithsAsNarrator;
+
+  /// No description provided for @isnadHadithsAsSahabi.
+  ///
+  /// In ar, this message translates to:
+  /// **'أحاديثه في آخر الإسناد'**
+  String get isnadHadithsAsSahabi;
+
+  /// No description provided for @isnadHadithsAsMadar.
+  ///
+  /// In ar, this message translates to:
+  /// **'أحاديث هو مدارها'**
+  String get isnadHadithsAsMadar;
+
+  /// No description provided for @isnadMergedInto.
+  ///
+  /// In ar, this message translates to:
+  /// **'دُمج هذا السجل في راوٍ آخر'**
+  String get isnadMergedInto;
+
+  /// No description provided for @isnadNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا شيء بعد'**
+  String get isnadNone;
+
+  /// No description provided for @isnadNotFound.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يُعثر على السجل'**
+  String get isnadNotFound;
 }
 
 class _AppLocalizationsDelegate
