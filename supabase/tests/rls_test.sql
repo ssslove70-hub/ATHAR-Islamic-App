@@ -605,4 +605,61 @@ select pg_temp.expect_count($$select * from public.isnads
 select pg_temp.expect_count($$select * from public.scholarly_revisions
   where row_id = '73000000-0000-4000-8000-000000000001' and action = 'withdraw'$$, 1, 'isnad: withdrawal is logged');
 
+
+-- ================================== دعم المزامنة (20270101000000_sync_support)
+select pg_temp.as_user('00000000-0000-4000-8000-00000000000a');
+insert into public.notes (id, created_at, updated_at, ref_type, ref_key, body, server_updated_at)
+  values ('74000000-0000-4000-8000-000000000001', '2020-01-01', '2020-01-01', 'ayah', '1:1', 'ملاحظة',
+          '1999-01-01');
+select pg_temp.expect_count($$select * from public.notes where id = '74000000-0000-4000-8000-000000000001'
+  and server_updated_at > now() - interval '1 hour'$$, 1,
+  'sync: the server sets server_updated_at, ignoring the client value and old device clocks');
+create temp table t_stamp as select server_updated_at as s from public.notes
+  where id = '74000000-0000-4000-8000-000000000001';
+update public.notes set body = 'ملاحظة 2', server_updated_at = '1999-01-01'
+  where id = '74000000-0000-4000-8000-000000000001';
+select pg_temp.expect_count($$select * from public.notes n, t_stamp
+  where n.id = '74000000-0000-4000-8000-000000000001' and n.server_updated_at > t_stamp.s$$, 1,
+  'sync: every update advances server_updated_at');
+reset role;
+
+-- قرار المعتمد يحرّك المؤشر وإن لم يتغير updated_at.
+select pg_temp.as_owner();
+create temp table t_hadith as select server_updated_at as s from public.hadiths
+  where id = '72000000-0000-4000-8000-000000000002';
+reset role;
+select pg_temp.as_user('00000000-0000-4000-8000-00000000000a');
+insert into public.isnads (id, created_at, updated_at, hadith_id, source_id, raw_text, chain, status)
+  values ('73000000-0000-4000-8000-000000000003', now(), now(), '72000000-0000-4000-8000-000000000002',
+          '70000000-0000-4000-8000-000000000001', 'نص إسناد اختبار 3', '[{"name": "راوي اختبار"}]', 'in_review');
+reset role;
+select pg_temp.as_user('00000000-0000-4000-8000-0000000000e2');
+update public.isnads set status = 'approved' where id = '73000000-0000-4000-8000-000000000003';
+update public.hadiths set status = 'approved' where id = '72000000-0000-4000-8000-000000000002';
+reset role;
+select pg_temp.as_owner();
+select pg_temp.expect_count($$select * from public.hadiths h, t_hadith
+  where h.id = '72000000-0000-4000-8000-000000000002' and h.status = 'approved' and h.server_updated_at > t_hadith.s$$, 1,
+  'sync: an approval decision advances server_updated_at, so other devices pull it');
+reset role;
+
+-- سحب الاعتماد يصل لغير صاحبه بالمعرّف والحالة فقط.
+select pg_temp.as_user('00000000-0000-4000-8000-00000000000b');
+select pg_temp.expect_count($$select * from public.scholarly_withdrawn('2000-01-01')
+  where entity = 'isnads' and id = '73000000-0000-4000-8000-000000000001' and status = 'draft'$$, 1,
+  'sync: a withdrawn approval is reported to other users');
+select pg_temp.expect_count($$select * from public.scholarly_withdrawn('2000-01-01')
+  where id in ('72000000-0000-4000-8000-000000000001', '73000000-0000-4000-8000-000000000003')$$, 0,
+  'sync: approved records are not reported as withdrawn');
+select pg_temp.expect_count($$select * from public.scholarly_withdrawn('2000-01-01')
+  where entity = 'scholarly_sources' and id = '70000000-0000-4000-8000-000000000002'$$, 0,
+  'sync: a record never approved is not revealed');
+select pg_temp.expect_count($$select * from public.scholarly_withdrawn(now() + interval '1 day')$$, 0,
+  'sync: the since cursor limits the result');
+reset role;
+set role anon;
+select pg_temp.expect_denied($$select * from public.scholarly_withdrawn('2000-01-01')$$,
+  'sync: anon cannot call scholarly_withdrawn');
+reset role;
+
 \echo 'ALL RLS TESTS PASSED'
