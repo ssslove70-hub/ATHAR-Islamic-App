@@ -1830,4 +1830,82 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get isnadNotFound => 'Record not found';
+
+  @override
+  String get accountTitle => 'Account and sync';
+
+  @override
+  String get accountSubtitle =>
+      'Keep your data in your account and sync it across devices';
+
+  @override
+  String get accountLocalOnly =>
+      'This build is fully local: your data stays on this device and the app is not connected to a server. Accounts and sync are available in a build configured to connect.';
+
+  @override
+  String get accountGuestNote =>
+      'You are using the app as a guest. When you sign in or create an account, your current data on this device (bookmarks, notes, plans and isnad drafts) moves to your account, and nothing is lost.';
+
+  @override
+  String get accountEmail => 'Email';
+
+  @override
+  String get accountPassword => 'Password (at least 8 characters)';
+
+  @override
+  String get accountSignIn => 'Sign in';
+
+  @override
+  String get accountSignUp => 'Create account';
+
+  @override
+  String get accountInvalidInput =>
+      'Enter a valid email and a password of at least 8 characters.';
+
+  @override
+  String get accountConfirmEmail =>
+      'Account created. Open the confirmation email, then sign in.';
+
+  @override
+  String get accountOffline =>
+      'No internet connection. Your data is saved on the device; sign in when you are back online.';
+
+  @override
+  String get accountRejected =>
+      'Could not sign in: wrong email or password, or the account is not confirmed.';
+
+  @override
+  String get accountFailed => 'Could not reach the server. Try again later.';
+
+  @override
+  String get accountSignedIn => 'Signed in';
+
+  @override
+  String get accountSyncNow => 'Sync now';
+
+  @override
+  String get accountSyncIdle => 'No sync yet in this session';
+
+  @override
+  String get accountSyncDone => 'Synced';
+
+  @override
+  String get accountSyncOffline =>
+      'Offline: changes are saved on the device and sent when you are back online';
+
+  @override
+  String get accountSyncFailed =>
+      'Sync failed this time; changes are kept and it will retry';
+
+  @override
+  String accountSyncCounts(int pushed, int pulled, int pending) {
+    return 'Sent $pushed, received $pulled, waiting $pending';
+  }
+
+  @override
+  String get accountSignOut => 'Sign out';
+
+  @override
+  String get accountSignOutNote =>
+      'After signing out, your account\'s data stays on the device, isolated from the guest, and returns when you sign in again.';
 }

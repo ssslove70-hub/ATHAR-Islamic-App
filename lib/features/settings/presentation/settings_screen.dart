@@ -180,6 +180,16 @@ class SettingsScreen extends ConsumerWidget {
               subtitle: Text(l10n.notificationsSoon),
             ),
           ]),
+          section(l10n.accountTitle, [
+            ListTile(
+              key: const Key('open-account'),
+              leading: const Icon(Icons.cloud_sync_outlined),
+              title: Text(l10n.accountTitle),
+              subtitle: Text(l10n.accountSubtitle),
+              trailing: Icon(chevron),
+              onTap: () => context.push(AppRoutes.account),
+            ),
+          ]),
           section(l10n.settingsSectionPrivacy, [
             ListTile(
               key: const Key('open-privacy'),

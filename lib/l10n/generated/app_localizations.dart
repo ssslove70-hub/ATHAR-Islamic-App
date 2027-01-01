@@ -3321,6 +3321,138 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'لم يُعثر على السجل'**
   String get isnadNotFound;
+
+  /// No description provided for @accountTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحساب والمزامنة'**
+  String get accountTitle;
+
+  /// No description provided for @accountSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ بياناتك في حسابك ومزامنتها بين الأجهزة'**
+  String get accountSubtitle;
+
+  /// No description provided for @accountLocalOnly.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذه النسخة محلية بالكامل: بياناتك على هذا الجهاز فقط، ولم يُربط التطبيق بخادم. تُتاح الحسابات والمزامنة في نسخة مُعدة للاتصال.'**
+  String get accountLocalOnly;
+
+  /// No description provided for @accountGuestNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'أنت تستخدم التطبيق ضيفًا. عند الدخول أو إنشاء حساب تنتقل بياناتك الحالية على هذا الجهاز (العلامات والملاحظات والخطط ومسودات الأسانيد) إلى حسابك، ولا يضيع منها شيء.'**
+  String get accountGuestNote;
+
+  /// No description provided for @accountEmail.
+  ///
+  /// In ar, this message translates to:
+  /// **'البريد الإلكتروني'**
+  String get accountEmail;
+
+  /// No description provided for @accountPassword.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمة المرور (8 أحرف على الأقل)'**
+  String get accountPassword;
+
+  /// No description provided for @accountSignIn.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدخول'**
+  String get accountSignIn;
+
+  /// No description provided for @accountSignUp.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنشاء حساب'**
+  String get accountSignUp;
+
+  /// No description provided for @accountInvalidInput.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل بريدًا صحيحًا وكلمة مرور من 8 أحرف على الأقل.'**
+  String get accountInvalidInput;
+
+  /// No description provided for @accountConfirmEmail.
+  ///
+  /// In ar, this message translates to:
+  /// **'أُنشئ الحساب. افتح رسالة التأكيد في بريدك، ثم ادخل.'**
+  String get accountConfirmEmail;
+
+  /// No description provided for @accountOffline.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا اتصال بالإنترنت. بياناتك محفوظة على الجهاز؛ حاول الدخول عند عودة الاتصال.'**
+  String get accountOffline;
+
+  /// No description provided for @accountRejected.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذر الدخول: البريد أو كلمة المرور غير صحيحة، أو الحساب غير مؤكد.'**
+  String get accountRejected;
+
+  /// No description provided for @accountFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذر الاتصال بالخادم. حاول لاحقًا.'**
+  String get accountFailed;
+
+  /// No description provided for @accountSignedIn.
+  ///
+  /// In ar, this message translates to:
+  /// **'داخل بحسابك'**
+  String get accountSignedIn;
+
+  /// No description provided for @accountSyncNow.
+  ///
+  /// In ar, this message translates to:
+  /// **'زامن الآن'**
+  String get accountSyncNow;
+
+  /// No description provided for @accountSyncIdle.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم تجرِ مزامنة بعد في هذه الجلسة'**
+  String get accountSyncIdle;
+
+  /// No description provided for @accountSyncDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'تمت المزامنة'**
+  String get accountSyncDone;
+
+  /// No description provided for @accountSyncOffline.
+  ///
+  /// In ar, this message translates to:
+  /// **'دون اتصال: التغييرات محفوظة على الجهاز وتُرسل عند عودة الاتصال'**
+  String get accountSyncOffline;
+
+  /// No description provided for @accountSyncFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذرت المزامنة هذه المرة؛ التغييرات محفوظة وستُعاد المحاولة'**
+  String get accountSyncFailed;
+
+  /// No description provided for @accountSyncCounts.
+  ///
+  /// In ar, this message translates to:
+  /// **'أُرسل {pushed}، ووصل {pulled}، وينتظر {pending}'**
+  String accountSyncCounts(int pushed, int pulled, int pending);
+
+  /// No description provided for @accountSignOut.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخروج'**
+  String get accountSignOut;
+
+  /// No description provided for @accountSignOutNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'بعد الخروج تبقى بيانات حسابك على الجهاز معزولة ولا يراها الضيف، وتعود عند الدخول مرة أخرى.'**
+  String get accountSignOutNote;
 }
 
 class _AppLocalizationsDelegate
