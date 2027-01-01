@@ -53,6 +53,10 @@
 | `saved_location` | `lat`, `lng`, `label`, `source` (gps/manual), `saved_at`. **مؤجل إلى مرحلة المزامنة:** موقع الصلاة اليدوي محفوظ حاليًا في `user_settings` (§1.1) |
 | `sync_outbox` | `table`, `row_id`, `op`, `payload`, `attempts` |
 
+### شجرة الأسانيد (المخطط v3)
+
+`scholarly_sources`، `narrators`، `hadiths`، `isnads`، `madars`، `hadith_relations`، `scholarly_revisions` (كلها SyncedRecord تُزامَن)، و`isnad_positions` فهرس محلي مشتق. الترقية من v2 إضافية وقابلة للتكرار. التفاصيل والضوابط العلمية في docs/ISNAD.md.
+
 ### 1.1 إعدادات الصلاة في `user_settings` (الصيغة 1)
 كل القيم نصية. الغياب يعني القيمة الافتراضية، والإعدادات الافتراضية لا تكتب أي صف.
 
@@ -189,6 +193,19 @@ RLS لا يُطبَّق على ما يتجاوزه (service_role ومالك ال
 **صلاحيات العميل:** سُحبت `TRUNCATE` و`TRIGGER` و`REFERENCES` من `anon` و`authenticated`، لأن Supabase يمنحها افتراضيًا وRLS لا يمنع `TRUNCATE`.
 
 الاختبار محليًا دون مشروع سحابي: `supabase/tests/run_local.sh` (§5).
+
+### 4.2 شجرة الأسانيد (`supabase/migrations/20261229000000_isnad_module.sql`)
+
+الجداول تناظر المخطط المحلي v3 (انظر docs/ISNAD.md). الحماية:
+- المؤلف يكتب باسمه المصادق عليه فقط، ولا يولد سجل معتمدًا.
+- المسودات خاصة بصاحبها. المراجع والمعتمد يقرآن ما في المراجعة، والمعتمد مقروء لكل مستخدم مسجل، ولا وصول لـ`anon`.
+- `guard_scholarly` (BEFORE، security definer):
+  - الاعتماد والرد والسحب لـ`sharia_approver` المصادق عليه (`authenticated_actor`) وحده.
+  - لا يقرر في ما كتبه، ولا يغيّر المحتوى مع القرار.
+  - الاعتماد من `in_review` فقط، ويشترط المصدر، والحديث يشترط طريقًا معتمدًا.
+  - المعتمد مقفل حتى يُسحب، وتعديل المؤلف لما في المراجعة يعيده مسودة.
+  - لا حذف فعلي ولا TRUNCATE، و`service_role` لا يعتمد.
+- كل قرار يُسجل في `scholarly_revisions`، وهو إلحاقي.
 
 ## 5. الترحيل (Migrations)
 - محليًا: `schemaVersion` في Drift مع `MigrationStrategy` واختبار لكل ترقية.
