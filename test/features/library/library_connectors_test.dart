@@ -122,20 +122,20 @@ void main() {
         final c = LocalIsnadConnector(() async => repo);
 
         final byMatn = await c.search(const LibraryQuery('اختبار فريد'));
-        expect(byMatn.hits.single.material, MaterialType.hadith);
+        expect(byMatn.hits.single.material, HitMaterial.hadith);
         expect(byMatn.hits.single.excerpt, 'نص اختبار فريد');
         expect(byMatn.hits.single.documentation, DocumentationLevel.draft);
 
         final byName = await c.search(const LibraryQuery('راوي اختبار'));
         final narrator = byName.hits.firstWhere(
-          (x) => x.material == MaterialType.narrator,
+          (x) => x.material == HitMaterial.narrator,
         );
         expect(
           (narrator.work, narrator.edition, narrator.position),
           ('مصدر اختبار', 'طبعة اختبار', '2/7'),
         );
         final critic = byName.hits.firstWhere(
-          (x) => x.material == MaterialType.criticStatement,
+          (x) => x.material == HitMaterial.criticStatement,
         );
         expect(critic.excerpt, 'ناقد اختبار: قول اختبار');
         expect(critic.provenance, HitProvenance.transmitted);

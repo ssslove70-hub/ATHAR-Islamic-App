@@ -32,7 +32,7 @@ class LocalIsnadConnector implements LibraryConnector {
           work: h.title,
           provenance: HitProvenance.userDocumented,
           documentation: _level(h.status),
-          material: MaterialType.hadith,
+          material: HitMaterial.hadith,
           route: AppRoutes.isnadHadith(h.id),
         ),
       );
@@ -49,10 +49,12 @@ class LocalIsnadConnector implements LibraryConnector {
           position: [?n.volume, ?n.page].join('/').isEmpty
               ? null
               : [?n.volume, ?n.page].join('/'),
+          volume: n.volume,
+          page: n.page,
           deathAh: n.deathAh,
           provenance: HitProvenance.userDocumented,
           documentation: _level(n.status),
-          material: MaterialType.narrator,
+          material: HitMaterial.narrator,
           route: AppRoutes.isnadNarrator(n.id),
         ),
       );
@@ -68,9 +70,11 @@ class LocalIsnadConnector implements LibraryConnector {
             position: [?c.volume, ?c.page, ?c.number].join('/').isEmpty
                 ? null
                 : [?c.volume, ?c.page, ?c.number].join('/'),
+            volume: c.volume,
+            page: c.page,
             provenance: HitProvenance.transmitted,
             documentation: _level(c.status),
-            material: MaterialType.criticStatement,
+            material: HitMaterial.criticStatement,
             route: AppRoutes.isnadNarrator(n.id),
           ),
         );

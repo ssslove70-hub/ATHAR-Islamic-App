@@ -115,9 +115,9 @@ class RelayConnector implements LibraryConnector {
             provenance: HitProvenance.transmitted,
             documentation: DocumentationLevel.providerText,
             material: switch (h['type']) {
-              'ayah' => MaterialType.ayah,
-              'hadith' => MaterialType.hadith,
-              _ => MaterialType.other,
+              'ayah' => HitMaterial.ayah,
+              'hadith' => HitMaterial.hadith,
+              _ => HitMaterial.other,
             },
             uri: h['url'] is String ? Uri.tryParse(h['url'] as String) : null,
           ),

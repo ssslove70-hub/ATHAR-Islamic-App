@@ -8,6 +8,7 @@ import '../../../core/widgets/athar_card.dart';
 import '../../../core/widgets/athar_empty_state.dart';
 import '../../../core/widgets/athar_page.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../library/presentation/library_links.dart';
 import '../../research_search/data/external_link_launcher.dart';
 import '../domain/quran_models.dart';
 import '../domain/tafsir_source.dart';
@@ -105,6 +106,8 @@ class _SurahReaderScreenState extends ConsumerState<SurahReaderScreen> {
                   _TafsirCard(ref: current),
                   const SizedBox(height: AtharSpacing.md),
                   _RecitationCard(quran: quran, ayah: current),
+                  const SizedBox(height: AtharSpacing.md),
+                  AyahLibraryCard(surah: current.surah, ayah: current.ayah),
                 ],
               ),
             );

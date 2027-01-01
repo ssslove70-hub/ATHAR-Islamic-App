@@ -3519,6 +3519,534 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'لم يُحفظ شيء: {error}'**
   String isnadImportFailed(String error);
+
+  /// No description provided for @libTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'المكتبة المركزية'**
+  String get libTitle;
+
+  /// No description provided for @libIntro.
+  ///
+  /// In ar, this message translates to:
+  /// **'بحث واحد في مصادر العلوم الشرعية. تظهر نتائج كل مصدر منفصلة بحالتها ومصدرها، ولا يُدمج نص مع غيره.'**
+  String get libIntro;
+
+  /// No description provided for @libQuery.
+  ///
+  /// In ar, this message translates to:
+  /// **'عبارة البحث'**
+  String get libQuery;
+
+  /// No description provided for @libSearch.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث'**
+  String get libSearch;
+
+  /// No description provided for @libFilters.
+  ///
+  /// In ar, this message translates to:
+  /// **'عوامل التصفية'**
+  String get libFilters;
+
+  /// No description provided for @libFilterScience.
+  ///
+  /// In ar, this message translates to:
+  /// **'العلم'**
+  String get libFilterScience;
+
+  /// No description provided for @libFilterSourceType.
+  ///
+  /// In ar, this message translates to:
+  /// **'نوع المصدر'**
+  String get libFilterSourceType;
+
+  /// No description provided for @libFilterMaterial.
+  ///
+  /// In ar, this message translates to:
+  /// **'نوع المادة'**
+  String get libFilterMaterial;
+
+  /// No description provided for @libFilterDocumentation.
+  ///
+  /// In ar, this message translates to:
+  /// **'درجة التوثيق'**
+  String get libFilterDocumentation;
+
+  /// No description provided for @libFilterBook.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكتاب'**
+  String get libFilterBook;
+
+  /// No description provided for @libFilterAuthor.
+  ///
+  /// In ar, this message translates to:
+  /// **'المؤلف'**
+  String get libFilterAuthor;
+
+  /// No description provided for @libFilterEdition.
+  ///
+  /// In ar, this message translates to:
+  /// **'الطبعة'**
+  String get libFilterEdition;
+
+  /// No description provided for @libFilterDeath.
+  ///
+  /// In ar, this message translates to:
+  /// **'الوفاة قبل سنة (هـ)'**
+  String get libFilterDeath;
+
+  /// No description provided for @libSeparateNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'النتائج مفصولة بحسب المصدر. المكتبات الخارجية تُفتح في المتصفح ولا يُنسخ منها شيء.'**
+  String get libSeparateNote;
+
+  /// No description provided for @libFilteredOut.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا نتيجة تطابق عوامل التصفية.'**
+  String get libFilteredOut;
+
+  /// No description provided for @libOpenSearch.
+  ///
+  /// In ar, this message translates to:
+  /// **'افتح البحث في الموقع'**
+  String get libOpenSearch;
+
+  /// No description provided for @libOpenSite.
+  ///
+  /// In ar, this message translates to:
+  /// **'افتح الموقع الرسمي'**
+  String get libOpenSite;
+
+  /// No description provided for @libCopyPhrase.
+  ///
+  /// In ar, this message translates to:
+  /// **'انسخ العبارة'**
+  String get libCopyPhrase;
+
+  /// No description provided for @libOpenInApp.
+  ///
+  /// In ar, this message translates to:
+  /// **'افتح في التطبيق'**
+  String get libOpenInApp;
+
+  /// No description provided for @libSelectForCompare.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر للمقارنة'**
+  String get libSelectForCompare;
+
+  /// No description provided for @libCompare.
+  ///
+  /// In ar, this message translates to:
+  /// **'قارن {count} نصوص'**
+  String libCompare(int count);
+
+  /// No description provided for @libComparison.
+  ///
+  /// In ar, this message translates to:
+  /// **'المقارنة'**
+  String get libComparison;
+
+  /// No description provided for @libComparisonNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل نص بمصدره كما هو. المقارنة عرض فقط، ولا ترجيح آليًا بين النصوص.'**
+  String get libComparisonNote;
+
+  /// No description provided for @libBook.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكتاب'**
+  String get libBook;
+
+  /// No description provided for @libAuthor.
+  ///
+  /// In ar, this message translates to:
+  /// **'المؤلف'**
+  String get libAuthor;
+
+  /// No description provided for @libEdition.
+  ///
+  /// In ar, this message translates to:
+  /// **'الطبعة'**
+  String get libEdition;
+
+  /// No description provided for @libVolume.
+  ///
+  /// In ar, this message translates to:
+  /// **'الجزء'**
+  String get libVolume;
+
+  /// No description provided for @libPage.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصفحة'**
+  String get libPage;
+
+  /// No description provided for @libPosition.
+  ///
+  /// In ar, this message translates to:
+  /// **'الموضع'**
+  String get libPosition;
+
+  /// No description provided for @libSourceLink.
+  ///
+  /// In ar, this message translates to:
+  /// **'رابط المصدر'**
+  String get libSourceLink;
+
+  /// No description provided for @libNotStated.
+  ///
+  /// In ar, this message translates to:
+  /// **'غير مذكور في المصدر'**
+  String get libNotStated;
+
+  /// No description provided for @libRegistry.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجل المكتبات'**
+  String get libRegistry;
+
+  /// No description provided for @libRegistryIntro.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل مصدر بحالة تكامل موثقة وتاريخ آخر تحقق. المتصل هو ما نجح فيه بحث حقيقي فقط.'**
+  String get libRegistryIntro;
+
+  /// No description provided for @libEntries.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} مدخلات'**
+  String libEntries(int count);
+
+  /// No description provided for @libLastVerified.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر تحقق'**
+  String get libLastVerified;
+
+  /// No description provided for @libHeldBy.
+  ///
+  /// In ar, this message translates to:
+  /// **'يوجد في:'**
+  String get libHeldBy;
+
+  /// No description provided for @libCatHadith.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحديث والسنة'**
+  String get libCatHadith;
+
+  /// No description provided for @libCatQuran.
+  ///
+  /// In ar, this message translates to:
+  /// **'القرآن والتفسير'**
+  String get libCatQuran;
+
+  /// No description provided for @libCatFiqh.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفقه وأصوله'**
+  String get libCatFiqh;
+
+  /// No description provided for @libCatAqidah.
+  ///
+  /// In ar, this message translates to:
+  /// **'العقيدة والفرق'**
+  String get libCatAqidah;
+
+  /// No description provided for @libCatRijal.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرجال والتراجم'**
+  String get libCatRijal;
+
+  /// No description provided for @libCatLugha.
+  ///
+  /// In ar, this message translates to:
+  /// **'اللغة العربية'**
+  String get libCatLugha;
+
+  /// No description provided for @libCatTarikh.
+  ///
+  /// In ar, this message translates to:
+  /// **'التاريخ والسيرة'**
+  String get libCatTarikh;
+
+  /// No description provided for @libCatManuscripts.
+  ///
+  /// In ar, this message translates to:
+  /// **'المخطوطات'**
+  String get libCatManuscripts;
+
+  /// No description provided for @libCatGeneral.
+  ///
+  /// In ar, this message translates to:
+  /// **'المكتبات العامة'**
+  String get libCatGeneral;
+
+  /// No description provided for @libStatusConnected.
+  ///
+  /// In ar, this message translates to:
+  /// **'متصل'**
+  String get libStatusConnected;
+
+  /// No description provided for @libStatusNeedsKey.
+  ///
+  /// In ar, this message translates to:
+  /// **'واجهة موثقة تنتظر المفتاح'**
+  String get libStatusNeedsKey;
+
+  /// No description provided for @libStatusMcp.
+  ///
+  /// In ar, this message translates to:
+  /// **'MCP موثق'**
+  String get libStatusMcp;
+
+  /// No description provided for @libStatusExternal.
+  ///
+  /// In ar, this message translates to:
+  /// **'رابط بحث خارجي'**
+  String get libStatusExternal;
+
+  /// No description provided for @libStatusCatalog.
+  ///
+  /// In ar, this message translates to:
+  /// **'فهرسة فقط'**
+  String get libStatusCatalog;
+
+  /// No description provided for @libStatusRights.
+  ///
+  /// In ar, this message translates to:
+  /// **'يحتاج موافقة حقوقية'**
+  String get libStatusRights;
+
+  /// No description provided for @libStatusStudy.
+  ///
+  /// In ar, this message translates to:
+  /// **'قيد الدراسة'**
+  String get libStatusStudy;
+
+  /// No description provided for @libStateOk.
+  ///
+  /// In ar, this message translates to:
+  /// **'نتائج'**
+  String get libStateOk;
+
+  /// No description provided for @libStateEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا نتائج'**
+  String get libStateEmpty;
+
+  /// No description provided for @libStateOffline.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا اتصال'**
+  String get libStateOffline;
+
+  /// No description provided for @libStateFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذر البحث'**
+  String get libStateFailed;
+
+  /// No description provided for @libStateTimedOut.
+  ///
+  /// In ar, this message translates to:
+  /// **'انتهت المهلة'**
+  String get libStateTimedOut;
+
+  /// No description provided for @libStateNeedsKey.
+  ///
+  /// In ar, this message translates to:
+  /// **'ينتظر المفتاح على الخادم'**
+  String get libStateNeedsKey;
+
+  /// No description provided for @libStateNeedsAccount.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل الدخول أولًا'**
+  String get libStateNeedsAccount;
+
+  /// No description provided for @libStateExternal.
+  ///
+  /// In ar, this message translates to:
+  /// **'رابط خارجي'**
+  String get libStateExternal;
+
+  /// No description provided for @libStateRights.
+  ///
+  /// In ar, this message translates to:
+  /// **'ينتظر الموافقة'**
+  String get libStateRights;
+
+  /// No description provided for @libStateNotLinked.
+  ///
+  /// In ar, this message translates to:
+  /// **'العنوان لم يُتحقق منه'**
+  String get libStateNotLinked;
+
+  /// No description provided for @libProvTransmitted.
+  ///
+  /// In ar, this message translates to:
+  /// **'منقول'**
+  String get libProvTransmitted;
+
+  /// No description provided for @libProvUser.
+  ///
+  /// In ar, this message translates to:
+  /// **'توثيق المستخدم'**
+  String get libProvUser;
+
+  /// No description provided for @libProvAutomated.
+  ///
+  /// In ar, this message translates to:
+  /// **'آلي'**
+  String get libProvAutomated;
+
+  /// No description provided for @libDocVerified.
+  ///
+  /// In ar, this message translates to:
+  /// **'نص موثق'**
+  String get libDocVerified;
+
+  /// No description provided for @libDocApproved.
+  ///
+  /// In ar, this message translates to:
+  /// **'معتمد'**
+  String get libDocApproved;
+
+  /// No description provided for @libDocDraft.
+  ///
+  /// In ar, this message translates to:
+  /// **'مسودة'**
+  String get libDocDraft;
+
+  /// No description provided for @libDocProvider.
+  ///
+  /// In ar, this message translates to:
+  /// **'نص المزوّد'**
+  String get libDocProvider;
+
+  /// No description provided for @libMatAyah.
+  ///
+  /// In ar, this message translates to:
+  /// **'آية'**
+  String get libMatAyah;
+
+  /// No description provided for @libMatHadith.
+  ///
+  /// In ar, this message translates to:
+  /// **'حديث'**
+  String get libMatHadith;
+
+  /// No description provided for @libMatNarrator.
+  ///
+  /// In ar, this message translates to:
+  /// **'راوٍ'**
+  String get libMatNarrator;
+
+  /// No description provided for @libMatCritic.
+  ///
+  /// In ar, this message translates to:
+  /// **'قول ناقد'**
+  String get libMatCritic;
+
+  /// No description provided for @libMatBook.
+  ///
+  /// In ar, this message translates to:
+  /// **'كتاب'**
+  String get libMatBook;
+
+  /// No description provided for @libMatOther.
+  ///
+  /// In ar, this message translates to:
+  /// **'أخرى'**
+  String get libMatOther;
+
+  /// No description provided for @libProvBundled.
+  ///
+  /// In ar, this message translates to:
+  /// **'مضمّن'**
+  String get libProvBundled;
+
+  /// No description provided for @libProvLocal.
+  ///
+  /// In ar, this message translates to:
+  /// **'محلي'**
+  String get libProvLocal;
+
+  /// No description provided for @libProvApi.
+  ///
+  /// In ar, this message translates to:
+  /// **'واجهة برمجية'**
+  String get libProvApi;
+
+  /// No description provided for @libProvWebsite.
+  ///
+  /// In ar, this message translates to:
+  /// **'موقع'**
+  String get libProvWebsite;
+
+  /// No description provided for @libProvCatalog.
+  ///
+  /// In ar, this message translates to:
+  /// **'فهرس'**
+  String get libProvCatalog;
+
+  /// No description provided for @libHadithLinks.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحديث في المكتبة'**
+  String get libHadithLinks;
+
+  /// No description provided for @libSearchLibraries.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث في المكتبات'**
+  String get libSearchLibraries;
+
+  /// No description provided for @libRoutes.
+  ///
+  /// In ar, this message translates to:
+  /// **'الطرق ومصادرها'**
+  String get libRoutes;
+
+  /// No description provided for @libNarratorsAndCritics.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرواة وأقوال النقاد'**
+  String get libNarratorsAndCritics;
+
+  /// No description provided for @libHadithWorks.
+  ///
+  /// In ar, this message translates to:
+  /// **'التخريج والعلل والشروح والمصطلح'**
+  String get libHadithWorks;
+
+  /// No description provided for @libNoneDocumented.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يُوثَّق شيء بعد.'**
+  String get libNoneDocumented;
+
+  /// No description provided for @libAyahLinks.
+  ///
+  /// In ar, this message translates to:
+  /// **'الآية في المكتبة'**
+  String get libAyahLinks;
+
+  /// No description provided for @libAyahLinksNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'أحاديث ربطها مصدر بالآية، ومكتبات التفسير وأسباب النزول والقراءات. لا يُعرض نص تفسير حتى يتوفر نص مرخص.'**
+  String get libAyahLinksNote;
 }
 
 class _AppLocalizationsDelegate

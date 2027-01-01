@@ -1917,4 +1917,277 @@ class AppLocalizationsAr extends AppLocalizations {
   String isnadImportFailed(String error) {
     return 'لم يُحفظ شيء: $error';
   }
+
+  @override
+  String get libTitle => 'المكتبة المركزية';
+
+  @override
+  String get libIntro =>
+      'بحث واحد في مصادر العلوم الشرعية. تظهر نتائج كل مصدر منفصلة بحالتها ومصدرها، ولا يُدمج نص مع غيره.';
+
+  @override
+  String get libQuery => 'عبارة البحث';
+
+  @override
+  String get libSearch => 'ابحث';
+
+  @override
+  String get libFilters => 'عوامل التصفية';
+
+  @override
+  String get libFilterScience => 'العلم';
+
+  @override
+  String get libFilterSourceType => 'نوع المصدر';
+
+  @override
+  String get libFilterMaterial => 'نوع المادة';
+
+  @override
+  String get libFilterDocumentation => 'درجة التوثيق';
+
+  @override
+  String get libFilterBook => 'الكتاب';
+
+  @override
+  String get libFilterAuthor => 'المؤلف';
+
+  @override
+  String get libFilterEdition => 'الطبعة';
+
+  @override
+  String get libFilterDeath => 'الوفاة قبل سنة (هـ)';
+
+  @override
+  String get libSeparateNote =>
+      'النتائج مفصولة بحسب المصدر. المكتبات الخارجية تُفتح في المتصفح ولا يُنسخ منها شيء.';
+
+  @override
+  String get libFilteredOut => 'لا نتيجة تطابق عوامل التصفية.';
+
+  @override
+  String get libOpenSearch => 'افتح البحث في الموقع';
+
+  @override
+  String get libOpenSite => 'افتح الموقع الرسمي';
+
+  @override
+  String get libCopyPhrase => 'انسخ العبارة';
+
+  @override
+  String get libOpenInApp => 'افتح في التطبيق';
+
+  @override
+  String get libSelectForCompare => 'اختر للمقارنة';
+
+  @override
+  String libCompare(int count) {
+    return 'قارن $count نصوص';
+  }
+
+  @override
+  String get libComparison => 'المقارنة';
+
+  @override
+  String get libComparisonNote =>
+      'كل نص بمصدره كما هو. المقارنة عرض فقط، ولا ترجيح آليًا بين النصوص.';
+
+  @override
+  String get libBook => 'الكتاب';
+
+  @override
+  String get libAuthor => 'المؤلف';
+
+  @override
+  String get libEdition => 'الطبعة';
+
+  @override
+  String get libVolume => 'الجزء';
+
+  @override
+  String get libPage => 'الصفحة';
+
+  @override
+  String get libPosition => 'الموضع';
+
+  @override
+  String get libSourceLink => 'رابط المصدر';
+
+  @override
+  String get libNotStated => 'غير مذكور في المصدر';
+
+  @override
+  String get libRegistry => 'سجل المكتبات';
+
+  @override
+  String get libRegistryIntro =>
+      'كل مصدر بحالة تكامل موثقة وتاريخ آخر تحقق. المتصل هو ما نجح فيه بحث حقيقي فقط.';
+
+  @override
+  String libEntries(int count) {
+    return '$count مدخلات';
+  }
+
+  @override
+  String get libLastVerified => 'آخر تحقق';
+
+  @override
+  String get libHeldBy => 'يوجد في:';
+
+  @override
+  String get libCatHadith => 'الحديث والسنة';
+
+  @override
+  String get libCatQuran => 'القرآن والتفسير';
+
+  @override
+  String get libCatFiqh => 'الفقه وأصوله';
+
+  @override
+  String get libCatAqidah => 'العقيدة والفرق';
+
+  @override
+  String get libCatRijal => 'الرجال والتراجم';
+
+  @override
+  String get libCatLugha => 'اللغة العربية';
+
+  @override
+  String get libCatTarikh => 'التاريخ والسيرة';
+
+  @override
+  String get libCatManuscripts => 'المخطوطات';
+
+  @override
+  String get libCatGeneral => 'المكتبات العامة';
+
+  @override
+  String get libStatusConnected => 'متصل';
+
+  @override
+  String get libStatusNeedsKey => 'واجهة موثقة تنتظر المفتاح';
+
+  @override
+  String get libStatusMcp => 'MCP موثق';
+
+  @override
+  String get libStatusExternal => 'رابط بحث خارجي';
+
+  @override
+  String get libStatusCatalog => 'فهرسة فقط';
+
+  @override
+  String get libStatusRights => 'يحتاج موافقة حقوقية';
+
+  @override
+  String get libStatusStudy => 'قيد الدراسة';
+
+  @override
+  String get libStateOk => 'نتائج';
+
+  @override
+  String get libStateEmpty => 'لا نتائج';
+
+  @override
+  String get libStateOffline => 'لا اتصال';
+
+  @override
+  String get libStateFailed => 'تعذر البحث';
+
+  @override
+  String get libStateTimedOut => 'انتهت المهلة';
+
+  @override
+  String get libStateNeedsKey => 'ينتظر المفتاح على الخادم';
+
+  @override
+  String get libStateNeedsAccount => 'سجّل الدخول أولًا';
+
+  @override
+  String get libStateExternal => 'رابط خارجي';
+
+  @override
+  String get libStateRights => 'ينتظر الموافقة';
+
+  @override
+  String get libStateNotLinked => 'العنوان لم يُتحقق منه';
+
+  @override
+  String get libProvTransmitted => 'منقول';
+
+  @override
+  String get libProvUser => 'توثيق المستخدم';
+
+  @override
+  String get libProvAutomated => 'آلي';
+
+  @override
+  String get libDocVerified => 'نص موثق';
+
+  @override
+  String get libDocApproved => 'معتمد';
+
+  @override
+  String get libDocDraft => 'مسودة';
+
+  @override
+  String get libDocProvider => 'نص المزوّد';
+
+  @override
+  String get libMatAyah => 'آية';
+
+  @override
+  String get libMatHadith => 'حديث';
+
+  @override
+  String get libMatNarrator => 'راوٍ';
+
+  @override
+  String get libMatCritic => 'قول ناقد';
+
+  @override
+  String get libMatBook => 'كتاب';
+
+  @override
+  String get libMatOther => 'أخرى';
+
+  @override
+  String get libProvBundled => 'مضمّن';
+
+  @override
+  String get libProvLocal => 'محلي';
+
+  @override
+  String get libProvApi => 'واجهة برمجية';
+
+  @override
+  String get libProvWebsite => 'موقع';
+
+  @override
+  String get libProvCatalog => 'فهرس';
+
+  @override
+  String get libHadithLinks => 'الحديث في المكتبة';
+
+  @override
+  String get libSearchLibraries => 'ابحث في المكتبات';
+
+  @override
+  String get libRoutes => 'الطرق ومصادرها';
+
+  @override
+  String get libNarratorsAndCritics => 'الرواة وأقوال النقاد';
+
+  @override
+  String get libHadithWorks => 'التخريج والعلل والشروح والمصطلح';
+
+  @override
+  String get libNoneDocumented => 'لم يُوثَّق شيء بعد.';
+
+  @override
+  String get libAyahLinks => 'الآية في المكتبة';
+
+  @override
+  String get libAyahLinksNote =>
+      'أحاديث ربطها مصدر بالآية، ومكتبات التفسير وأسباب النزول والقراءات. لا يُعرض نص تفسير حتى يتوفر نص مرخص.';
 }

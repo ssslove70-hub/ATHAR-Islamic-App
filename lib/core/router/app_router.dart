@@ -14,6 +14,8 @@ import '../../features/prayer/presentation/prayer_settings_screen.dart';
 import '../../features/qibla/presentation/qibla_screens.dart';
 import '../../features/quran/presentation/quran_screen.dart';
 import '../../features/quran/presentation/surah_reader_screen.dart';
+import '../../features/library/presentation/library_registry_screen.dart';
+import '../../features/library/presentation/library_search_screen.dart';
 import '../../features/research_search/presentation/research_search_screen.dart';
 import '../../features/isnad/presentation/isnad_import_screen.dart';
 import '../../features/isnad/presentation/isnad_editors.dart';
@@ -38,109 +40,126 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       StatefulShellRoute(
         builder: (context, state, shell) => AppShell(navigationShell: shell),
         navigatorContainerBuilder: (context, shell, children) =>
-            FadingBranchContainer(currentIndex: shell.currentIndex, children: children),
+            FadingBranchContainer(
+              currentIndex: shell.currentIndex,
+              children: children,
+            ),
         branches: [
           _branch(AppRoutes.home, (_) => const HomeScreen()),
-          _branch(
-            AppRoutes.quran,
-            (_) => const QuranScreen(),
-            [
-              GoRoute(
-                path: 'surah/:n',
-                pageBuilder: (context, state) => _page(
-                  state,
-                  SurahReaderScreen(
-                    surah: int.tryParse(state.pathParameters['n']!) ?? 0,
-                    initialAyah: int.tryParse(
-                      state.uri.queryParameters['ayah'] ?? '',
-                    ),
+          _branch(AppRoutes.quran, (_) => const QuranScreen(), [
+            GoRoute(
+              path: 'surah/:n',
+              pageBuilder: (context, state) => _page(
+                state,
+                SurahReaderScreen(
+                  surah: int.tryParse(state.pathParameters['n']!) ?? 0,
+                  initialAyah: int.tryParse(
+                    state.uri.queryParameters['ayah'] ?? '',
                   ),
                 ),
               ),
-            ],
-          ),
-          _branch(
-            AppRoutes.memorization,
-            (_) => const MemorizationScreen(),
-            [
-              GoRoute(
-                path: 'tool/:id',
-                pageBuilder: (context, state) => _page(
-                  state,
-                  MemorizationToolScreen(toolId: state.pathParameters['id']!),
+            ),
+          ]),
+          _branch(AppRoutes.memorization, (_) => const MemorizationScreen(), [
+            GoRoute(
+              path: 'tool/:id',
+              pageBuilder: (context, state) => _page(
+                state,
+                MemorizationToolScreen(toolId: state.pathParameters['id']!),
+              ),
+            ),
+          ]),
+          _branch(AppRoutes.sciences, (_) => const SciencesScreen(), [
+            GoRoute(
+              path: 'research-search',
+              pageBuilder: (context, state) =>
+                  _page(state, const ResearchSearchScreen()),
+            ),
+            GoRoute(
+              path: 'library',
+              pageBuilder: (context, state) => _page(
+                state,
+                LibrarySearchScreen(
+                  initialQuery: state.uri.queryParameters['q'] ?? '',
                 ),
               ),
-            ],
-          ),
-          _branch(
-            AppRoutes.sciences,
-            (_) => const SciencesScreen(),
-            [
-              GoRoute(
-                path: 'research-search',
-                pageBuilder: (context, state) => _page(state, const ResearchSearchScreen()),
-              ),
-              GoRoute(
-                path: 'isnad',
-                pageBuilder: (context, state) => _page(state, const IsnadHomeScreen()),
-                routes: [
-                  GoRoute(
-                    path: 'new/hadith',
-                    pageBuilder: (context, state) => _page(state, const HadithEditorScreen()),
+              routes: [
+                GoRoute(
+                  path: 'registry',
+                  pageBuilder: (context, state) =>
+                      _page(state, const LibraryRegistryScreen()),
+                ),
+              ],
+            ),
+            GoRoute(
+              path: 'isnad',
+              pageBuilder: (context, state) =>
+                  _page(state, const IsnadHomeScreen()),
+              routes: [
+                GoRoute(
+                  path: 'new/hadith',
+                  pageBuilder: (context, state) =>
+                      _page(state, const HadithEditorScreen()),
+                ),
+                GoRoute(
+                  path: 'new/narrator',
+                  pageBuilder: (context, state) =>
+                      _page(state, const NarratorEditorScreen()),
+                ),
+                GoRoute(
+                  path: 'new/source',
+                  pageBuilder: (context, state) =>
+                      _page(state, const SourceEditorScreen()),
+                ),
+                GoRoute(
+                  path: 'import',
+                  pageBuilder: (context, state) =>
+                      _page(state, const IsnadImportScreen()),
+                ),
+                GoRoute(
+                  path: 'narrator/:id',
+                  pageBuilder: (context, state) => _page(
+                    state,
+                    NarratorScreen(narratorId: state.pathParameters['id']!),
                   ),
-                  GoRoute(
-                    path: 'new/narrator',
-                    pageBuilder: (context, state) => _page(state, const NarratorEditorScreen()),
+                ),
+                GoRoute(
+                  path: 'hadith/:id',
+                  pageBuilder: (context, state) => _page(
+                    state,
+                    HadithScreen(hadithId: state.pathParameters['id']!),
                   ),
-                  GoRoute(
-                    path: 'new/source',
-                    pageBuilder: (context, state) => _page(state, const SourceEditorScreen()),
-                  ),
-                  GoRoute(
-                    path: 'import',
-                    pageBuilder: (context, state) => _page(state, const IsnadImportScreen()),
-                  ),
-                  GoRoute(
-                    path: 'narrator/:id',
-                    pageBuilder: (context, state) => _page(
-                      state,
-                      NarratorScreen(narratorId: state.pathParameters['id']!),
-                    ),
-                  ),
-                  GoRoute(
-                    path: 'hadith/:id',
-                    pageBuilder: (context, state) => _page(
-                      state,
-                      HadithScreen(hadithId: state.pathParameters['id']!),
-                    ),
-                    routes: [
-                      GoRoute(
-                        path: 'add-isnad',
-                        pageBuilder: (context, state) => _page(
-                          state,
-                          IsnadEditorScreen(hadithId: state.pathParameters['id']!),
+                  routes: [
+                    GoRoute(
+                      path: 'add-isnad',
+                      pageBuilder: (context, state) => _page(
+                        state,
+                        IsnadEditorScreen(
+                          hadithId: state.pathParameters['id']!,
                         ),
                       ),
-                      GoRoute(
-                        path: 'add-madar',
-                        pageBuilder: (context, state) => _page(
-                          state,
-                          MadarEditorScreen(hadithId: state.pathParameters['id']!),
+                    ),
+                    GoRoute(
+                      path: 'add-madar',
+                      pageBuilder: (context, state) => _page(
+                        state,
+                        MadarEditorScreen(
+                          hadithId: state.pathParameters['id']!,
                         ),
                       ),
-                    ],
-                  ),
-                ],
-              ),
-              GoRoute(
-                path: 'section/:id',
-                pageBuilder: (context, state) => _page(
-                  state,
-                  ScienceSectionScreen(sectionId: state.pathParameters['id']!),
+                    ),
+                  ],
                 ),
+              ],
+            ),
+            GoRoute(
+              path: 'section/:id',
+              pageBuilder: (context, state) => _page(
+                state,
+                ScienceSectionScreen(sectionId: state.pathParameters['id']!),
               ),
-            ],
-          ),
+            ),
+          ]),
           _branch(AppRoutes.assistant, (_) => const AssistantScreen()),
         ],
       ),
@@ -188,36 +207,41 @@ StatefulShellBranch _branch(
   String path,
   Widget Function(GoRouterState) screen, [
   List<RouteBase> routes = const [],
-]) =>
-    StatefulShellBranch(
-      routes: [
-        GoRoute(
-          path: path,
-          pageBuilder: (context, state) => NoTransitionPage(child: screen(state)),
-          routes: routes,
-        ),
-      ],
-    );
+]) => StatefulShellBranch(
+  routes: [
+    GoRoute(
+      path: path,
+      pageBuilder: (context, state) => NoTransitionPage(child: screen(state)),
+      routes: routes,
+    ),
+  ],
+);
 
 GoRoute _route(String path, Widget Function(GoRouterState) screen) => GoRoute(
-      path: path,
-      pageBuilder: (context, state) => _page(state, screen(state)),
-    );
+  path: path,
+  pageBuilder: (context, state) => _page(state, screen(state)),
+);
 
 /// انتقال الصفحات: تلاشٍ مع انزلاق خفيف، ويُلغى عند تقليل الحركة.
-Page<void> _page(GoRouterState state, Widget child) => CustomTransitionPage<void>(
+Page<void> _page(GoRouterState state, Widget child) =>
+    CustomTransitionPage<void>(
       key: state.pageKey,
       child: child,
       transitionDuration: const Duration(milliseconds: 280),
       reverseTransitionDuration: const Duration(milliseconds: 220),
       transitionsBuilder: (context, animation, secondary, child) {
         if (MediaQuery.maybeDisableAnimationsOf(context) ?? false) return child;
-        final curved = CurvedAnimation(parent: animation, curve: Curves.easeOutCubic);
+        final curved = CurvedAnimation(
+          parent: animation,
+          curve: Curves.easeOutCubic,
+        );
         return FadeTransition(
           opacity: curved,
           child: SlideTransition(
-            position: Tween(begin: const Offset(0, 0.04), end: Offset.zero)
-                .animate(curved),
+            position: Tween(
+              begin: const Offset(0, 0.04),
+              end: Offset.zero,
+            ).animate(curved),
             child: child,
           ),
         );

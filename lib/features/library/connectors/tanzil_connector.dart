@@ -40,7 +40,7 @@ class TanzilConnector implements LibraryConnector {
           position: '${a.surah}:${a.number}',
           provenance: HitProvenance.transmitted,
           documentation: DocumentationLevel.verifiedText,
-          material: MaterialType.ayah,
+          material: HitMaterial.ayah,
           uri: TanzilAssets.sourceUri,
           route: AppRoutes.quranSurah(a.surah, ayah: a.number),
         ),

@@ -31,7 +31,7 @@ enum DocumentationLevel {
 }
 
 /// نوع المادة (فلتر «نوع المادة»).
-enum MaterialType { ayah, hadith, narrator, criticStatement, book, other }
+enum HitMaterial { ayah, hadith, narrator, criticStatement, book, other }
 
 /// فقرة من مصدر واحد. لا تُدمج فقرات المصادر المختلفة أبدًا.
 class LibraryHit {
@@ -45,6 +45,8 @@ class LibraryHit {
     this.author,
     this.edition,
     this.position,
+    this.volume,
+    this.page,
     this.deathAh,
     this.uri,
     this.route,
@@ -61,11 +63,15 @@ class LibraryHit {
   /// الجزء والصفحة والرقم، أو رقم السورة والآية.
   final String? position;
 
+  /// الجزء والصفحة منفصلين، لعرض المقارنة.
+  final String? volume;
+  final String? page;
+
   /// سنة وفاة المؤلف أو الراوي إن وُثقت (فلتر التاريخ).
   final int? deathAh;
   final HitProvenance provenance;
   final DocumentationLevel documentation;
-  final MaterialType material;
+  final HitMaterial material;
 
   /// رابط الموضع في المصدر الأصلي، إن وُجد.
   final Uri? uri;
