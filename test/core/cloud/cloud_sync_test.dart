@@ -107,6 +107,8 @@ void main() {
         SyncEntity.isnads: db.isnads,
         SyncEntity.madars: db.madars,
         SyncEntity.hadithRelations: db.hadithRelations,
+        SyncEntity.criticStatements: db.criticStatements,
+        SyncEntity.narratorLinks: db.narratorLinks,
         SyncEntity.scholarlyRevisions: db.scholarlyRevisions,
       };
       expect(tables.keys.toSet(), SyncEntity.all.toSet());

@@ -85,9 +85,7 @@ class _IsnadImportState extends ConsumerState<IsnadImportScreen> {
               minLines: 6,
               maxLines: 14,
               textDirection: TextDirection.ltr,
-              style: theme.textTheme.bodySmall?.copyWith(
-                fontFamily: 'monospace',
-              ),
+              style: theme.textTheme.bodySmall,
               decoration: InputDecoration(
                 labelText: l10n.isnadImportPaste,
                 alignLabelWithHint: true,
