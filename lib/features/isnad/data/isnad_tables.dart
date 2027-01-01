@@ -182,3 +182,51 @@ class ScholarlyRevisions extends Table with SyncedRecord {
   TextColumn get note => text().nullable()();
   TextColumn get sourceId => text().nullable()();
 }
+
+/// قول ناقد في راوٍ أو في طريق، بنصه كما في مصدره وموضعه. نقل موثق، لا حكم
+/// من التطبيق: لا يُستخرج منه درجة ولا يُجمع آليًا.
+@TableIndex.sql(
+  'CREATE INDEX IF NOT EXISTS critic_statements_target ON critic_statements (narrator_id, isnad_id)',
+)
+class CriticStatements extends Table with SyncedRecord {
+  TextColumn get narratorId => text().nullable()();
+  TextColumn get isnadId => text().nullable()();
+
+  /// الناقد كما سُمي في المصدر.
+  TextColumn get critic => text().withLength(min: 1, max: 200)();
+
+  /// نص القول حرفًا بحرف.
+  TextColumn get statement => text().withLength(min: 1, max: 5000)();
+  TextColumn get sourceId => text()();
+  TextColumn get volume => text().nullable()();
+  TextColumn get page => text().nullable()();
+  TextColumn get number => text().nullable()();
+  TextColumn get status => text().withDefault(const Constant('draft'))();
+
+  @override
+  List<String> get customConstraints => [
+    "CHECK (status IN ('draft', 'in_review', 'approved', 'rejected'))",
+    'CHECK ((narrator_id IS NULL) <> (isnad_id IS NULL))',
+  ];
+}
+
+/// شيخ وتلميذ بنص كتب الرجال، بعزو. منفصل عمّا يُستنتج من الأسانيد: هذا
+/// منقول موثق، وذاك تحليل عند العرض.
+@TableIndex.sql(
+  'CREATE INDEX IF NOT EXISTS narrator_links_pair ON narrator_links (shaykh_id, student_id)',
+)
+class NarratorLinks extends Table with SyncedRecord {
+  TextColumn get shaykhId => text()();
+  TextColumn get studentId => text()();
+  TextColumn get note => text().nullable()();
+  TextColumn get sourceId => text()();
+  TextColumn get volume => text().nullable()();
+  TextColumn get page => text().nullable()();
+  TextColumn get status => text().withDefault(const Constant('draft'))();
+
+  @override
+  List<String> get customConstraints => [
+    "CHECK (status IN ('draft', 'in_review', 'approved', 'rejected'))",
+    'CHECK (shaykh_id <> student_id)',
+  ];
+}

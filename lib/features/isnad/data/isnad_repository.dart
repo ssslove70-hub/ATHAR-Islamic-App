@@ -576,6 +576,106 @@ class IsnadRepository extends UserDataRepository {
   });
 
   /// متابعة أو شاهد بين حديثين، بتحرير موثق.
+  /// يسجل أن السجل جاء من ملف استيراد، باسم الملف أو وصفه، في سجل المراجعات.
+  Future<void> logImport(String entity, String rowId, String? label) =>
+      _log(entity, rowId, 'import', note: _opt(label));
+
+  /// قول ناقد في راوٍ أو في طريق، بنصه وموضعه. نقل لا حكم: لا يغيّر شيئًا
+  /// في الراوي ولا في الحديث.
+  Future<CriticStatement> addCriticStatement({
+    String? narratorId,
+    String? isnadId,
+    required String critic,
+    required String statement,
+    required Citation citation,
+  }) => db.transaction(() async {
+    if ((narratorId == null) == (isnadId == null)) {
+      throw ArgumentError('a statement is about one narrator or one route');
+    }
+    if (narratorId != null) {
+      await _requireVisible(db.narrators, narratorId, 'narrator');
+    }
+    if (isnadId != null) await _requireVisible(db.isnads, isnadId, 'isnad');
+    await _requireVisible(db.scholarlySources, citation.sourceId, 'source');
+    final t = stamp();
+    final id = newUuidV4();
+    final row = await db
+        .into(db.criticStatements)
+        .insertReturning(
+          CriticStatementsCompanion.insert(
+            id: id,
+            ownerId: ownerId,
+            createdAt: t,
+            updatedAt: t,
+            narratorId: Value(narratorId),
+            isnadId: Value(isnadId),
+            critic: _req(critic, 'critic', max: 200),
+            statement: _req(statement, 'statement', max: 5000),
+            sourceId: citation.sourceId,
+            volume: Value(citation.volume),
+            page: Value(citation.page),
+            number: Value(citation.number),
+          ),
+        );
+    return _created(
+      SyncEntity.criticStatements,
+      id,
+      row,
+      sourceId: citation.sourceId,
+    );
+  });
+
+  /// شيخ وتلميذ بنص كتاب من كتب الرجال، بعزو.
+  Future<NarratorLink> addNarratorLink({
+    required String shaykhId,
+    required String studentId,
+    required Citation citation,
+    String? note,
+  }) => db.transaction(() async {
+    if (shaykhId == studentId) {
+      throw ArgumentError('a narrator is not their own shaykh');
+    }
+    await _requireVisible(db.narrators, shaykhId, 'narrator');
+    await _requireVisible(db.narrators, studentId, 'narrator');
+    await _requireVisible(db.scholarlySources, citation.sourceId, 'source');
+    final t = stamp();
+    final id = newUuidV4();
+    final row = await db
+        .into(db.narratorLinks)
+        .insertReturning(
+          NarratorLinksCompanion.insert(
+            id: id,
+            ownerId: ownerId,
+            createdAt: t,
+            updatedAt: t,
+            shaykhId: shaykhId,
+            studentId: studentId,
+            note: Value(_opt(note)),
+            sourceId: citation.sourceId,
+            volume: Value(citation.volume),
+            page: Value(citation.page),
+          ),
+        );
+    return _created(
+      SyncEntity.narratorLinks,
+      id,
+      row,
+      sourceId: citation.sourceId,
+    );
+  });
+
+  /// أقوال النقاد في راوٍ، بالأحدث أولًا.
+  Future<List<CriticStatement>> criticStatementsOf(String narratorId) =>
+      (db.select(db.criticStatements)
+            ..where(
+              (c) =>
+                  c.narratorId.equals(narratorId) &
+                  c.deletedAt.isNull() &
+                  (c.ownerId.equals(ownerId) | c.status.equals('approved')),
+            )
+            ..orderBy([(c) => OrderingTerm.desc(c.createdAt)]))
+          .get();
+
   Future<HadithRelation> addRelation({
     required String hadithId,
     required String relatedHadithId,

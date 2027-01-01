@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../features/account/presentation/account_screen.dart';
 import '../../features/adhkar/presentation/adhkar_screens.dart';
 import '../../features/assistant/presentation/assistant_screen.dart';
 import '../../features/clock/presentation/calendar_screen.dart';
@@ -14,6 +15,7 @@ import '../../features/qibla/presentation/qibla_screens.dart';
 import '../../features/quran/presentation/quran_screen.dart';
 import '../../features/quran/presentation/surah_reader_screen.dart';
 import '../../features/research_search/presentation/research_search_screen.dart';
+import '../../features/isnad/presentation/isnad_import_screen.dart';
 import '../../features/isnad/presentation/isnad_editors.dart';
 import '../../features/isnad/presentation/isnad_screens.dart';
 import '../../features/sciences/presentation/sciences_screen.dart';
@@ -95,6 +97,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                     pageBuilder: (context, state) => _page(state, const SourceEditorScreen()),
                   ),
                   GoRoute(
+                    path: 'import',
+                    pageBuilder: (context, state) => _page(state, const IsnadImportScreen()),
+                  ),
+                  GoRoute(
                     path: 'narrator/:id',
                     pageBuilder: (context, state) => _page(
                       state,
@@ -171,6 +177,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       _route(AppRoutes.journeys, (_) => const JourneysScreen()),
       _route(AppRoutes.about, (_) => const AboutScreen()),
       _route(AppRoutes.privacy, (_) => const PrivacyScreen()),
+      _route(AppRoutes.account, (_) => const AccountScreen()),
     ],
   );
   ref.onDispose(router.dispose);

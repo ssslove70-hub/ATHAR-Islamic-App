@@ -35,13 +35,15 @@ part 'athar_database.g.dart';
     Madars,
     HadithRelations,
     ScholarlyRevisions,
+    CriticStatements,
+    NarratorLinks,
   ],
 )
 class AtharDatabase extends _$AtharDatabase {
   AtharDatabase(super.executor);
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -97,6 +99,14 @@ class AtharDatabase extends _$AtharDatabase {
         ]) {
           await m.createIndex(index);
         }
+      }
+      // v4: أقوال النقاد وروابط الشيوخ والتلاميذ المنقولة. إضافي، وكل خطوة
+      // قابلة للتكرار (IF NOT EXISTS).
+      if (from < 4) {
+        await m.createTable(criticStatements);
+        await m.createTable(narratorLinks);
+        await m.createIndex(criticStatementsTarget);
+        await m.createIndex(narratorLinksPair);
       }
     },
     beforeOpen: (details) async {

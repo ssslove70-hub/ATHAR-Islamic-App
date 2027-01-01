@@ -24,6 +24,7 @@ abstract final class AppRoutes {
   static const isnadNewHadith = '$isnad/new/hadith';
   static const isnadNewNarrator = '$isnad/new/narrator';
   static const isnadNewSource = '$isnad/new/source';
+  static const isnadImport = '$isnad/import';
 
   /// السورة [surah]، مع آية مختارة اختياريًا.
   static String quranSurah(int surah, {int? ayah}) =>
@@ -43,4 +44,5 @@ abstract final class AppRoutes {
   static const journeys = '/journeys';
   static const about = '/about';
   static const privacy = '/privacy';
+  static const account = '/account';
 }

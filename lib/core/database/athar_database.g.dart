@@ -10268,6 +10268,1614 @@ class ScholarlyRevisionsCompanion extends UpdateCompanion<ScholarlyRevision> {
   }
 }
 
+class $CriticStatementsTable extends CriticStatements
+    with TableInfo<$CriticStatementsTable, CriticStatement> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $CriticStatementsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    additionalChecks: GeneratedColumn.checkTextLength(
+      minTextLength: 36,
+      maxTextLength: 36,
+    ),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _ownerIdMeta = const VerificationMeta(
+    'ownerId',
+  );
+  @override
+  late final GeneratedColumn<String> ownerId = GeneratedColumn<String>(
+    'owner_id',
+    aliasedName,
+    false,
+    additionalChecks: GeneratedColumn.checkTextLength(
+      minTextLength: 1,
+      maxTextLength: 128,
+    ),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> deletedAt = GeneratedColumn<DateTime>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _versionMeta = const VerificationMeta(
+    'version',
+  );
+  @override
+  late final GeneratedColumn<int> version = GeneratedColumn<int>(
+    'version',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(1),
+  );
+  static const VerificationMeta _narratorIdMeta = const VerificationMeta(
+    'narratorId',
+  );
+  @override
+  late final GeneratedColumn<String> narratorId = GeneratedColumn<String>(
+    'narrator_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _isnadIdMeta = const VerificationMeta(
+    'isnadId',
+  );
+  @override
+  late final GeneratedColumn<String> isnadId = GeneratedColumn<String>(
+    'isnad_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _criticMeta = const VerificationMeta('critic');
+  @override
+  late final GeneratedColumn<String> critic = GeneratedColumn<String>(
+    'critic',
+    aliasedName,
+    false,
+    additionalChecks: GeneratedColumn.checkTextLength(
+      minTextLength: 1,
+      maxTextLength: 200,
+    ),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _statementMeta = const VerificationMeta(
+    'statement',
+  );
+  @override
+  late final GeneratedColumn<String> statement = GeneratedColumn<String>(
+    'statement',
+    aliasedName,
+    false,
+    additionalChecks: GeneratedColumn.checkTextLength(
+      minTextLength: 1,
+      maxTextLength: 5000,
+    ),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _sourceIdMeta = const VerificationMeta(
+    'sourceId',
+  );
+  @override
+  late final GeneratedColumn<String> sourceId = GeneratedColumn<String>(
+    'source_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _volumeMeta = const VerificationMeta('volume');
+  @override
+  late final GeneratedColumn<String> volume = GeneratedColumn<String>(
+    'volume',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _pageMeta = const VerificationMeta('page');
+  @override
+  late final GeneratedColumn<String> page = GeneratedColumn<String>(
+    'page',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _numberMeta = const VerificationMeta('number');
+  @override
+  late final GeneratedColumn<String> number = GeneratedColumn<String>(
+    'number',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+    'status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('draft'),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    ownerId,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    version,
+    narratorId,
+    isnadId,
+    critic,
+    statement,
+    sourceId,
+    volume,
+    page,
+    number,
+    status,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'critic_statements';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<CriticStatement> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('owner_id')) {
+      context.handle(
+        _ownerIdMeta,
+        ownerId.isAcceptableOrUnknown(data['owner_id']!, _ownerIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_ownerIdMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    if (data.containsKey('version')) {
+      context.handle(
+        _versionMeta,
+        version.isAcceptableOrUnknown(data['version']!, _versionMeta),
+      );
+    }
+    if (data.containsKey('narrator_id')) {
+      context.handle(
+        _narratorIdMeta,
+        narratorId.isAcceptableOrUnknown(data['narrator_id']!, _narratorIdMeta),
+      );
+    }
+    if (data.containsKey('isnad_id')) {
+      context.handle(
+        _isnadIdMeta,
+        isnadId.isAcceptableOrUnknown(data['isnad_id']!, _isnadIdMeta),
+      );
+    }
+    if (data.containsKey('critic')) {
+      context.handle(
+        _criticMeta,
+        critic.isAcceptableOrUnknown(data['critic']!, _criticMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_criticMeta);
+    }
+    if (data.containsKey('statement')) {
+      context.handle(
+        _statementMeta,
+        statement.isAcceptableOrUnknown(data['statement']!, _statementMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_statementMeta);
+    }
+    if (data.containsKey('source_id')) {
+      context.handle(
+        _sourceIdMeta,
+        sourceId.isAcceptableOrUnknown(data['source_id']!, _sourceIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_sourceIdMeta);
+    }
+    if (data.containsKey('volume')) {
+      context.handle(
+        _volumeMeta,
+        volume.isAcceptableOrUnknown(data['volume']!, _volumeMeta),
+      );
+    }
+    if (data.containsKey('page')) {
+      context.handle(
+        _pageMeta,
+        page.isAcceptableOrUnknown(data['page']!, _pageMeta),
+      );
+    }
+    if (data.containsKey('number')) {
+      context.handle(
+        _numberMeta,
+        number.isAcceptableOrUnknown(data['number']!, _numberMeta),
+      );
+    }
+    if (data.containsKey('status')) {
+      context.handle(
+        _statusMeta,
+        status.isAcceptableOrUnknown(data['status']!, _statusMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  CriticStatement map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return CriticStatement(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      ownerId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}owner_id'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      version: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}version'],
+      )!,
+      narratorId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}narrator_id'],
+      ),
+      isnadId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}isnad_id'],
+      ),
+      critic: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}critic'],
+      )!,
+      statement: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}statement'],
+      )!,
+      sourceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}source_id'],
+      )!,
+      volume: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}volume'],
+      ),
+      page: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}page'],
+      ),
+      number: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}number'],
+      ),
+      status: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}status'],
+      )!,
+    );
+  }
+
+  @override
+  $CriticStatementsTable createAlias(String alias) {
+    return $CriticStatementsTable(attachedDatabase, alias);
+  }
+}
+
+class CriticStatement extends DataClass implements Insertable<CriticStatement> {
+  final String id;
+  final String ownerId;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  final DateTime? deletedAt;
+  final int version;
+  final String? narratorId;
+  final String? isnadId;
+
+  /// الناقد كما سُمي في المصدر.
+  final String critic;
+
+  /// نص القول حرفًا بحرف.
+  final String statement;
+  final String sourceId;
+  final String? volume;
+  final String? page;
+  final String? number;
+  final String status;
+  const CriticStatement({
+    required this.id,
+    required this.ownerId,
+    required this.createdAt,
+    required this.updatedAt,
+    this.deletedAt,
+    required this.version,
+    this.narratorId,
+    this.isnadId,
+    required this.critic,
+    required this.statement,
+    required this.sourceId,
+    this.volume,
+    this.page,
+    this.number,
+    required this.status,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['owner_id'] = Variable<String>(ownerId);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt);
+    }
+    map['version'] = Variable<int>(version);
+    if (!nullToAbsent || narratorId != null) {
+      map['narrator_id'] = Variable<String>(narratorId);
+    }
+    if (!nullToAbsent || isnadId != null) {
+      map['isnad_id'] = Variable<String>(isnadId);
+    }
+    map['critic'] = Variable<String>(critic);
+    map['statement'] = Variable<String>(statement);
+    map['source_id'] = Variable<String>(sourceId);
+    if (!nullToAbsent || volume != null) {
+      map['volume'] = Variable<String>(volume);
+    }
+    if (!nullToAbsent || page != null) {
+      map['page'] = Variable<String>(page);
+    }
+    if (!nullToAbsent || number != null) {
+      map['number'] = Variable<String>(number);
+    }
+    map['status'] = Variable<String>(status);
+    return map;
+  }
+
+  CriticStatementsCompanion toCompanion(bool nullToAbsent) {
+    return CriticStatementsCompanion(
+      id: Value(id),
+      ownerId: Value(ownerId),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      version: Value(version),
+      narratorId: narratorId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(narratorId),
+      isnadId: isnadId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(isnadId),
+      critic: Value(critic),
+      statement: Value(statement),
+      sourceId: Value(sourceId),
+      volume: volume == null && nullToAbsent
+          ? const Value.absent()
+          : Value(volume),
+      page: page == null && nullToAbsent ? const Value.absent() : Value(page),
+      number: number == null && nullToAbsent
+          ? const Value.absent()
+          : Value(number),
+      status: Value(status),
+    );
+  }
+
+  factory CriticStatement.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return CriticStatement(
+      id: serializer.fromJson<String>(json['id']),
+      ownerId: serializer.fromJson<String>(json['ownerId']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
+      version: serializer.fromJson<int>(json['version']),
+      narratorId: serializer.fromJson<String?>(json['narratorId']),
+      isnadId: serializer.fromJson<String?>(json['isnadId']),
+      critic: serializer.fromJson<String>(json['critic']),
+      statement: serializer.fromJson<String>(json['statement']),
+      sourceId: serializer.fromJson<String>(json['sourceId']),
+      volume: serializer.fromJson<String?>(json['volume']),
+      page: serializer.fromJson<String?>(json['page']),
+      number: serializer.fromJson<String?>(json['number']),
+      status: serializer.fromJson<String>(json['status']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'ownerId': serializer.toJson<String>(ownerId),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'deletedAt': serializer.toJson<DateTime?>(deletedAt),
+      'version': serializer.toJson<int>(version),
+      'narratorId': serializer.toJson<String?>(narratorId),
+      'isnadId': serializer.toJson<String?>(isnadId),
+      'critic': serializer.toJson<String>(critic),
+      'statement': serializer.toJson<String>(statement),
+      'sourceId': serializer.toJson<String>(sourceId),
+      'volume': serializer.toJson<String?>(volume),
+      'page': serializer.toJson<String?>(page),
+      'number': serializer.toJson<String?>(number),
+      'status': serializer.toJson<String>(status),
+    };
+  }
+
+  CriticStatement copyWith({
+    String? id,
+    String? ownerId,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    Value<DateTime?> deletedAt = const Value.absent(),
+    int? version,
+    Value<String?> narratorId = const Value.absent(),
+    Value<String?> isnadId = const Value.absent(),
+    String? critic,
+    String? statement,
+    String? sourceId,
+    Value<String?> volume = const Value.absent(),
+    Value<String?> page = const Value.absent(),
+    Value<String?> number = const Value.absent(),
+    String? status,
+  }) => CriticStatement(
+    id: id ?? this.id,
+    ownerId: ownerId ?? this.ownerId,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    version: version ?? this.version,
+    narratorId: narratorId.present ? narratorId.value : this.narratorId,
+    isnadId: isnadId.present ? isnadId.value : this.isnadId,
+    critic: critic ?? this.critic,
+    statement: statement ?? this.statement,
+    sourceId: sourceId ?? this.sourceId,
+    volume: volume.present ? volume.value : this.volume,
+    page: page.present ? page.value : this.page,
+    number: number.present ? number.value : this.number,
+    status: status ?? this.status,
+  );
+  CriticStatement copyWithCompanion(CriticStatementsCompanion data) {
+    return CriticStatement(
+      id: data.id.present ? data.id.value : this.id,
+      ownerId: data.ownerId.present ? data.ownerId.value : this.ownerId,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      version: data.version.present ? data.version.value : this.version,
+      narratorId: data.narratorId.present
+          ? data.narratorId.value
+          : this.narratorId,
+      isnadId: data.isnadId.present ? data.isnadId.value : this.isnadId,
+      critic: data.critic.present ? data.critic.value : this.critic,
+      statement: data.statement.present ? data.statement.value : this.statement,
+      sourceId: data.sourceId.present ? data.sourceId.value : this.sourceId,
+      volume: data.volume.present ? data.volume.value : this.volume,
+      page: data.page.present ? data.page.value : this.page,
+      number: data.number.present ? data.number.value : this.number,
+      status: data.status.present ? data.status.value : this.status,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CriticStatement(')
+          ..write('id: $id, ')
+          ..write('ownerId: $ownerId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('version: $version, ')
+          ..write('narratorId: $narratorId, ')
+          ..write('isnadId: $isnadId, ')
+          ..write('critic: $critic, ')
+          ..write('statement: $statement, ')
+          ..write('sourceId: $sourceId, ')
+          ..write('volume: $volume, ')
+          ..write('page: $page, ')
+          ..write('number: $number, ')
+          ..write('status: $status')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    ownerId,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    version,
+    narratorId,
+    isnadId,
+    critic,
+    statement,
+    sourceId,
+    volume,
+    page,
+    number,
+    status,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is CriticStatement &&
+          other.id == this.id &&
+          other.ownerId == this.ownerId &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.version == this.version &&
+          other.narratorId == this.narratorId &&
+          other.isnadId == this.isnadId &&
+          other.critic == this.critic &&
+          other.statement == this.statement &&
+          other.sourceId == this.sourceId &&
+          other.volume == this.volume &&
+          other.page == this.page &&
+          other.number == this.number &&
+          other.status == this.status);
+}
+
+class CriticStatementsCompanion extends UpdateCompanion<CriticStatement> {
+  final Value<String> id;
+  final Value<String> ownerId;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<DateTime?> deletedAt;
+  final Value<int> version;
+  final Value<String?> narratorId;
+  final Value<String?> isnadId;
+  final Value<String> critic;
+  final Value<String> statement;
+  final Value<String> sourceId;
+  final Value<String?> volume;
+  final Value<String?> page;
+  final Value<String?> number;
+  final Value<String> status;
+  final Value<int> rowid;
+  const CriticStatementsCompanion({
+    this.id = const Value.absent(),
+    this.ownerId = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.version = const Value.absent(),
+    this.narratorId = const Value.absent(),
+    this.isnadId = const Value.absent(),
+    this.critic = const Value.absent(),
+    this.statement = const Value.absent(),
+    this.sourceId = const Value.absent(),
+    this.volume = const Value.absent(),
+    this.page = const Value.absent(),
+    this.number = const Value.absent(),
+    this.status = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  CriticStatementsCompanion.insert({
+    required String id,
+    required String ownerId,
+    required DateTime createdAt,
+    required DateTime updatedAt,
+    this.deletedAt = const Value.absent(),
+    this.version = const Value.absent(),
+    this.narratorId = const Value.absent(),
+    this.isnadId = const Value.absent(),
+    required String critic,
+    required String statement,
+    required String sourceId,
+    this.volume = const Value.absent(),
+    this.page = const Value.absent(),
+    this.number = const Value.absent(),
+    this.status = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       ownerId = Value(ownerId),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt),
+       critic = Value(critic),
+       statement = Value(statement),
+       sourceId = Value(sourceId);
+  static Insertable<CriticStatement> custom({
+    Expression<String>? id,
+    Expression<String>? ownerId,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<DateTime>? deletedAt,
+    Expression<int>? version,
+    Expression<String>? narratorId,
+    Expression<String>? isnadId,
+    Expression<String>? critic,
+    Expression<String>? statement,
+    Expression<String>? sourceId,
+    Expression<String>? volume,
+    Expression<String>? page,
+    Expression<String>? number,
+    Expression<String>? status,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (ownerId != null) 'owner_id': ownerId,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (version != null) 'version': version,
+      if (narratorId != null) 'narrator_id': narratorId,
+      if (isnadId != null) 'isnad_id': isnadId,
+      if (critic != null) 'critic': critic,
+      if (statement != null) 'statement': statement,
+      if (sourceId != null) 'source_id': sourceId,
+      if (volume != null) 'volume': volume,
+      if (page != null) 'page': page,
+      if (number != null) 'number': number,
+      if (status != null) 'status': status,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  CriticStatementsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? ownerId,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<DateTime?>? deletedAt,
+    Value<int>? version,
+    Value<String?>? narratorId,
+    Value<String?>? isnadId,
+    Value<String>? critic,
+    Value<String>? statement,
+    Value<String>? sourceId,
+    Value<String?>? volume,
+    Value<String?>? page,
+    Value<String?>? number,
+    Value<String>? status,
+    Value<int>? rowid,
+  }) {
+    return CriticStatementsCompanion(
+      id: id ?? this.id,
+      ownerId: ownerId ?? this.ownerId,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      version: version ?? this.version,
+      narratorId: narratorId ?? this.narratorId,
+      isnadId: isnadId ?? this.isnadId,
+      critic: critic ?? this.critic,
+      statement: statement ?? this.statement,
+      sourceId: sourceId ?? this.sourceId,
+      volume: volume ?? this.volume,
+      page: page ?? this.page,
+      number: number ?? this.number,
+      status: status ?? this.status,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (ownerId.present) {
+      map['owner_id'] = Variable<String>(ownerId.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt.value);
+    }
+    if (version.present) {
+      map['version'] = Variable<int>(version.value);
+    }
+    if (narratorId.present) {
+      map['narrator_id'] = Variable<String>(narratorId.value);
+    }
+    if (isnadId.present) {
+      map['isnad_id'] = Variable<String>(isnadId.value);
+    }
+    if (critic.present) {
+      map['critic'] = Variable<String>(critic.value);
+    }
+    if (statement.present) {
+      map['statement'] = Variable<String>(statement.value);
+    }
+    if (sourceId.present) {
+      map['source_id'] = Variable<String>(sourceId.value);
+    }
+    if (volume.present) {
+      map['volume'] = Variable<String>(volume.value);
+    }
+    if (page.present) {
+      map['page'] = Variable<String>(page.value);
+    }
+    if (number.present) {
+      map['number'] = Variable<String>(number.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CriticStatementsCompanion(')
+          ..write('id: $id, ')
+          ..write('ownerId: $ownerId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('version: $version, ')
+          ..write('narratorId: $narratorId, ')
+          ..write('isnadId: $isnadId, ')
+          ..write('critic: $critic, ')
+          ..write('statement: $statement, ')
+          ..write('sourceId: $sourceId, ')
+          ..write('volume: $volume, ')
+          ..write('page: $page, ')
+          ..write('number: $number, ')
+          ..write('status: $status, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $NarratorLinksTable extends NarratorLinks
+    with TableInfo<$NarratorLinksTable, NarratorLink> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $NarratorLinksTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    additionalChecks: GeneratedColumn.checkTextLength(
+      minTextLength: 36,
+      maxTextLength: 36,
+    ),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _ownerIdMeta = const VerificationMeta(
+    'ownerId',
+  );
+  @override
+  late final GeneratedColumn<String> ownerId = GeneratedColumn<String>(
+    'owner_id',
+    aliasedName,
+    false,
+    additionalChecks: GeneratedColumn.checkTextLength(
+      minTextLength: 1,
+      maxTextLength: 128,
+    ),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> deletedAt = GeneratedColumn<DateTime>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _versionMeta = const VerificationMeta(
+    'version',
+  );
+  @override
+  late final GeneratedColumn<int> version = GeneratedColumn<int>(
+    'version',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(1),
+  );
+  static const VerificationMeta _shaykhIdMeta = const VerificationMeta(
+    'shaykhId',
+  );
+  @override
+  late final GeneratedColumn<String> shaykhId = GeneratedColumn<String>(
+    'shaykh_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _studentIdMeta = const VerificationMeta(
+    'studentId',
+  );
+  @override
+  late final GeneratedColumn<String> studentId = GeneratedColumn<String>(
+    'student_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _noteMeta = const VerificationMeta('note');
+  @override
+  late final GeneratedColumn<String> note = GeneratedColumn<String>(
+    'note',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _sourceIdMeta = const VerificationMeta(
+    'sourceId',
+  );
+  @override
+  late final GeneratedColumn<String> sourceId = GeneratedColumn<String>(
+    'source_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _volumeMeta = const VerificationMeta('volume');
+  @override
+  late final GeneratedColumn<String> volume = GeneratedColumn<String>(
+    'volume',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _pageMeta = const VerificationMeta('page');
+  @override
+  late final GeneratedColumn<String> page = GeneratedColumn<String>(
+    'page',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+    'status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('draft'),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    ownerId,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    version,
+    shaykhId,
+    studentId,
+    note,
+    sourceId,
+    volume,
+    page,
+    status,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'narrator_links';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<NarratorLink> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('owner_id')) {
+      context.handle(
+        _ownerIdMeta,
+        ownerId.isAcceptableOrUnknown(data['owner_id']!, _ownerIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_ownerIdMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    if (data.containsKey('version')) {
+      context.handle(
+        _versionMeta,
+        version.isAcceptableOrUnknown(data['version']!, _versionMeta),
+      );
+    }
+    if (data.containsKey('shaykh_id')) {
+      context.handle(
+        _shaykhIdMeta,
+        shaykhId.isAcceptableOrUnknown(data['shaykh_id']!, _shaykhIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_shaykhIdMeta);
+    }
+    if (data.containsKey('student_id')) {
+      context.handle(
+        _studentIdMeta,
+        studentId.isAcceptableOrUnknown(data['student_id']!, _studentIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_studentIdMeta);
+    }
+    if (data.containsKey('note')) {
+      context.handle(
+        _noteMeta,
+        note.isAcceptableOrUnknown(data['note']!, _noteMeta),
+      );
+    }
+    if (data.containsKey('source_id')) {
+      context.handle(
+        _sourceIdMeta,
+        sourceId.isAcceptableOrUnknown(data['source_id']!, _sourceIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_sourceIdMeta);
+    }
+    if (data.containsKey('volume')) {
+      context.handle(
+        _volumeMeta,
+        volume.isAcceptableOrUnknown(data['volume']!, _volumeMeta),
+      );
+    }
+    if (data.containsKey('page')) {
+      context.handle(
+        _pageMeta,
+        page.isAcceptableOrUnknown(data['page']!, _pageMeta),
+      );
+    }
+    if (data.containsKey('status')) {
+      context.handle(
+        _statusMeta,
+        status.isAcceptableOrUnknown(data['status']!, _statusMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  NarratorLink map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return NarratorLink(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      ownerId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}owner_id'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      version: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}version'],
+      )!,
+      shaykhId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}shaykh_id'],
+      )!,
+      studentId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}student_id'],
+      )!,
+      note: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}note'],
+      ),
+      sourceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}source_id'],
+      )!,
+      volume: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}volume'],
+      ),
+      page: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}page'],
+      ),
+      status: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}status'],
+      )!,
+    );
+  }
+
+  @override
+  $NarratorLinksTable createAlias(String alias) {
+    return $NarratorLinksTable(attachedDatabase, alias);
+  }
+}
+
+class NarratorLink extends DataClass implements Insertable<NarratorLink> {
+  final String id;
+  final String ownerId;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  final DateTime? deletedAt;
+  final int version;
+  final String shaykhId;
+  final String studentId;
+  final String? note;
+  final String sourceId;
+  final String? volume;
+  final String? page;
+  final String status;
+  const NarratorLink({
+    required this.id,
+    required this.ownerId,
+    required this.createdAt,
+    required this.updatedAt,
+    this.deletedAt,
+    required this.version,
+    required this.shaykhId,
+    required this.studentId,
+    this.note,
+    required this.sourceId,
+    this.volume,
+    this.page,
+    required this.status,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['owner_id'] = Variable<String>(ownerId);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt);
+    }
+    map['version'] = Variable<int>(version);
+    map['shaykh_id'] = Variable<String>(shaykhId);
+    map['student_id'] = Variable<String>(studentId);
+    if (!nullToAbsent || note != null) {
+      map['note'] = Variable<String>(note);
+    }
+    map['source_id'] = Variable<String>(sourceId);
+    if (!nullToAbsent || volume != null) {
+      map['volume'] = Variable<String>(volume);
+    }
+    if (!nullToAbsent || page != null) {
+      map['page'] = Variable<String>(page);
+    }
+    map['status'] = Variable<String>(status);
+    return map;
+  }
+
+  NarratorLinksCompanion toCompanion(bool nullToAbsent) {
+    return NarratorLinksCompanion(
+      id: Value(id),
+      ownerId: Value(ownerId),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      version: Value(version),
+      shaykhId: Value(shaykhId),
+      studentId: Value(studentId),
+      note: note == null && nullToAbsent ? const Value.absent() : Value(note),
+      sourceId: Value(sourceId),
+      volume: volume == null && nullToAbsent
+          ? const Value.absent()
+          : Value(volume),
+      page: page == null && nullToAbsent ? const Value.absent() : Value(page),
+      status: Value(status),
+    );
+  }
+
+  factory NarratorLink.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return NarratorLink(
+      id: serializer.fromJson<String>(json['id']),
+      ownerId: serializer.fromJson<String>(json['ownerId']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
+      version: serializer.fromJson<int>(json['version']),
+      shaykhId: serializer.fromJson<String>(json['shaykhId']),
+      studentId: serializer.fromJson<String>(json['studentId']),
+      note: serializer.fromJson<String?>(json['note']),
+      sourceId: serializer.fromJson<String>(json['sourceId']),
+      volume: serializer.fromJson<String?>(json['volume']),
+      page: serializer.fromJson<String?>(json['page']),
+      status: serializer.fromJson<String>(json['status']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'ownerId': serializer.toJson<String>(ownerId),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'deletedAt': serializer.toJson<DateTime?>(deletedAt),
+      'version': serializer.toJson<int>(version),
+      'shaykhId': serializer.toJson<String>(shaykhId),
+      'studentId': serializer.toJson<String>(studentId),
+      'note': serializer.toJson<String?>(note),
+      'sourceId': serializer.toJson<String>(sourceId),
+      'volume': serializer.toJson<String?>(volume),
+      'page': serializer.toJson<String?>(page),
+      'status': serializer.toJson<String>(status),
+    };
+  }
+
+  NarratorLink copyWith({
+    String? id,
+    String? ownerId,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    Value<DateTime?> deletedAt = const Value.absent(),
+    int? version,
+    String? shaykhId,
+    String? studentId,
+    Value<String?> note = const Value.absent(),
+    String? sourceId,
+    Value<String?> volume = const Value.absent(),
+    Value<String?> page = const Value.absent(),
+    String? status,
+  }) => NarratorLink(
+    id: id ?? this.id,
+    ownerId: ownerId ?? this.ownerId,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    version: version ?? this.version,
+    shaykhId: shaykhId ?? this.shaykhId,
+    studentId: studentId ?? this.studentId,
+    note: note.present ? note.value : this.note,
+    sourceId: sourceId ?? this.sourceId,
+    volume: volume.present ? volume.value : this.volume,
+    page: page.present ? page.value : this.page,
+    status: status ?? this.status,
+  );
+  NarratorLink copyWithCompanion(NarratorLinksCompanion data) {
+    return NarratorLink(
+      id: data.id.present ? data.id.value : this.id,
+      ownerId: data.ownerId.present ? data.ownerId.value : this.ownerId,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      version: data.version.present ? data.version.value : this.version,
+      shaykhId: data.shaykhId.present ? data.shaykhId.value : this.shaykhId,
+      studentId: data.studentId.present ? data.studentId.value : this.studentId,
+      note: data.note.present ? data.note.value : this.note,
+      sourceId: data.sourceId.present ? data.sourceId.value : this.sourceId,
+      volume: data.volume.present ? data.volume.value : this.volume,
+      page: data.page.present ? data.page.value : this.page,
+      status: data.status.present ? data.status.value : this.status,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('NarratorLink(')
+          ..write('id: $id, ')
+          ..write('ownerId: $ownerId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('version: $version, ')
+          ..write('shaykhId: $shaykhId, ')
+          ..write('studentId: $studentId, ')
+          ..write('note: $note, ')
+          ..write('sourceId: $sourceId, ')
+          ..write('volume: $volume, ')
+          ..write('page: $page, ')
+          ..write('status: $status')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    ownerId,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    version,
+    shaykhId,
+    studentId,
+    note,
+    sourceId,
+    volume,
+    page,
+    status,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is NarratorLink &&
+          other.id == this.id &&
+          other.ownerId == this.ownerId &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.version == this.version &&
+          other.shaykhId == this.shaykhId &&
+          other.studentId == this.studentId &&
+          other.note == this.note &&
+          other.sourceId == this.sourceId &&
+          other.volume == this.volume &&
+          other.page == this.page &&
+          other.status == this.status);
+}
+
+class NarratorLinksCompanion extends UpdateCompanion<NarratorLink> {
+  final Value<String> id;
+  final Value<String> ownerId;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<DateTime?> deletedAt;
+  final Value<int> version;
+  final Value<String> shaykhId;
+  final Value<String> studentId;
+  final Value<String?> note;
+  final Value<String> sourceId;
+  final Value<String?> volume;
+  final Value<String?> page;
+  final Value<String> status;
+  final Value<int> rowid;
+  const NarratorLinksCompanion({
+    this.id = const Value.absent(),
+    this.ownerId = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.version = const Value.absent(),
+    this.shaykhId = const Value.absent(),
+    this.studentId = const Value.absent(),
+    this.note = const Value.absent(),
+    this.sourceId = const Value.absent(),
+    this.volume = const Value.absent(),
+    this.page = const Value.absent(),
+    this.status = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  NarratorLinksCompanion.insert({
+    required String id,
+    required String ownerId,
+    required DateTime createdAt,
+    required DateTime updatedAt,
+    this.deletedAt = const Value.absent(),
+    this.version = const Value.absent(),
+    required String shaykhId,
+    required String studentId,
+    this.note = const Value.absent(),
+    required String sourceId,
+    this.volume = const Value.absent(),
+    this.page = const Value.absent(),
+    this.status = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       ownerId = Value(ownerId),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt),
+       shaykhId = Value(shaykhId),
+       studentId = Value(studentId),
+       sourceId = Value(sourceId);
+  static Insertable<NarratorLink> custom({
+    Expression<String>? id,
+    Expression<String>? ownerId,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<DateTime>? deletedAt,
+    Expression<int>? version,
+    Expression<String>? shaykhId,
+    Expression<String>? studentId,
+    Expression<String>? note,
+    Expression<String>? sourceId,
+    Expression<String>? volume,
+    Expression<String>? page,
+    Expression<String>? status,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (ownerId != null) 'owner_id': ownerId,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (version != null) 'version': version,
+      if (shaykhId != null) 'shaykh_id': shaykhId,
+      if (studentId != null) 'student_id': studentId,
+      if (note != null) 'note': note,
+      if (sourceId != null) 'source_id': sourceId,
+      if (volume != null) 'volume': volume,
+      if (page != null) 'page': page,
+      if (status != null) 'status': status,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  NarratorLinksCompanion copyWith({
+    Value<String>? id,
+    Value<String>? ownerId,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<DateTime?>? deletedAt,
+    Value<int>? version,
+    Value<String>? shaykhId,
+    Value<String>? studentId,
+    Value<String?>? note,
+    Value<String>? sourceId,
+    Value<String?>? volume,
+    Value<String?>? page,
+    Value<String>? status,
+    Value<int>? rowid,
+  }) {
+    return NarratorLinksCompanion(
+      id: id ?? this.id,
+      ownerId: ownerId ?? this.ownerId,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      version: version ?? this.version,
+      shaykhId: shaykhId ?? this.shaykhId,
+      studentId: studentId ?? this.studentId,
+      note: note ?? this.note,
+      sourceId: sourceId ?? this.sourceId,
+      volume: volume ?? this.volume,
+      page: page ?? this.page,
+      status: status ?? this.status,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (ownerId.present) {
+      map['owner_id'] = Variable<String>(ownerId.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt.value);
+    }
+    if (version.present) {
+      map['version'] = Variable<int>(version.value);
+    }
+    if (shaykhId.present) {
+      map['shaykh_id'] = Variable<String>(shaykhId.value);
+    }
+    if (studentId.present) {
+      map['student_id'] = Variable<String>(studentId.value);
+    }
+    if (note.present) {
+      map['note'] = Variable<String>(note.value);
+    }
+    if (sourceId.present) {
+      map['source_id'] = Variable<String>(sourceId.value);
+    }
+    if (volume.present) {
+      map['volume'] = Variable<String>(volume.value);
+    }
+    if (page.present) {
+      map['page'] = Variable<String>(page.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('NarratorLinksCompanion(')
+          ..write('id: $id, ')
+          ..write('ownerId: $ownerId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('version: $version, ')
+          ..write('shaykhId: $shaykhId, ')
+          ..write('studentId: $studentId, ')
+          ..write('note: $note, ')
+          ..write('sourceId: $sourceId, ')
+          ..write('volume: $volume, ')
+          ..write('page: $page, ')
+          ..write('status: $status, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AtharDatabase extends GeneratedDatabase {
   _$AtharDatabase(QueryExecutor e) : super(e);
   $AtharDatabaseManager get managers => $AtharDatabaseManager(this);
@@ -10299,6 +11907,10 @@ abstract class _$AtharDatabase extends GeneratedDatabase {
   );
   late final $ScholarlyRevisionsTable scholarlyRevisions =
       $ScholarlyRevisionsTable(this);
+  late final $CriticStatementsTable criticStatements = $CriticStatementsTable(
+    this,
+  );
+  late final $NarratorLinksTable narratorLinks = $NarratorLinksTable(this);
   late final Index tasbeehSessionsSingleActive = Index(
     'tasbeeh_sessions_single_active',
     'CREATE UNIQUE INDEX tasbeeh_sessions_single_active ON tasbeeh_sessions ((1)) WHERE ended_at IS NULL',
@@ -10359,6 +11971,14 @@ abstract class _$AtharDatabase extends GeneratedDatabase {
     'scholarly_revisions_row',
     'CREATE INDEX IF NOT EXISTS scholarly_revisions_row ON scholarly_revisions (entity, row_id)',
   );
+  late final Index criticStatementsTarget = Index(
+    'critic_statements_target',
+    'CREATE INDEX IF NOT EXISTS critic_statements_target ON critic_statements (narrator_id, isnad_id)',
+  );
+  late final Index narratorLinksPair = Index(
+    'narrator_links_pair',
+    'CREATE INDEX IF NOT EXISTS narrator_links_pair ON narrator_links (shaykh_id, student_id)',
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -10381,6 +12001,8 @@ abstract class _$AtharDatabase extends GeneratedDatabase {
     madars,
     hadithRelations,
     scholarlyRevisions,
+    criticStatements,
+    narratorLinks,
     tasbeehSessionsSingleActive,
     bookmarksOwnerRef,
     favoritesOwnerRef,
@@ -10396,6 +12018,8 @@ abstract class _$AtharDatabase extends GeneratedDatabase {
     isnadPositionsName,
     madarsHadith,
     scholarlyRevisionsRow,
+    criticStatementsTarget,
+    narratorLinksPair,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -15743,6 +17367,780 @@ typedef $$ScholarlyRevisionsTableProcessedTableManager =
       ScholarlyRevision,
       PrefetchHooks Function()
     >;
+typedef $$CriticStatementsTableCreateCompanionBuilder =
+    CriticStatementsCompanion Function({
+      required String id,
+      required String ownerId,
+      required DateTime createdAt,
+      required DateTime updatedAt,
+      Value<DateTime?> deletedAt,
+      Value<int> version,
+      Value<String?> narratorId,
+      Value<String?> isnadId,
+      required String critic,
+      required String statement,
+      required String sourceId,
+      Value<String?> volume,
+      Value<String?> page,
+      Value<String?> number,
+      Value<String> status,
+      Value<int> rowid,
+    });
+typedef $$CriticStatementsTableUpdateCompanionBuilder =
+    CriticStatementsCompanion Function({
+      Value<String> id,
+      Value<String> ownerId,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<DateTime?> deletedAt,
+      Value<int> version,
+      Value<String?> narratorId,
+      Value<String?> isnadId,
+      Value<String> critic,
+      Value<String> statement,
+      Value<String> sourceId,
+      Value<String?> volume,
+      Value<String?> page,
+      Value<String?> number,
+      Value<String> status,
+      Value<int> rowid,
+    });
+
+class $$CriticStatementsTableFilterComposer
+    extends Composer<_$AtharDatabase, $CriticStatementsTable> {
+  $$CriticStatementsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get ownerId => $composableBuilder(
+    column: $table.ownerId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get version => $composableBuilder(
+    column: $table.version,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get narratorId => $composableBuilder(
+    column: $table.narratorId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get isnadId => $composableBuilder(
+    column: $table.isnadId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get critic => $composableBuilder(
+    column: $table.critic,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get statement => $composableBuilder(
+    column: $table.statement,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get sourceId => $composableBuilder(
+    column: $table.sourceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get volume => $composableBuilder(
+    column: $table.volume,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get page => $composableBuilder(
+    column: $table.page,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get number => $composableBuilder(
+    column: $table.number,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$CriticStatementsTableOrderingComposer
+    extends Composer<_$AtharDatabase, $CriticStatementsTable> {
+  $$CriticStatementsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get ownerId => $composableBuilder(
+    column: $table.ownerId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get version => $composableBuilder(
+    column: $table.version,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get narratorId => $composableBuilder(
+    column: $table.narratorId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get isnadId => $composableBuilder(
+    column: $table.isnadId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get critic => $composableBuilder(
+    column: $table.critic,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get statement => $composableBuilder(
+    column: $table.statement,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get sourceId => $composableBuilder(
+    column: $table.sourceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get volume => $composableBuilder(
+    column: $table.volume,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get page => $composableBuilder(
+    column: $table.page,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get number => $composableBuilder(
+    column: $table.number,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$CriticStatementsTableAnnotationComposer
+    extends Composer<_$AtharDatabase, $CriticStatementsTable> {
+  $$CriticStatementsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get ownerId =>
+      $composableBuilder(column: $table.ownerId, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get version =>
+      $composableBuilder(column: $table.version, builder: (column) => column);
+
+  GeneratedColumn<String> get narratorId => $composableBuilder(
+    column: $table.narratorId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get isnadId =>
+      $composableBuilder(column: $table.isnadId, builder: (column) => column);
+
+  GeneratedColumn<String> get critic =>
+      $composableBuilder(column: $table.critic, builder: (column) => column);
+
+  GeneratedColumn<String> get statement =>
+      $composableBuilder(column: $table.statement, builder: (column) => column);
+
+  GeneratedColumn<String> get sourceId =>
+      $composableBuilder(column: $table.sourceId, builder: (column) => column);
+
+  GeneratedColumn<String> get volume =>
+      $composableBuilder(column: $table.volume, builder: (column) => column);
+
+  GeneratedColumn<String> get page =>
+      $composableBuilder(column: $table.page, builder: (column) => column);
+
+  GeneratedColumn<String> get number =>
+      $composableBuilder(column: $table.number, builder: (column) => column);
+
+  GeneratedColumn<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => column);
+}
+
+class $$CriticStatementsTableTableManager
+    extends
+        RootTableManager<
+          _$AtharDatabase,
+          $CriticStatementsTable,
+          CriticStatement,
+          $$CriticStatementsTableFilterComposer,
+          $$CriticStatementsTableOrderingComposer,
+          $$CriticStatementsTableAnnotationComposer,
+          $$CriticStatementsTableCreateCompanionBuilder,
+          $$CriticStatementsTableUpdateCompanionBuilder,
+          (
+            CriticStatement,
+            BaseReferences<
+              _$AtharDatabase,
+              $CriticStatementsTable,
+              CriticStatement
+            >,
+          ),
+          CriticStatement,
+          PrefetchHooks Function()
+        > {
+  $$CriticStatementsTableTableManager(
+    _$AtharDatabase db,
+    $CriticStatementsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$CriticStatementsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$CriticStatementsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$CriticStatementsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> ownerId = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<int> version = const Value.absent(),
+                Value<String?> narratorId = const Value.absent(),
+                Value<String?> isnadId = const Value.absent(),
+                Value<String> critic = const Value.absent(),
+                Value<String> statement = const Value.absent(),
+                Value<String> sourceId = const Value.absent(),
+                Value<String?> volume = const Value.absent(),
+                Value<String?> page = const Value.absent(),
+                Value<String?> number = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => CriticStatementsCompanion(
+                id: id,
+                ownerId: ownerId,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                version: version,
+                narratorId: narratorId,
+                isnadId: isnadId,
+                critic: critic,
+                statement: statement,
+                sourceId: sourceId,
+                volume: volume,
+                page: page,
+                number: number,
+                status: status,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String ownerId,
+                required DateTime createdAt,
+                required DateTime updatedAt,
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<int> version = const Value.absent(),
+                Value<String?> narratorId = const Value.absent(),
+                Value<String?> isnadId = const Value.absent(),
+                required String critic,
+                required String statement,
+                required String sourceId,
+                Value<String?> volume = const Value.absent(),
+                Value<String?> page = const Value.absent(),
+                Value<String?> number = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => CriticStatementsCompanion.insert(
+                id: id,
+                ownerId: ownerId,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                version: version,
+                narratorId: narratorId,
+                isnadId: isnadId,
+                critic: critic,
+                statement: statement,
+                sourceId: sourceId,
+                volume: volume,
+                page: page,
+                number: number,
+                status: status,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$CriticStatementsTable, CriticStatement>(table),
+                  BaseReferences<
+                    _$AtharDatabase,
+                    $CriticStatementsTable,
+                    CriticStatement
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$CriticStatementsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AtharDatabase,
+      $CriticStatementsTable,
+      CriticStatement,
+      $$CriticStatementsTableFilterComposer,
+      $$CriticStatementsTableOrderingComposer,
+      $$CriticStatementsTableAnnotationComposer,
+      $$CriticStatementsTableCreateCompanionBuilder,
+      $$CriticStatementsTableUpdateCompanionBuilder,
+      (
+        CriticStatement,
+        BaseReferences<
+          _$AtharDatabase,
+          $CriticStatementsTable,
+          CriticStatement
+        >,
+      ),
+      CriticStatement,
+      PrefetchHooks Function()
+    >;
+typedef $$NarratorLinksTableCreateCompanionBuilder =
+    NarratorLinksCompanion Function({
+      required String id,
+      required String ownerId,
+      required DateTime createdAt,
+      required DateTime updatedAt,
+      Value<DateTime?> deletedAt,
+      Value<int> version,
+      required String shaykhId,
+      required String studentId,
+      Value<String?> note,
+      required String sourceId,
+      Value<String?> volume,
+      Value<String?> page,
+      Value<String> status,
+      Value<int> rowid,
+    });
+typedef $$NarratorLinksTableUpdateCompanionBuilder =
+    NarratorLinksCompanion Function({
+      Value<String> id,
+      Value<String> ownerId,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<DateTime?> deletedAt,
+      Value<int> version,
+      Value<String> shaykhId,
+      Value<String> studentId,
+      Value<String?> note,
+      Value<String> sourceId,
+      Value<String?> volume,
+      Value<String?> page,
+      Value<String> status,
+      Value<int> rowid,
+    });
+
+class $$NarratorLinksTableFilterComposer
+    extends Composer<_$AtharDatabase, $NarratorLinksTable> {
+  $$NarratorLinksTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get ownerId => $composableBuilder(
+    column: $table.ownerId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get version => $composableBuilder(
+    column: $table.version,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get shaykhId => $composableBuilder(
+    column: $table.shaykhId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get studentId => $composableBuilder(
+    column: $table.studentId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get sourceId => $composableBuilder(
+    column: $table.sourceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get volume => $composableBuilder(
+    column: $table.volume,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get page => $composableBuilder(
+    column: $table.page,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$NarratorLinksTableOrderingComposer
+    extends Composer<_$AtharDatabase, $NarratorLinksTable> {
+  $$NarratorLinksTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get ownerId => $composableBuilder(
+    column: $table.ownerId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get version => $composableBuilder(
+    column: $table.version,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get shaykhId => $composableBuilder(
+    column: $table.shaykhId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get studentId => $composableBuilder(
+    column: $table.studentId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get sourceId => $composableBuilder(
+    column: $table.sourceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get volume => $composableBuilder(
+    column: $table.volume,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get page => $composableBuilder(
+    column: $table.page,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$NarratorLinksTableAnnotationComposer
+    extends Composer<_$AtharDatabase, $NarratorLinksTable> {
+  $$NarratorLinksTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get ownerId =>
+      $composableBuilder(column: $table.ownerId, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get version =>
+      $composableBuilder(column: $table.version, builder: (column) => column);
+
+  GeneratedColumn<String> get shaykhId =>
+      $composableBuilder(column: $table.shaykhId, builder: (column) => column);
+
+  GeneratedColumn<String> get studentId =>
+      $composableBuilder(column: $table.studentId, builder: (column) => column);
+
+  GeneratedColumn<String> get note =>
+      $composableBuilder(column: $table.note, builder: (column) => column);
+
+  GeneratedColumn<String> get sourceId =>
+      $composableBuilder(column: $table.sourceId, builder: (column) => column);
+
+  GeneratedColumn<String> get volume =>
+      $composableBuilder(column: $table.volume, builder: (column) => column);
+
+  GeneratedColumn<String> get page =>
+      $composableBuilder(column: $table.page, builder: (column) => column);
+
+  GeneratedColumn<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => column);
+}
+
+class $$NarratorLinksTableTableManager
+    extends
+        RootTableManager<
+          _$AtharDatabase,
+          $NarratorLinksTable,
+          NarratorLink,
+          $$NarratorLinksTableFilterComposer,
+          $$NarratorLinksTableOrderingComposer,
+          $$NarratorLinksTableAnnotationComposer,
+          $$NarratorLinksTableCreateCompanionBuilder,
+          $$NarratorLinksTableUpdateCompanionBuilder,
+          (
+            NarratorLink,
+            BaseReferences<_$AtharDatabase, $NarratorLinksTable, NarratorLink>,
+          ),
+          NarratorLink,
+          PrefetchHooks Function()
+        > {
+  $$NarratorLinksTableTableManager(
+    _$AtharDatabase db,
+    $NarratorLinksTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$NarratorLinksTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$NarratorLinksTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$NarratorLinksTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> ownerId = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<int> version = const Value.absent(),
+                Value<String> shaykhId = const Value.absent(),
+                Value<String> studentId = const Value.absent(),
+                Value<String?> note = const Value.absent(),
+                Value<String> sourceId = const Value.absent(),
+                Value<String?> volume = const Value.absent(),
+                Value<String?> page = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => NarratorLinksCompanion(
+                id: id,
+                ownerId: ownerId,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                version: version,
+                shaykhId: shaykhId,
+                studentId: studentId,
+                note: note,
+                sourceId: sourceId,
+                volume: volume,
+                page: page,
+                status: status,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String ownerId,
+                required DateTime createdAt,
+                required DateTime updatedAt,
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<int> version = const Value.absent(),
+                required String shaykhId,
+                required String studentId,
+                Value<String?> note = const Value.absent(),
+                required String sourceId,
+                Value<String?> volume = const Value.absent(),
+                Value<String?> page = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => NarratorLinksCompanion.insert(
+                id: id,
+                ownerId: ownerId,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                version: version,
+                shaykhId: shaykhId,
+                studentId: studentId,
+                note: note,
+                sourceId: sourceId,
+                volume: volume,
+                page: page,
+                status: status,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$NarratorLinksTable, NarratorLink>(table),
+                  BaseReferences<
+                    _$AtharDatabase,
+                    $NarratorLinksTable,
+                    NarratorLink
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$NarratorLinksTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AtharDatabase,
+      $NarratorLinksTable,
+      NarratorLink,
+      $$NarratorLinksTableFilterComposer,
+      $$NarratorLinksTableOrderingComposer,
+      $$NarratorLinksTableAnnotationComposer,
+      $$NarratorLinksTableCreateCompanionBuilder,
+      $$NarratorLinksTableUpdateCompanionBuilder,
+      (
+        NarratorLink,
+        BaseReferences<_$AtharDatabase, $NarratorLinksTable, NarratorLink>,
+      ),
+      NarratorLink,
+      PrefetchHooks Function()
+    >;
 
 class $AtharDatabaseManager {
   final _$AtharDatabase _db;
@@ -15781,4 +18179,8 @@ class $AtharDatabaseManager {
       $$HadithRelationsTableTableManager(_db, _db.hadithRelations);
   $$ScholarlyRevisionsTableTableManager get scholarlyRevisions =>
       $$ScholarlyRevisionsTableTableManager(_db, _db.scholarlyRevisions);
+  $$CriticStatementsTableTableManager get criticStatements =>
+      $$CriticStatementsTableTableManager(_db, _db.criticStatements);
+  $$NarratorLinksTableTableManager get narratorLinks =>
+      $$NarratorLinksTableTableManager(_db, _db.narratorLinks);
 }

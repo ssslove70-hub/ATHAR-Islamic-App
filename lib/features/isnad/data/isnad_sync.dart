@@ -16,6 +16,8 @@ abstract final class IsnadSync {
         SyncEntity.isnads => db.isnads,
         SyncEntity.madars => db.madars,
         SyncEntity.hadithRelations => db.hadithRelations,
+        SyncEntity.criticStatements => db.criticStatements,
+        SyncEntity.narratorLinks => db.narratorLinks,
         SyncEntity.scholarlyRevisions => db.scholarlyRevisions,
         _ => throw ArgumentError.value(entity, 'entity'),
       } as TableInfo<Table, DataClass>;
@@ -72,6 +74,18 @@ abstract final class IsnadSync {
             .into(db.hadithRelations)
             .insertOnConflictUpdate(
               HadithRelation.fromJson(j).toCompanion(false),
+            );
+      case SyncEntity.criticStatements:
+        await db
+            .into(db.criticStatements)
+            .insertOnConflictUpdate(
+              CriticStatement.fromJson(j).toCompanion(false),
+            );
+      case SyncEntity.narratorLinks:
+        await db
+            .into(db.narratorLinks)
+            .insertOnConflictUpdate(
+              NarratorLink.fromJson(j).toCompanion(false),
             );
       case SyncEntity.scholarlyRevisions:
         await db

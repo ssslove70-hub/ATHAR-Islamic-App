@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:drift/drift.dart';
 
+import '../../features/isnad/data/isnad_sync.dart';
 import '../database/athar_database.dart';
 import 'user_data.dart';
 
@@ -23,6 +24,8 @@ class GuestClaimResult {
 ///   منطقيًا.
 /// - موضع القراءة: الأحدث يبقى لكل نطاق.
 /// - الملاحظات والخطط: تُنقل كلها.
+/// - المحتوى العلمي (مسودات الضيف وما أرسله للمراجعة) وسجل مراجعاته: يُنقل
+///   كله، ويتبعه فهرس `isnad_positions`. لا اعتماد عند الضيف أصلًا.
 /// - سجلات الضيف في `sync_outbox` تُستبدل بسجل حالة كاملة لكل سجل منقول،
 ///   لأن الضيف لم يُزامن قط.
 ///
@@ -265,6 +268,46 @@ Future<GuestClaimResult> claimGuestData(
         accountId,
       );
     }
+
+    // المحتوى العلمي: يتغير الصاحب وحده، وتبقى الحالة والنص كما هما.
+    for (final entity in SyncEntity.scholarly) {
+      final ids = await db
+          .customSelect(
+            'SELECT id FROM $entity WHERE owner_id = ?',
+            variables: [Variable.withString(guestId)],
+          )
+          .get();
+      await db.customUpdate(
+        'UPDATE $entity SET owner_id = ?, updated_at = ?, '
+        'version = version + 1 WHERE owner_id = ?',
+        variables: [
+          Variable.withString(accountId),
+          Variable.withDateTime(t),
+          Variable.withString(guestId),
+        ],
+        updateKind: UpdateKind.update,
+      );
+      for (final r in ids) {
+        final id = r.read<String>('id');
+        final json = (await IsnadSync.localJson(db, entity, id))!;
+        moved++;
+        await db
+            .into(db.syncOutbox)
+            .insert(
+              SyncOutboxCompanion.insert(
+                entity: entity,
+                rowId: id,
+                ownerId: accountId,
+                op: json['deletedAt'] != null ? SyncOp.delete : SyncOp.upsert,
+                payload: jsonEncode(json),
+                createdAt: t,
+              ),
+            );
+      }
+    }
+    await (db.update(db.isnadPositions)
+          ..where((p) => p.ownerId.equals(guestId)))
+        .write(IsnadPositionsCompanion(ownerId: Value(accountId)));
 
     return GuestClaimResult(moved: moved, merged: merged);
   });

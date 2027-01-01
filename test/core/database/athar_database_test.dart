@@ -40,11 +40,11 @@ void main() {
     tearDown(() => db.close());
 
     // v2 (المرحلة 3) أضاف جداول بيانات المستخدم دون تغيير جداول v1.
-    test('schemaVersion is 3', () {
-      expect(db.schemaVersion, 3);
+    test('schemaVersion is 4', () {
+      expect(db.schemaVersion, 4);
     });
 
-    test('creates exactly the v1, v2 user-data and v3 isnad tables and indexes', () async {
+    test('creates exactly the v1, v2 user-data, v3 isnad and v4 tables and indexes', () async {
       final rows = await db
           .customSelect(
             'SELECT type, name FROM sqlite_master '
@@ -54,12 +54,14 @@ void main() {
       final objects = rows.map((r) => '${r.read<String>('type')}:${r.read<String>('name')}').toList();
       expect(objects, [
         'index:bookmarks_owner_ref',
+        'index:critic_statements_target',
         'index:favorites_owner_ref',
         'index:hadiths_search',
         'index:isnad_positions_name',
         'index:isnad_positions_narrator',
         'index:isnads_hadith',
         'index:madars_hadith',
+        'index:narrator_links_pair',
         'index:narrators_search',
         'index:notes_owner_ref',
         'index:reading_positions_owner_scope',
@@ -69,12 +71,14 @@ void main() {
         'index:tasbeeh_sessions_single_active',
         'index:user_plans_owner',
         'table:bookmarks',
+        'table:critic_statements',
         'table:favorites',
         'table:hadith_relations',
         'table:hadiths',
         'table:isnad_positions',
         'table:isnads',
         'table:madars',
+        'table:narrator_links',
         'table:narrators',
         'table:notes',
         'table:reading_positions',

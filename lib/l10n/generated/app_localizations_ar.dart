@@ -1797,4 +1797,124 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get isnadNotFound => 'لم يُعثر على السجل';
+
+  @override
+  String get accountTitle => 'الحساب والمزامنة';
+
+  @override
+  String get accountSubtitle => 'حفظ بياناتك في حسابك ومزامنتها بين الأجهزة';
+
+  @override
+  String get accountLocalOnly =>
+      'هذه النسخة محلية بالكامل: بياناتك على هذا الجهاز فقط، ولم يُربط التطبيق بخادم. تُتاح الحسابات والمزامنة في نسخة مُعدة للاتصال.';
+
+  @override
+  String get accountGuestNote =>
+      'أنت تستخدم التطبيق ضيفًا. عند الدخول أو إنشاء حساب تنتقل بياناتك الحالية على هذا الجهاز (العلامات والملاحظات والخطط ومسودات الأسانيد) إلى حسابك، ولا يضيع منها شيء.';
+
+  @override
+  String get accountEmail => 'البريد الإلكتروني';
+
+  @override
+  String get accountPassword => 'كلمة المرور (8 أحرف على الأقل)';
+
+  @override
+  String get accountSignIn => 'الدخول';
+
+  @override
+  String get accountSignUp => 'إنشاء حساب';
+
+  @override
+  String get accountInvalidInput =>
+      'أدخل بريدًا صحيحًا وكلمة مرور من 8 أحرف على الأقل.';
+
+  @override
+  String get accountConfirmEmail =>
+      'أُنشئ الحساب. افتح رسالة التأكيد في بريدك، ثم ادخل.';
+
+  @override
+  String get accountOffline =>
+      'لا اتصال بالإنترنت. بياناتك محفوظة على الجهاز؛ حاول الدخول عند عودة الاتصال.';
+
+  @override
+  String get accountRejected =>
+      'تعذر الدخول: البريد أو كلمة المرور غير صحيحة، أو الحساب غير مؤكد.';
+
+  @override
+  String get accountFailed => 'تعذر الاتصال بالخادم. حاول لاحقًا.';
+
+  @override
+  String get accountSignedIn => 'داخل بحسابك';
+
+  @override
+  String get accountSyncNow => 'زامن الآن';
+
+  @override
+  String get accountSyncIdle => 'لم تجرِ مزامنة بعد في هذه الجلسة';
+
+  @override
+  String get accountSyncDone => 'تمت المزامنة';
+
+  @override
+  String get accountSyncOffline =>
+      'دون اتصال: التغييرات محفوظة على الجهاز وتُرسل عند عودة الاتصال';
+
+  @override
+  String get accountSyncFailed =>
+      'تعذرت المزامنة هذه المرة؛ التغييرات محفوظة وستُعاد المحاولة';
+
+  @override
+  String accountSyncCounts(int pushed, int pulled, int pending) {
+    return 'أُرسل $pushed، ووصل $pulled، وينتظر $pending';
+  }
+
+  @override
+  String get accountSignOut => 'الخروج';
+
+  @override
+  String get accountSignOutNote =>
+      'بعد الخروج تبقى بيانات حسابك على الجهاز معزولة ولا يراها الضيف، وتعود عند الدخول مرة أخرى.';
+
+  @override
+  String get isnadImportTitle => 'استيراد من ملف';
+
+  @override
+  String get isnadImportIntro =>
+      'الصق ملف الاستيراد بصيغة JSON الموثقة في docs/IMPORT.md. يُفحص الملف أولًا، ثم يُحفظ كله مسودات أو لا يُحفظ منه شيء. لا يُعتمد شيء هنا: المسودات تُراجع وتُصحح ثم تُرسل للمراجعة الشرعية.';
+
+  @override
+  String get isnadImportPaste => 'نص ملف الاستيراد';
+
+  @override
+  String get isnadImportCheck => 'افحص الملف';
+
+  @override
+  String get isnadImportReady => 'الملف سليم: جاهز للحفظ مسودات';
+
+  @override
+  String get isnadImportBlocked => 'في الملف أخطاء: لن يُحفظ منه شيء حتى تُصحح';
+
+  @override
+  String isnadImportCounts(
+    int sources,
+    int narrators,
+    int hadiths,
+    int isnads,
+    int total,
+  ) {
+    return 'المصادر $sources، الرواة $narrators، الأحاديث $hadiths، الطرق $isnads؛ المجموع $total';
+  }
+
+  @override
+  String get isnadImportApply => 'احفظ مسودات';
+
+  @override
+  String isnadImportDone(int n) {
+    return 'حُفظ $n سجلًا مسودات. راجعها ثم أرسلها للمراجعة.';
+  }
+
+  @override
+  String isnadImportFailed(String error) {
+    return 'لم يُحفظ شيء: $error';
+  }
 }
