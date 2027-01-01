@@ -4689,6 +4689,12 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'{action, select, approve{اعتماد} reject{رد} withdraw{سحب اعتماد} create{إنشاء} update{تعديل} submit{إرسال للمراجعة} return_to_draft{إعادة إلى مسودة} delete{حذف} edit_chain{تعديل السلسلة} merge{دمج راويين} relink_after_merge{إعادة ربط بعد الدمج} other{{action}}}'**
   String reviewAction(String action);
+
+  /// No description provided for @isnadSelectRoute.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحديد الطريق {n} للمقارنة'**
+  String isnadSelectRoute(int n);
 }
 
 class _AppLocalizationsDelegate

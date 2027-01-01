@@ -766,5 +766,7 @@
   "reviewLogEmpty": "No entries in the log yet.",
   "reviewLogMore": "Load more",
   "reviewAction": "{action, select, approve{Approve} reject{Reject} withdraw{Withdraw approval} create{Create} update{Edit} submit{Submit for review} return_to_draft{Back to draft} delete{Delete} edit_chain{Edit chain} merge{Merge narrators} relink_after_merge{Relink after merge} other{{action}}}",
-  "@reviewAction": {"placeholders": {"action": {"type": "String"}}}
+  "@reviewAction": {"placeholders": {"action": {"type": "String"}}},
+  "isnadSelectRoute": "Select route {n} for comparison",
+  "@isnadSelectRoute": {"placeholders": {"n": {"type": "int"}}}
 }
