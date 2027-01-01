@@ -4659,6 +4659,36 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'{entity, select, scholarly_sources{مصدر} narrators{راوٍ} hadiths{حديث} isnads{طريق} madars{مدار} hadith_relations{علاقة بين حديثين} critic_statements{قول ناقد} narrator_links{صلة شيخ بتلميذ} ayah_hadith_links{ربط آية بحديث} fiqh_issues{مسألة فقهية} fiqh_positions{قول فقهي} fiqh_evidences{دليل} fiqh_editorial_notes{تحرير علمي} other{{entity}}}'**
   String reviewEntity(String entity);
+
+  /// No description provided for @reviewTabQueue.
+  ///
+  /// In ar, this message translates to:
+  /// **'في المراجعة'**
+  String get reviewTabQueue;
+
+  /// No description provided for @reviewTabLog.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجل القرارات'**
+  String get reviewTabLog;
+
+  /// No description provided for @reviewLogEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا قيود في السجل بعد.'**
+  String get reviewLogEmpty;
+
+  /// No description provided for @reviewLogMore.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحميل المزيد'**
+  String get reviewLogMore;
+
+  /// No description provided for @reviewAction.
+  ///
+  /// In ar, this message translates to:
+  /// **'{action, select, approve{اعتماد} reject{رد} withdraw{سحب اعتماد} create{إنشاء} update{تعديل} submit{إرسال للمراجعة} return_to_draft{إعادة إلى مسودة} delete{حذف} edit_chain{تعديل السلسلة} merge{دمج راويين} relink_after_merge{إعادة ربط بعد الدمج} other{{action}}}'**
+  String reviewAction(String action);
 }
 
 class _AppLocalizationsDelegate

@@ -760,5 +760,11 @@
   "reviewRefused": "The server refused the decision: {reason}",
   "@reviewRefused": {"placeholders": {"reason": {"type": "String"}}},
   "reviewEntity": "{entity, select, scholarly_sources{Source} narrators{Narrator} hadiths{Hadith} isnads{Route} madars{Madar} hadith_relations{Hadith relation} critic_statements{Critic statement} narrator_links{Shaykh–student link} ayah_hadith_links{Ayah–hadith link} fiqh_issues{Fiqh issue} fiqh_positions{Fiqh position} fiqh_evidences{Evidence} fiqh_editorial_notes{Scholarly editing} other{{entity}}}",
-  "@reviewEntity": {"placeholders": {"entity": {"type": "String"}}}
+  "@reviewEntity": {"placeholders": {"entity": {"type": "String"}}},
+  "reviewTabQueue": "In review",
+  "reviewTabLog": "Decision log",
+  "reviewLogEmpty": "No entries in the log yet.",
+  "reviewLogMore": "Load more",
+  "reviewAction": "{action, select, approve{Approve} reject{Reject} withdraw{Withdraw approval} create{Create} update{Edit} submit{Submit for review} return_to_draft{Back to draft} delete{Delete} edit_chain{Edit chain} merge{Merge narrators} relink_after_merge{Relink after merge} other{{action}}}",
+  "@reviewAction": {"placeholders": {"action": {"type": "String"}}}
 }

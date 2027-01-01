@@ -33,7 +33,7 @@ class ReviewScreen extends ConsumerWidget {
     } else if (roles.isEmpty) {
       body = note(l10n.reviewNoRole, const Key('review-no-role'));
     } else {
-      body = queue.when(
+      final queueView = queue.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) =>
             note(l10n.reviewLoadFailed, const Key('review-failed')),
@@ -60,21 +60,108 @@ class ReviewScreen extends ConsumerWidget {
           ],
         ),
       );
+      body = TabBarView(children: [queueView, const _ReviewLogView()]);
     }
+    final tabs = gateway.value != null && roles.isNotEmpty;
 
-    return Scaffold(
+    final scaffold = Scaffold(
       appBar: AppBar(
         title: Text(l10n.reviewTitle),
+        bottom: tabs
+            ? TabBar(
+                tabs: [
+                  Tab(
+                    key: const Key('review-tab-queue'),
+                    text: l10n.reviewTabQueue,
+                  ),
+                  Tab(
+                    key: const Key('review-tab-log'),
+                    text: l10n.reviewTabLog,
+                  ),
+                ],
+              )
+            : null,
         actions: [
           IconButton(
             key: const Key('review-refresh'),
             tooltip: l10n.reviewRefresh,
             icon: const Icon(Icons.refresh_rounded),
-            onPressed: () => ref.invalidate(reviewQueueProvider),
+            onPressed: () => ref
+              ..invalidate(reviewQueueProvider)
+              ..invalidate(reviewLogProvider),
           ),
         ],
       ),
       body: body,
+    );
+    return tabs ? DefaultTabController(length: 2, child: scaffold) : scaffold;
+  }
+}
+
+/// سجل القرارات والتعديلات، للاطلاع فقط، بقيمه كما خزّنها الخادم.
+class _ReviewLogView extends ConsumerWidget {
+  const _ReviewLogView();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final log = ref.watch(reviewLogProvider);
+    final data = log.value;
+    if (data == null) {
+      return log.hasError
+          ? Center(
+              key: const Key('review-log-failed'),
+              child: Text(l10n.reviewLoadFailed, textAlign: TextAlign.center),
+            )
+          : const Center(child: CircularProgressIndicator());
+    }
+    if (data.items.isEmpty) {
+      return Center(
+        key: const Key('review-log-empty'),
+        child: Text(l10n.reviewLogEmpty),
+      );
+    }
+    return ListView.builder(
+      key: const Key('review-log-list'),
+      itemCount: data.items.length + (data.hasMore ? 1 : 0),
+      itemBuilder: (context, i) {
+        if (i == data.items.length) {
+          return Padding(
+            padding: const EdgeInsets.all(AtharSpacing.md),
+            child: Column(
+              children: [
+                if (data.pageFailed)
+                  Text(
+                    l10n.reviewLoadFailed,
+                    key: const Key('review-log-page-failed'),
+                    textAlign: TextAlign.center,
+                  ),
+                OutlinedButton(
+                  key: const Key('review-log-more'),
+                  onPressed: ref.read(reviewLogProvider.notifier).loadMore,
+                  child: Text(l10n.reviewLogMore),
+                ),
+              ],
+            ),
+          );
+        }
+        final r = data.items[i];
+        return ListTile(
+          key: Key('review-log-${r.id}'),
+          title: Text(
+            '${l10n.reviewAction(r.action)} · ${l10n.reviewEntity(r.entity)}',
+          ),
+          subtitle: SelectableText(
+            [
+              r.createdAt,
+              'row_id: ${r.rowId}',
+              'owner_id: ${r.actor}',
+              if (r.sourceId != null) 'source_id: ${r.sourceId}',
+              if (r.note != null && r.note!.isNotEmpty) 'note: ${r.note}',
+            ].join('\n'),
+          ),
+        );
+      },
     );
   }
 }

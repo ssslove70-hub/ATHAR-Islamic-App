@@ -2530,4 +2530,35 @@ class AppLocalizationsAr extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String get reviewTabQueue => 'في المراجعة';
+
+  @override
+  String get reviewTabLog => 'سجل القرارات';
+
+  @override
+  String get reviewLogEmpty => 'لا قيود في السجل بعد.';
+
+  @override
+  String get reviewLogMore => 'تحميل المزيد';
+
+  @override
+  String reviewAction(String action) {
+    String _temp0 = intl.Intl.selectLogic(action, {
+      'approve': 'اعتماد',
+      'reject': 'رد',
+      'withdraw': 'سحب اعتماد',
+      'create': 'إنشاء',
+      'update': 'تعديل',
+      'submit': 'إرسال للمراجعة',
+      'return_to_draft': 'إعادة إلى مسودة',
+      'delete': 'حذف',
+      'edit_chain': 'تعديل السلسلة',
+      'merge': 'دمج راويين',
+      'relink_after_merge': 'إعادة ربط بعد الدمج',
+      'other': '$action',
+    });
+    return '$_temp0';
+  }
 }

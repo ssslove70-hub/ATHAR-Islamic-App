@@ -1017,5 +1017,11 @@
   "reviewRefused": "رفض الخادم القرار: {reason}",
   "@reviewRefused": {"placeholders": {"reason": {"type": "String"}}},
   "reviewEntity": "{entity, select, scholarly_sources{مصدر} narrators{راوٍ} hadiths{حديث} isnads{طريق} madars{مدار} hadith_relations{علاقة بين حديثين} critic_statements{قول ناقد} narrator_links{صلة شيخ بتلميذ} ayah_hadith_links{ربط آية بحديث} fiqh_issues{مسألة فقهية} fiqh_positions{قول فقهي} fiqh_evidences{دليل} fiqh_editorial_notes{تحرير علمي} other{{entity}}}",
-  "@reviewEntity": {"placeholders": {"entity": {"type": "String"}}}
+  "@reviewEntity": {"placeholders": {"entity": {"type": "String"}}},
+  "reviewTabQueue": "في المراجعة",
+  "reviewTabLog": "سجل القرارات",
+  "reviewLogEmpty": "لا قيود في السجل بعد.",
+  "reviewLogMore": "تحميل المزيد",
+  "reviewAction": "{action, select, approve{اعتماد} reject{رد} withdraw{سحب اعتماد} create{إنشاء} update{تعديل} submit{إرسال للمراجعة} return_to_draft{إعادة إلى مسودة} delete{حذف} edit_chain{تعديل السلسلة} merge{دمج راويين} relink_after_merge{إعادة ربط بعد الدمج} other{{action}}}",
+  "@reviewAction": {"placeholders": {"action": {"type": "String"}}}
 }

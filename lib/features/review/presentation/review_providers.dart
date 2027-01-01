@@ -61,3 +61,60 @@ final reviewActionsProvider = FutureProvider<ReviewActions?>((ref) async {
     ref.read(isnadRefreshProvider.notifier).bump();
   });
 }, retry: (_, _) => null);
+
+/// سجل القرارات صفحة بعد صفحة. يُزال المكرر بالمعرّف، فإن أُضيف قيد جديد
+/// بين صفحتين وأزاح ما بعده لم يتكرر شيء.
+class ReviewLog {
+  const ReviewLog({
+    required this.items,
+    required this.hasMore,
+    this.pageFailed = false,
+  });
+  final List<ReviewRevision> items;
+  final bool hasMore;
+
+  /// تعذرت الصفحة التالية؛ ما حُمّل قبلها يبقى معروضًا.
+  final bool pageFailed;
+}
+
+class ReviewLogController extends AsyncNotifier<ReviewLog> {
+  @override
+  Future<ReviewLog> build() => _page(const []);
+
+  Future<ReviewLog> _page(List<ReviewRevision> before) async {
+    final g = await ref.read(reviewGatewayProvider.future);
+    if (g == null) return const ReviewLog(items: [], hasMore: false);
+    final from = before.length;
+    final rows = await g.revisions(from: from, to: from + reviewPageSize - 1);
+    final seen = {for (final r in before) r.id};
+    return ReviewLog(
+      items: [...before, ...rows.where((r) => seen.add(r.id))],
+      hasMore: rows.length == reviewPageSize,
+    );
+  }
+
+  bool _loading = false;
+
+  Future<void> loadMore() async {
+    final current = state.value;
+    if (current == null || !current.hasMore || _loading) return;
+    _loading = true;
+    try {
+      final next = await _page(current.items);
+      if (ref.mounted) state = AsyncData(next);
+    } on Object {
+      if (ref.mounted) {
+        state = AsyncData(
+          ReviewLog(items: current.items, hasMore: true, pageFailed: true),
+        );
+      }
+    } finally {
+      _loading = false;
+    }
+  }
+}
+
+final reviewLogProvider = AsyncNotifierProvider<ReviewLogController, ReviewLog>(
+  ReviewLogController.new,
+  retry: (_, _) => null,
+);

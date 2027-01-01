@@ -11,6 +11,21 @@ class FakeReviewGateway implements ReviewGateway {
   final List<ReviewItem> items;
   final decisions = <(String, bool)>[];
   String? refuseWith;
+  final revisionRows = <ReviewRevision>[];
+  int? failRevisionsFrom;
+
+  @override
+  Future<List<ReviewRevision>> revisions({
+    required int from,
+    required int to,
+  }) async {
+    if (failRevisionsFrom == from) throw const SyncOffline();
+    if (from >= revisionRows.length) return const [];
+    return revisionRows.sublist(
+      from,
+      to + 1 > revisionRows.length ? revisionRows.length : to + 1,
+    );
+  }
 
   @override
   Future<Set<ReviewRole>> myRoles() async => roles;
@@ -44,3 +59,14 @@ ReviewItem testItem(String id, {String entity = 'fiqh_issues'}) => ReviewItem(
     'volume': null,
   },
 );
+
+ReviewRevision testRevision(int i, {String action = 'approve'}) =>
+    ReviewRevision(
+      id: 'v$i',
+      entity: 'fiqh_positions',
+      rowId: 'row-$i',
+      action: action,
+      actor: 'approver',
+      createdAt: '2027-01-01T00:00:00Z',
+      sourceId: i.isEven ? 'src-$i' : null,
+    );

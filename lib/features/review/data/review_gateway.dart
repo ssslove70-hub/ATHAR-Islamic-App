@@ -66,6 +66,40 @@ class ReviewItem {
   );
 }
 
+/// قيد في سجل القرارات والتعديلات (`scholarly_revisions`) كما خزّنه الخادم.
+class ReviewRevision {
+  const ReviewRevision({
+    required this.id,
+    required this.entity,
+    required this.rowId,
+    required this.action,
+    required this.actor,
+    required this.createdAt,
+    this.note,
+    this.sourceId,
+  });
+
+  factory ReviewRevision.fromRow(Map<String, dynamic> r) => ReviewRevision(
+    id: '${r['id']}',
+    entity: '${r['entity']}',
+    rowId: '${r['row_id']}',
+    action: '${r['action']}',
+    actor: '${r['owner_id']}',
+    createdAt: '${r['created_at']}',
+    note: r['note'] as String?,
+    sourceId: r['source_id'] as String?,
+  );
+
+  final String id;
+  final String entity;
+  final String rowId;
+  final String action;
+  final String actor;
+  final String createdAt;
+  final String? note;
+  final String? sourceId;
+}
+
 /// المراجعة على الخادم. الخادم هو الحكم: الحارس `guard_scholarly()` وRLS
 /// يقرران من يعتمد وماذا، ويسجلان كل قرار. لا تكتب هذه الطبقة أي حالة على
 /// الجهاز؛ المعتمد يصل بالمزامنة.
@@ -77,6 +111,9 @@ abstract class ReviewGateway {
 
   /// قرار المعتمد. يرمي [SyncRejected] بسبب الخادم إن رُفض.
   Future<void> decide(ReviewItem item, {required bool approve});
+
+  /// صفحة من سجل القرارات، الأحدث أولًا. RLS تعرضه للمراجع والمعتمد.
+  Future<List<ReviewRevision>> revisions({required int from, required int to});
 }
 
 class SupabaseReviewGateway implements ReviewGateway {
@@ -123,6 +160,23 @@ class SupabaseReviewGateway implements ReviewGateway {
       }
     }
     return out;
+  });
+
+  @override
+  Future<List<ReviewRevision>> revisions({
+    required int from,
+    required int to,
+  }) => guardCloud(() async {
+    final rows = await client
+        .from(SyncEntity.scholarlyRevisions)
+        .select(
+          'id, owner_id, created_at, entity, row_id, action, note, source_id',
+        )
+        .isFilter('deleted_at', null)
+        .order('created_at', ascending: false)
+        .order('id', ascending: false)
+        .range(from, to);
+    return [for (final r in rows) ReviewRevision.fromRow(r)];
   });
 
   @override

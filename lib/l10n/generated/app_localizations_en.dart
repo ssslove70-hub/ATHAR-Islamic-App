@@ -2566,4 +2566,35 @@ class AppLocalizationsEn extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String get reviewTabQueue => 'In review';
+
+  @override
+  String get reviewTabLog => 'Decision log';
+
+  @override
+  String get reviewLogEmpty => 'No entries in the log yet.';
+
+  @override
+  String get reviewLogMore => 'Load more';
+
+  @override
+  String reviewAction(String action) {
+    String _temp0 = intl.Intl.selectLogic(action, {
+      'approve': 'Approve',
+      'reject': 'Reject',
+      'withdraw': 'Withdraw approval',
+      'create': 'Create',
+      'update': 'Edit',
+      'submit': 'Submit for review',
+      'return_to_draft': 'Back to draft',
+      'delete': 'Delete',
+      'edit_chain': 'Edit chain',
+      'merge': 'Merge narrators',
+      'relink_after_merge': 'Relink after merge',
+      'other': '$action',
+    });
+    return '$_temp0';
+  }
 }

@@ -6,6 +6,7 @@ import 'package:athar/features/review/data/review_gateway.dart';
 import 'package:athar/features/review/presentation/review_providers.dart';
 import 'package:athar/features/settings/presentation/settings_controller.dart';
 import 'package:drift/native.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -16,7 +17,7 @@ import 'isnad_screens_test.dart' show settle;
 void main() {
   setUpAll(TimeZoneService.ensureInitialized);
 
-  Future<void> open(
+  Future<ProviderContainer> open(
     WidgetTester tester, {
     ReviewGateway? gateway,
     String lang = 'ar',
@@ -44,7 +45,87 @@ void main() {
     await settle(tester);
     c.read(appRouterProvider).push(AppRoutes.review);
     await settle(tester);
+    return c;
   }
+
+  Future<void> openLog(WidgetTester t) async {
+    await t.tap(find.byKey(const Key('review-tab-log')));
+    await settle(t);
+  }
+
+  Future<void> tapMore(WidgetTester t) async {
+    await t.scrollUntilVisible(
+      find.byKey(const Key('review-log-more')),
+      600,
+      scrollable: find
+          .descendant(
+            of: find.byKey(const Key('review-log-list')),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+    await t.ensureVisible(find.byKey(const Key('review-log-more')));
+    await t.pump();
+    await t.tap(find.byKey(const Key('review-log-more')));
+    await settle(t);
+  }
+
+  testWidgets('the decision log lists entries verbatim', (t) async {
+    final g = FakeReviewGateway(roles: {ReviewRole.reviewer})
+      ..revisionRows.addAll([
+        testRevision(0),
+        testRevision(1, action: 'reject'),
+        testRevision(2, action: 'custom_action'),
+      ]);
+    await open(t, gateway: g);
+    await openLog(t);
+    expect(find.text('اعتماد · قول فقهي'), findsOneWidget);
+    expect(find.text('رد · قول فقهي'), findsOneWidget);
+    // إجراء لا تسمية له يُعرض كما خزّنه الخادم.
+    expect(find.text('custom_action · قول فقهي'), findsOneWidget);
+    expect(find.textContaining('source_id: src-0'), findsOneWidget);
+    expect(find.textContaining('row_id: row-1'), findsOneWidget);
+    expect(find.byKey(const Key('review-log-more')), findsNothing);
+    expect(t.takeException(), isNull);
+  });
+
+  testWidgets('load more appends the next page without repeats (en, dark)', (
+    t,
+  ) async {
+    final g = FakeReviewGateway(roles: {ReviewRole.approver})
+      ..revisionRows.addAll([for (var i = 0; i < 150; i++) testRevision(i)]);
+    final c = await open(t, gateway: g, lang: 'en', theme: ThemeMode.dark);
+    await openLog(t);
+    expect(c.read(reviewLogProvider).value!.items, hasLength(100));
+    await tapMore(t);
+    final items = c.read(reviewLogProvider).value!.items;
+    expect(items, hasLength(150));
+    expect({for (final r in items) r.id}, hasLength(150));
+    expect(c.read(reviewLogProvider).value!.hasMore, isFalse);
+    expect(find.byKey(const Key('review-log-more')), findsNothing);
+    expect(t.takeException(), isNull);
+  });
+
+  testWidgets('a failed page keeps what was loaded and can retry', (t) async {
+    final g = FakeReviewGateway(roles: {ReviewRole.approver})
+      ..revisionRows.addAll([for (var i = 0; i < 120; i++) testRevision(i)])
+      ..failRevisionsFrom = 100;
+    final c = await open(t, gateway: g);
+    await openLog(t);
+    await tapMore(t);
+    expect(c.read(reviewLogProvider).value!.items, hasLength(100));
+    expect(find.byKey(const Key('review-log-page-failed')), findsOneWidget);
+    g.failRevisionsFrom = null;
+    await tapMore(t);
+    expect(c.read(reviewLogProvider).value!.items, hasLength(120));
+    expect(find.byKey(const Key('review-log-page-failed')), findsNothing);
+  });
+
+  testWidgets('an empty log says so', (t) async {
+    await open(t, gateway: FakeReviewGateway(roles: {ReviewRole.approver}));
+    await openLog(t);
+    expect(find.byKey(const Key('review-log-empty')), findsOneWidget);
+  });
 
   testWidgets('without a cloud account the queue explains why', (t) async {
     await open(t);
