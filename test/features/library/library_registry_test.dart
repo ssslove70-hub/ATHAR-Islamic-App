@@ -17,7 +17,8 @@ void main() {
         for (final s in libraryRegistry)
           if (s.status == IntegrationStatus.connected) s.id,
       },
-      {'tanzil', 'local-isnad'},
+      // fiqh-local: test/features/fiqh/fiqh_connector_test.dart.
+      {'tanzil', 'local-isnad', 'fiqh-local'},
     );
   });
 

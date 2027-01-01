@@ -14,6 +14,7 @@ import '../../features/prayer/presentation/prayer_settings_screen.dart';
 import '../../features/qibla/presentation/qibla_screens.dart';
 import '../../features/quran/presentation/quran_screen.dart';
 import '../../features/quran/presentation/surah_reader_screen.dart';
+import '../../features/fiqh/presentation/fiqh_screens.dart';
 import '../../features/library/presentation/library_registry_screen.dart';
 import '../../features/library/presentation/library_search_screen.dart';
 import '../../features/research_search/presentation/research_search_screen.dart';
@@ -145,6 +146,71 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                         state,
                         MadarEditorScreen(
                           hadithId: state.pathParameters['id']!,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+            GoRoute(
+              path: 'fiqh',
+              pageBuilder: (context, state) =>
+                  _page(state, const FiqhHomeScreen()),
+              routes: [
+                GoRoute(
+                  path: 'new',
+                  pageBuilder: (context, state) =>
+                      _page(state, const FiqhIssueEditorScreen()),
+                ),
+                GoRoute(
+                  path: 'issue/:id',
+                  pageBuilder: (context, state) => _page(
+                    state,
+                    FiqhIssueScreen(issueId: state.pathParameters['id']!),
+                  ),
+                  routes: [
+                    GoRoute(
+                      path: 'edit',
+                      pageBuilder: (context, state) => _page(
+                        state,
+                        FiqhIssueEditorScreen(
+                          issueId: state.pathParameters['id']!,
+                        ),
+                      ),
+                    ),
+                    GoRoute(
+                      path: 'compare',
+                      pageBuilder: (context, state) => _page(
+                        state,
+                        FiqhCompareScreen(issueId: state.pathParameters['id']!),
+                      ),
+                    ),
+                    GoRoute(
+                      path: 'add-position',
+                      pageBuilder: (context, state) => _page(
+                        state,
+                        FiqhPositionEditorScreen(
+                          issueId: state.pathParameters['id']!,
+                        ),
+                      ),
+                    ),
+                    GoRoute(
+                      path: 'add-evidence',
+                      pageBuilder: (context, state) => _page(
+                        state,
+                        FiqhEvidenceEditorScreen(
+                          issueId: state.pathParameters['id']!,
+                          positionId: state.uri.queryParameters['position'],
+                        ),
+                      ),
+                    ),
+                    GoRoute(
+                      path: 'add-note',
+                      pageBuilder: (context, state) => _page(
+                        state,
+                        FiqhNoteEditorScreen(
+                          issueId: state.pathParameters['id']!,
                         ),
                       ),
                     ),

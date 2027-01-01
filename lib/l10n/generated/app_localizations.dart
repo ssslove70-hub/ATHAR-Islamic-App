@@ -4047,6 +4047,504 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'أحاديث ربطها مصدر بالآية، ومكتبات التفسير وأسباب النزول والقراءات. لا يُعرض نص تفسير حتى يتوفر نص مرخص.'**
   String get libAyahLinksNote;
+
+  /// No description provided for @fiqhTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'موسوعة المسائل الفقهية'**
+  String get fiqhTitle;
+
+  /// No description provided for @fiqhCardDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'مسائل بأقوال المذاهب والعلماء وأدلتها، كل قول بنصه المنقول ومصدره.'**
+  String get fiqhCardDesc;
+
+  /// No description provided for @fiqhNotice.
+  ///
+  /// In ar, this message translates to:
+  /// **'مادة منقولة بمصادرها للدراسة والمقارنة، وليست فتوى ولا حكمًا معتمدًا لحالة بعينها.'**
+  String get fiqhNotice;
+
+  /// No description provided for @fiqhEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا مسائل بعد. أضف مسألة بمصدرها أو استورد ملفًا موثقًا.'**
+  String get fiqhEmpty;
+
+  /// No description provided for @fiqhSearchIssues.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث في المسائل'**
+  String get fiqhSearchIssues;
+
+  /// No description provided for @fiqhSearchPositions.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث في الأقوال'**
+  String get fiqhSearchPositions;
+
+  /// No description provided for @fiqhAllChapters.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل الأبواب'**
+  String get fiqhAllChapters;
+
+  /// No description provided for @fiqhNewIssue.
+  ///
+  /// In ar, this message translates to:
+  /// **'مسألة جديدة'**
+  String get fiqhNewIssue;
+
+  /// No description provided for @fiqhEditIssue.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل المسألة'**
+  String get fiqhEditIssue;
+
+  /// No description provided for @fiqhIssueTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'عنوان المسألة'**
+  String get fiqhIssueTitle;
+
+  /// No description provided for @fiqhDescription.
+  ///
+  /// In ar, this message translates to:
+  /// **'الوصف'**
+  String get fiqhDescription;
+
+  /// No description provided for @fiqhChapter.
+  ///
+  /// In ar, this message translates to:
+  /// **'الباب'**
+  String get fiqhChapter;
+
+  /// No description provided for @fiqhTopic.
+  ///
+  /// In ar, this message translates to:
+  /// **'الموضوع'**
+  String get fiqhTopic;
+
+  /// No description provided for @fiqhClassification.
+  ///
+  /// In ar, this message translates to:
+  /// **'التصنيف'**
+  String get fiqhClassification;
+
+  /// No description provided for @fiqhKeywords.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمات مفتاحية'**
+  String get fiqhKeywords;
+
+  /// No description provided for @fiqhPositions.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأقوال'**
+  String get fiqhPositions;
+
+  /// No description provided for @fiqhNoPositions.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا أقوال موثقة في هذه المسألة بعد.'**
+  String get fiqhNoPositions;
+
+  /// No description provided for @fiqhAddPosition.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة قول'**
+  String get fiqhAddPosition;
+
+  /// No description provided for @fiqhSchool.
+  ///
+  /// In ar, this message translates to:
+  /// **'المذهب'**
+  String get fiqhSchool;
+
+  /// No description provided for @fiqhScholar.
+  ///
+  /// In ar, this message translates to:
+  /// **'العالم'**
+  String get fiqhScholar;
+
+  /// No description provided for @fiqhNoSchool.
+  ///
+  /// In ar, this message translates to:
+  /// **'عالم خارج المذاهب'**
+  String get fiqhNoSchool;
+
+  /// No description provided for @fiqhOtherSchool.
+  ///
+  /// In ar, this message translates to:
+  /// **'مذهب آخر (مفتاح لاتيني صغير)'**
+  String get fiqhOtherSchool;
+
+  /// No description provided for @fiqhSpeakerRequired.
+  ///
+  /// In ar, this message translates to:
+  /// **'اذكر المذهب أو العالم'**
+  String get fiqhSpeakerRequired;
+
+  /// No description provided for @fiqhPositionText.
+  ///
+  /// In ar, this message translates to:
+  /// **'القول كما في المصدر'**
+  String get fiqhPositionText;
+
+  /// No description provided for @fiqhInternalNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'رواية أو وجه داخل المذهب'**
+  String get fiqhInternalNote;
+
+  /// No description provided for @fiqhLayerQuoted.
+  ///
+  /// In ar, this message translates to:
+  /// **'النص المنقول'**
+  String get fiqhLayerQuoted;
+
+  /// No description provided for @fiqhLayerEvidence.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدليل'**
+  String get fiqhLayerEvidence;
+
+  /// No description provided for @fiqhLayerIstidlal.
+  ///
+  /// In ar, this message translates to:
+  /// **'وجه الاستدلال المنقول'**
+  String get fiqhLayerIstidlal;
+
+  /// No description provided for @fiqhLayerAnalysis.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحليل علمي'**
+  String get fiqhLayerAnalysis;
+
+  /// No description provided for @fiqhLayerTarjih.
+  ///
+  /// In ar, this message translates to:
+  /// **'ترجيح محرر'**
+  String get fiqhLayerTarjih;
+
+  /// No description provided for @fiqhEditorialLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحرير بشري موسوم، وليس من النصوص المنقولة.'**
+  String get fiqhEditorialLabel;
+
+  /// No description provided for @fiqhAddEvidence.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة دليل'**
+  String get fiqhAddEvidence;
+
+  /// No description provided for @fiqhEvidenceKind.
+  ///
+  /// In ar, this message translates to:
+  /// **'نوع الدليل'**
+  String get fiqhEvidenceKind;
+
+  /// No description provided for @fiqhKindQuran.
+  ///
+  /// In ar, this message translates to:
+  /// **'آية'**
+  String get fiqhKindQuran;
+
+  /// No description provided for @fiqhKindHadith.
+  ///
+  /// In ar, this message translates to:
+  /// **'حديث'**
+  String get fiqhKindHadith;
+
+  /// No description provided for @fiqhKindIjma.
+  ///
+  /// In ar, this message translates to:
+  /// **'إجماع'**
+  String get fiqhKindIjma;
+
+  /// No description provided for @fiqhKindQiyas.
+  ///
+  /// In ar, this message translates to:
+  /// **'قياس'**
+  String get fiqhKindQiyas;
+
+  /// No description provided for @fiqhKindOther.
+  ///
+  /// In ar, this message translates to:
+  /// **'دليل آخر'**
+  String get fiqhKindOther;
+
+  /// No description provided for @fiqhAyahKey.
+  ///
+  /// In ar, this message translates to:
+  /// **'الآية (سورة:آية)'**
+  String get fiqhAyahKey;
+
+  /// No description provided for @fiqhAyahInvalid.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد آية بهذا الرقم'**
+  String get fiqhAyahInvalid;
+
+  /// No description provided for @fiqhHadith.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحديث'**
+  String get fiqhHadith;
+
+  /// No description provided for @fiqhNoHadiths.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا أحاديث في شجرة الأسانيد بعد'**
+  String get fiqhNoHadiths;
+
+  /// No description provided for @fiqhEvidenceText.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدليل كما نقله المصدر'**
+  String get fiqhEvidenceText;
+
+  /// No description provided for @fiqhTakhrij.
+  ///
+  /// In ar, this message translates to:
+  /// **'التخريج'**
+  String get fiqhTakhrij;
+
+  /// No description provided for @fiqhNotes.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملاحظة علمية'**
+  String get fiqhNotes;
+
+  /// No description provided for @fiqhForPosition.
+  ///
+  /// In ar, this message translates to:
+  /// **'للقول'**
+  String get fiqhForPosition;
+
+  /// No description provided for @fiqhGeneralEvidence.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدلة المسألة عامة'**
+  String get fiqhGeneralEvidence;
+
+  /// No description provided for @fiqhAddNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة تحليل أو ترجيح'**
+  String get fiqhAddNote;
+
+  /// No description provided for @fiqhNoteKind.
+  ///
+  /// In ar, this message translates to:
+  /// **'نوع التحرير'**
+  String get fiqhNoteKind;
+
+  /// No description provided for @fiqhNoteBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'النص'**
+  String get fiqhNoteBody;
+
+  /// No description provided for @fiqhTarjihHidden.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يظهر الترجيح للقراء إلا بعد اعتماده من المعتمد الشرعي.'**
+  String get fiqhTarjihHidden;
+
+  /// No description provided for @fiqhOpenAyah.
+  ///
+  /// In ar, this message translates to:
+  /// **'الآية وتفسيرها'**
+  String get fiqhOpenAyah;
+
+  /// No description provided for @fiqhOpenHadith.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحديث وأسانيده'**
+  String get fiqhOpenHadith;
+
+  /// No description provided for @fiqhOpenSource.
+  ///
+  /// In ar, this message translates to:
+  /// **'المصدر الأصلي في المكتبة'**
+  String get fiqhOpenSource;
+
+  /// No description provided for @fiqhFiqhLibraries.
+  ///
+  /// In ar, this message translates to:
+  /// **'مكتبات الفقه'**
+  String get fiqhFiqhLibraries;
+
+  /// No description provided for @fiqhCompare.
+  ///
+  /// In ar, this message translates to:
+  /// **'مقارنة الأقوال'**
+  String get fiqhCompare;
+
+  /// No description provided for @fiqhCompareNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل قول في عموده بنصه ومصدره، دون دمج ولا ترجيح.'**
+  String get fiqhCompareNote;
+
+  /// No description provided for @fiqhFavorite.
+  ///
+  /// In ar, this message translates to:
+  /// **'المفضلة'**
+  String get fiqhFavorite;
+
+  /// No description provided for @fiqhSubmitIssue.
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال المسألة وأقوالها للمراجعة'**
+  String get fiqhSubmitIssue;
+
+  /// No description provided for @fiqhBabTaharah.
+  ///
+  /// In ar, this message translates to:
+  /// **'الطهارة'**
+  String get fiqhBabTaharah;
+
+  /// No description provided for @fiqhBabSalah.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصلاة'**
+  String get fiqhBabSalah;
+
+  /// No description provided for @fiqhBabJanaiz.
+  ///
+  /// In ar, this message translates to:
+  /// **'الجنائز'**
+  String get fiqhBabJanaiz;
+
+  /// No description provided for @fiqhBabZakah.
+  ///
+  /// In ar, this message translates to:
+  /// **'الزكاة'**
+  String get fiqhBabZakah;
+
+  /// No description provided for @fiqhBabSiyam.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصيام'**
+  String get fiqhBabSiyam;
+
+  /// No description provided for @fiqhBabHajj.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحج'**
+  String get fiqhBabHajj;
+
+  /// No description provided for @fiqhBabMuamalat.
+  ///
+  /// In ar, this message translates to:
+  /// **'المعاملات'**
+  String get fiqhBabMuamalat;
+
+  /// No description provided for @fiqhBabNikah.
+  ///
+  /// In ar, this message translates to:
+  /// **'النكاح'**
+  String get fiqhBabNikah;
+
+  /// No description provided for @fiqhBabTalaq.
+  ///
+  /// In ar, this message translates to:
+  /// **'الطلاق'**
+  String get fiqhBabTalaq;
+
+  /// No description provided for @fiqhBabJinayat.
+  ///
+  /// In ar, this message translates to:
+  /// **'الجنايات'**
+  String get fiqhBabJinayat;
+
+  /// No description provided for @fiqhBabHudud.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحدود'**
+  String get fiqhBabHudud;
+
+  /// No description provided for @fiqhBabAqdiyah.
+  ///
+  /// In ar, this message translates to:
+  /// **'القضاء'**
+  String get fiqhBabAqdiyah;
+
+  /// No description provided for @fiqhBabAtimah.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأطعمة'**
+  String get fiqhBabAtimah;
+
+  /// No description provided for @fiqhBabAyman.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأيمان والنذور'**
+  String get fiqhBabAyman;
+
+  /// No description provided for @fiqhBabFaraid.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفرائض'**
+  String get fiqhBabFaraid;
+
+  /// No description provided for @fiqhBabOther.
+  ///
+  /// In ar, this message translates to:
+  /// **'أخرى'**
+  String get fiqhBabOther;
+
+  /// No description provided for @fiqhSchoolHanafi.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحنفية'**
+  String get fiqhSchoolHanafi;
+
+  /// No description provided for @fiqhSchoolMaliki.
+  ///
+  /// In ar, this message translates to:
+  /// **'المالكية'**
+  String get fiqhSchoolMaliki;
+
+  /// No description provided for @fiqhSchoolShafii.
+  ///
+  /// In ar, this message translates to:
+  /// **'الشافعية'**
+  String get fiqhSchoolShafii;
+
+  /// No description provided for @fiqhSchoolHanbali.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحنابلة'**
+  String get fiqhSchoolHanbali;
+
+  /// No description provided for @libMatFiqh.
+  ///
+  /// In ar, this message translates to:
+  /// **'قول فقهي'**
+  String get libMatFiqh;
+
+  /// No description provided for @fiqhChapterCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'مسائل: {count}'**
+  String fiqhChapterCount(int count);
+
+  /// No description provided for @fiqhPendingTarjih.
+  ///
+  /// In ar, this message translates to:
+  /// **'ترجيحات لك بانتظار الاعتماد: {count}'**
+  String fiqhPendingTarjih(int count);
+
+  /// No description provided for @fiqhCitingIssues.
+  ///
+  /// In ar, this message translates to:
+  /// **'مسائل فقهية يُستدل فيها بهذا'**
+  String get fiqhCitingIssues;
 }
 
 class _AppLocalizationsDelegate

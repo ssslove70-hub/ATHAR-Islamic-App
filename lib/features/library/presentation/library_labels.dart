@@ -56,6 +56,7 @@ String materialLabel(AppLocalizations l, HitMaterial m) => switch (m) {
   HitMaterial.hadith => l.libMatHadith,
   HitMaterial.narrator => l.libMatNarrator,
   HitMaterial.criticStatement => l.libMatCritic,
+  HitMaterial.fiqh => l.libMatFiqh,
   HitMaterial.book => l.libMatBook,
   HitMaterial.other => l.libMatOther,
 };

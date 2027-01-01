@@ -114,8 +114,7 @@ class FiqhRepository extends IsnadRepository {
       for (final n in editorial) ?n.sourceId,
     };
     final sources = <String, ScholarlySource>{
-      for (final s in sourceIds)
-        s: ?await source(s),
+      for (final s in sourceIds) s: ?await source(s),
     };
     final hadiths = <String, Hadith>{
       for (final h in {for (final e in evidences) ?e.hadithId})

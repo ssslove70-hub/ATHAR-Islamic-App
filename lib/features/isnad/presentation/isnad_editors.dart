@@ -7,10 +7,16 @@ import '../../../core/theme/app_tokens.dart';
 import '../../../core/widgets/athar_buttons.dart';
 import '../../../core/widgets/athar_page.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../fiqh/presentation/fiqh_labels.dart';
+import '../../fiqh/presentation/fiqh_providers.dart';
+import '../../quran/domain/ayah_counts.dart';
 import '../data/isnad_repository.dart';
 import '../domain/isnad_chain.dart';
 import 'isnad_providers.dart';
 import 'isnad_widgets.dart';
+
+// محررات موسوعة المسائل الفقهية: تستعمل هيكل النماذج وحقول العزو نفسها.
+part '../../fiqh/presentation/fiqh_editors.dart';
 
 /// هيكل مشترك للنماذج: حقول، ثم زر حفظ يستدعي [save] ويبلغ بالنتيجة.
 class _EditorPage extends ConsumerStatefulWidget {

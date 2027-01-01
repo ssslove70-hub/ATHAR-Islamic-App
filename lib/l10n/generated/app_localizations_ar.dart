@@ -2190,4 +2190,262 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get libAyahLinksNote =>
       'أحاديث ربطها مصدر بالآية، ومكتبات التفسير وأسباب النزول والقراءات. لا يُعرض نص تفسير حتى يتوفر نص مرخص.';
+
+  @override
+  String get fiqhTitle => 'موسوعة المسائل الفقهية';
+
+  @override
+  String get fiqhCardDesc =>
+      'مسائل بأقوال المذاهب والعلماء وأدلتها، كل قول بنصه المنقول ومصدره.';
+
+  @override
+  String get fiqhNotice =>
+      'مادة منقولة بمصادرها للدراسة والمقارنة، وليست فتوى ولا حكمًا معتمدًا لحالة بعينها.';
+
+  @override
+  String get fiqhEmpty =>
+      'لا مسائل بعد. أضف مسألة بمصدرها أو استورد ملفًا موثقًا.';
+
+  @override
+  String get fiqhSearchIssues => 'ابحث في المسائل';
+
+  @override
+  String get fiqhSearchPositions => 'ابحث في الأقوال';
+
+  @override
+  String get fiqhAllChapters => 'كل الأبواب';
+
+  @override
+  String get fiqhNewIssue => 'مسألة جديدة';
+
+  @override
+  String get fiqhEditIssue => 'تعديل المسألة';
+
+  @override
+  String get fiqhIssueTitle => 'عنوان المسألة';
+
+  @override
+  String get fiqhDescription => 'الوصف';
+
+  @override
+  String get fiqhChapter => 'الباب';
+
+  @override
+  String get fiqhTopic => 'الموضوع';
+
+  @override
+  String get fiqhClassification => 'التصنيف';
+
+  @override
+  String get fiqhKeywords => 'كلمات مفتاحية';
+
+  @override
+  String get fiqhPositions => 'الأقوال';
+
+  @override
+  String get fiqhNoPositions => 'لا أقوال موثقة في هذه المسألة بعد.';
+
+  @override
+  String get fiqhAddPosition => 'إضافة قول';
+
+  @override
+  String get fiqhSchool => 'المذهب';
+
+  @override
+  String get fiqhScholar => 'العالم';
+
+  @override
+  String get fiqhNoSchool => 'عالم خارج المذاهب';
+
+  @override
+  String get fiqhOtherSchool => 'مذهب آخر (مفتاح لاتيني صغير)';
+
+  @override
+  String get fiqhSpeakerRequired => 'اذكر المذهب أو العالم';
+
+  @override
+  String get fiqhPositionText => 'القول كما في المصدر';
+
+  @override
+  String get fiqhInternalNote => 'رواية أو وجه داخل المذهب';
+
+  @override
+  String get fiqhLayerQuoted => 'النص المنقول';
+
+  @override
+  String get fiqhLayerEvidence => 'الدليل';
+
+  @override
+  String get fiqhLayerIstidlal => 'وجه الاستدلال المنقول';
+
+  @override
+  String get fiqhLayerAnalysis => 'تحليل علمي';
+
+  @override
+  String get fiqhLayerTarjih => 'ترجيح محرر';
+
+  @override
+  String get fiqhEditorialLabel => 'تحرير بشري موسوم، وليس من النصوص المنقولة.';
+
+  @override
+  String get fiqhAddEvidence => 'إضافة دليل';
+
+  @override
+  String get fiqhEvidenceKind => 'نوع الدليل';
+
+  @override
+  String get fiqhKindQuran => 'آية';
+
+  @override
+  String get fiqhKindHadith => 'حديث';
+
+  @override
+  String get fiqhKindIjma => 'إجماع';
+
+  @override
+  String get fiqhKindQiyas => 'قياس';
+
+  @override
+  String get fiqhKindOther => 'دليل آخر';
+
+  @override
+  String get fiqhAyahKey => 'الآية (سورة:آية)';
+
+  @override
+  String get fiqhAyahInvalid => 'لا توجد آية بهذا الرقم';
+
+  @override
+  String get fiqhHadith => 'الحديث';
+
+  @override
+  String get fiqhNoHadiths => 'لا أحاديث في شجرة الأسانيد بعد';
+
+  @override
+  String get fiqhEvidenceText => 'الدليل كما نقله المصدر';
+
+  @override
+  String get fiqhTakhrij => 'التخريج';
+
+  @override
+  String get fiqhNotes => 'ملاحظة علمية';
+
+  @override
+  String get fiqhForPosition => 'للقول';
+
+  @override
+  String get fiqhGeneralEvidence => 'أدلة المسألة عامة';
+
+  @override
+  String get fiqhAddNote => 'إضافة تحليل أو ترجيح';
+
+  @override
+  String get fiqhNoteKind => 'نوع التحرير';
+
+  @override
+  String get fiqhNoteBody => 'النص';
+
+  @override
+  String get fiqhTarjihHidden =>
+      'لا يظهر الترجيح للقراء إلا بعد اعتماده من المعتمد الشرعي.';
+
+  @override
+  String get fiqhOpenAyah => 'الآية وتفسيرها';
+
+  @override
+  String get fiqhOpenHadith => 'الحديث وأسانيده';
+
+  @override
+  String get fiqhOpenSource => 'المصدر الأصلي في المكتبة';
+
+  @override
+  String get fiqhFiqhLibraries => 'مكتبات الفقه';
+
+  @override
+  String get fiqhCompare => 'مقارنة الأقوال';
+
+  @override
+  String get fiqhCompareNote =>
+      'كل قول في عموده بنصه ومصدره، دون دمج ولا ترجيح.';
+
+  @override
+  String get fiqhFavorite => 'المفضلة';
+
+  @override
+  String get fiqhSubmitIssue => 'إرسال المسألة وأقوالها للمراجعة';
+
+  @override
+  String get fiqhBabTaharah => 'الطهارة';
+
+  @override
+  String get fiqhBabSalah => 'الصلاة';
+
+  @override
+  String get fiqhBabJanaiz => 'الجنائز';
+
+  @override
+  String get fiqhBabZakah => 'الزكاة';
+
+  @override
+  String get fiqhBabSiyam => 'الصيام';
+
+  @override
+  String get fiqhBabHajj => 'الحج';
+
+  @override
+  String get fiqhBabMuamalat => 'المعاملات';
+
+  @override
+  String get fiqhBabNikah => 'النكاح';
+
+  @override
+  String get fiqhBabTalaq => 'الطلاق';
+
+  @override
+  String get fiqhBabJinayat => 'الجنايات';
+
+  @override
+  String get fiqhBabHudud => 'الحدود';
+
+  @override
+  String get fiqhBabAqdiyah => 'القضاء';
+
+  @override
+  String get fiqhBabAtimah => 'الأطعمة';
+
+  @override
+  String get fiqhBabAyman => 'الأيمان والنذور';
+
+  @override
+  String get fiqhBabFaraid => 'الفرائض';
+
+  @override
+  String get fiqhBabOther => 'أخرى';
+
+  @override
+  String get fiqhSchoolHanafi => 'الحنفية';
+
+  @override
+  String get fiqhSchoolMaliki => 'المالكية';
+
+  @override
+  String get fiqhSchoolShafii => 'الشافعية';
+
+  @override
+  String get fiqhSchoolHanbali => 'الحنابلة';
+
+  @override
+  String get libMatFiqh => 'قول فقهي';
+
+  @override
+  String fiqhChapterCount(int count) {
+    return 'مسائل: $count';
+  }
+
+  @override
+  String fiqhPendingTarjih(int count) {
+    return 'ترجيحات لك بانتظار الاعتماد: $count';
+  }
+
+  @override
+  String get fiqhCitingIssues => 'مسائل فقهية يُستدل فيها بهذا';
 }

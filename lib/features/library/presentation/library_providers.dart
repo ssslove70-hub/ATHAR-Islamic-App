@@ -4,6 +4,7 @@ import '../../../core/cloud/cloud_auth.dart';
 import '../../../core/data/data_providers.dart';
 import '../../isnad/presentation/isnad_providers.dart';
 import '../../quran/presentation/quran_providers.dart';
+import '../connectors/fiqh_connector.dart';
 import '../connectors/library_connector.dart';
 import '../connectors/local_isnad_connector.dart';
 import '../connectors/relay_connector.dart';
@@ -26,6 +27,9 @@ final librarySearchEngineProvider = FutureProvider<LibrarySearchEngine>((
       'tanzil': TanzilConnector(() => ref.read(quranTextProvider.future)),
       'local-isnad': LocalIsnadConnector(
         () => ref.read(isnadRepositoryProvider.future),
+      ),
+      'fiqh-local': FiqhConnector(
+        () => ref.read(fiqhRepositoryProvider.future),
       ),
       'quran-foundation': RelayConnector(
         sourceId: 'quran-foundation',

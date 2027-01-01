@@ -34,6 +34,19 @@ abstract final class AppRoutes {
   static const isnadNewSource = '$isnad/new/source';
   static const isnadImport = '$isnad/import';
 
+  // موسوعة المسائل الفقهية (قسم الفقه وأصوله).
+  static const fiqh = '$sciences/fiqh';
+  static const fiqhNewIssue = '$fiqh/new';
+  static String fiqhIssue(String id) => '$fiqh/issue/$id';
+  static String fiqhEditIssue(String id) => '$fiqh/issue/$id/edit';
+  static String fiqhCompare(String id) => '$fiqh/issue/$id/compare';
+  static String fiqhAddPosition(String id) => '$fiqh/issue/$id/add-position';
+  static String fiqhAddEvidence(String id, {String? positionId}) => Uri(
+    path: '$fiqh/issue/$id/add-evidence',
+    queryParameters: positionId == null ? null : {'position': positionId},
+  ).toString();
+  static String fiqhAddNote(String id) => '$fiqh/issue/$id/add-note';
+
   /// السورة [surah]، مع آية مختارة اختياريًا.
   static String quranSurah(int surah, {int? ayah}) =>
       '$quran/surah/$surah${ayah == null ? '' : '?ayah=$ayah'}';

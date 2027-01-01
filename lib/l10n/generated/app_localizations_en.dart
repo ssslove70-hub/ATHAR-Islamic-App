@@ -2225,4 +2225,263 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get libAyahLinksNote =>
       'Hadiths a source links to this ayah, and tafsir, asbab al-nuzul and qiraat libraries. No tafsir text is shown until a licensed one exists.';
+
+  @override
+  String get fiqhTitle => 'Fiqh issues encyclopedia';
+
+  @override
+  String get fiqhCardDesc =>
+      'Issues with the positions of schools and scholars and their evidence, each with its quoted text and source.';
+
+  @override
+  String get fiqhNotice =>
+      'Transmitted material with its sources, for study and comparison. It is not a fatwa or an approved ruling for any case.';
+
+  @override
+  String get fiqhEmpty =>
+      'No issues yet. Add an issue with its source, or import a documented file.';
+
+  @override
+  String get fiqhSearchIssues => 'Search issues';
+
+  @override
+  String get fiqhSearchPositions => 'Search positions';
+
+  @override
+  String get fiqhAllChapters => 'All chapters';
+
+  @override
+  String get fiqhNewIssue => 'New issue';
+
+  @override
+  String get fiqhEditIssue => 'Edit issue';
+
+  @override
+  String get fiqhIssueTitle => 'Issue title';
+
+  @override
+  String get fiqhDescription => 'Description';
+
+  @override
+  String get fiqhChapter => 'Chapter';
+
+  @override
+  String get fiqhTopic => 'Topic';
+
+  @override
+  String get fiqhClassification => 'Classification';
+
+  @override
+  String get fiqhKeywords => 'Keywords';
+
+  @override
+  String get fiqhPositions => 'Positions';
+
+  @override
+  String get fiqhNoPositions => 'No documented positions for this issue yet.';
+
+  @override
+  String get fiqhAddPosition => 'Add position';
+
+  @override
+  String get fiqhSchool => 'School';
+
+  @override
+  String get fiqhScholar => 'Scholar';
+
+  @override
+  String get fiqhNoSchool => 'Scholar outside the schools';
+
+  @override
+  String get fiqhOtherSchool => 'Other school (lowercase Latin key)';
+
+  @override
+  String get fiqhSpeakerRequired => 'Name the school or the scholar';
+
+  @override
+  String get fiqhPositionText => 'The position as the source states it';
+
+  @override
+  String get fiqhInternalNote => 'Riwayah or wajh within the school';
+
+  @override
+  String get fiqhLayerQuoted => 'Quoted text';
+
+  @override
+  String get fiqhLayerEvidence => 'Evidence';
+
+  @override
+  String get fiqhLayerIstidlal => 'Transmitted reasoning';
+
+  @override
+  String get fiqhLayerAnalysis => 'Scholarly analysis';
+
+  @override
+  String get fiqhLayerTarjih => 'Editor\'s tarjih';
+
+  @override
+  String get fiqhEditorialLabel =>
+      'Labelled human editing, not part of the transmitted texts.';
+
+  @override
+  String get fiqhAddEvidence => 'Add evidence';
+
+  @override
+  String get fiqhEvidenceKind => 'Evidence type';
+
+  @override
+  String get fiqhKindQuran => 'Ayah';
+
+  @override
+  String get fiqhKindHadith => 'Hadith';
+
+  @override
+  String get fiqhKindIjma => 'Ijma';
+
+  @override
+  String get fiqhKindQiyas => 'Qiyas';
+
+  @override
+  String get fiqhKindOther => 'Other evidence';
+
+  @override
+  String get fiqhAyahKey => 'Ayah (surah:ayah)';
+
+  @override
+  String get fiqhAyahInvalid => 'No such ayah';
+
+  @override
+  String get fiqhHadith => 'Hadith';
+
+  @override
+  String get fiqhNoHadiths => 'No hadiths in the isnad tree yet';
+
+  @override
+  String get fiqhEvidenceText => 'The evidence as the source transmits it';
+
+  @override
+  String get fiqhTakhrij => 'Takhrij';
+
+  @override
+  String get fiqhNotes => 'Scholarly note';
+
+  @override
+  String get fiqhForPosition => 'For the position';
+
+  @override
+  String get fiqhGeneralEvidence => 'Evidence for the issue as a whole';
+
+  @override
+  String get fiqhAddNote => 'Add analysis or tarjih';
+
+  @override
+  String get fiqhNoteKind => 'Editing type';
+
+  @override
+  String get fiqhNoteBody => 'Text';
+
+  @override
+  String get fiqhTarjihHidden =>
+      'A tarjih is shown to readers only once a sharia approver approves it.';
+
+  @override
+  String get fiqhOpenAyah => 'The ayah and its tafsir';
+
+  @override
+  String get fiqhOpenHadith => 'The hadith and its isnads';
+
+  @override
+  String get fiqhOpenSource => 'Original source in the library';
+
+  @override
+  String get fiqhFiqhLibraries => 'Fiqh libraries';
+
+  @override
+  String get fiqhCompare => 'Compare positions';
+
+  @override
+  String get fiqhCompareNote =>
+      'Each position in its own column with its text and source, not merged and not ranked.';
+
+  @override
+  String get fiqhFavorite => 'Favorite';
+
+  @override
+  String get fiqhSubmitIssue => 'Submit the issue and its positions for review';
+
+  @override
+  String get fiqhBabTaharah => 'Purification';
+
+  @override
+  String get fiqhBabSalah => 'Prayer';
+
+  @override
+  String get fiqhBabJanaiz => 'Funerals';
+
+  @override
+  String get fiqhBabZakah => 'Zakah';
+
+  @override
+  String get fiqhBabSiyam => 'Fasting';
+
+  @override
+  String get fiqhBabHajj => 'Hajj';
+
+  @override
+  String get fiqhBabMuamalat => 'Transactions';
+
+  @override
+  String get fiqhBabNikah => 'Marriage';
+
+  @override
+  String get fiqhBabTalaq => 'Divorce';
+
+  @override
+  String get fiqhBabJinayat => 'Offences against persons';
+
+  @override
+  String get fiqhBabHudud => 'Hudud';
+
+  @override
+  String get fiqhBabAqdiyah => 'Judiciary';
+
+  @override
+  String get fiqhBabAtimah => 'Foods';
+
+  @override
+  String get fiqhBabAyman => 'Oaths and vows';
+
+  @override
+  String get fiqhBabFaraid => 'Inheritance';
+
+  @override
+  String get fiqhBabOther => 'Other';
+
+  @override
+  String get fiqhSchoolHanafi => 'Hanafi';
+
+  @override
+  String get fiqhSchoolMaliki => 'Maliki';
+
+  @override
+  String get fiqhSchoolShafii => 'Shafi\'i';
+
+  @override
+  String get fiqhSchoolHanbali => 'Hanbali';
+
+  @override
+  String get libMatFiqh => 'Fiqh position';
+
+  @override
+  String fiqhChapterCount(int count) {
+    return '$count issues';
+  }
+
+  @override
+  String fiqhPendingTarjih(int count) {
+    return 'Your tarjih awaiting approval: $count';
+  }
+
+  @override
+  String get fiqhCitingIssues => 'Fiqh issues citing this';
 }
