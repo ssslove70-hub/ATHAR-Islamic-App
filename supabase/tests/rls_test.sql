@@ -9,12 +9,11 @@ insert into auth.users values
   ('00000000-0000-4000-8000-0000000000ad'),  -- tech_admin
   ('00000000-0000-4000-8000-0000000000e1'),  -- sharia_reviewer
   ('00000000-0000-4000-8000-0000000000e2');  -- sharia_approver
--- الأدوار الشرعية والإدارية تُمنح بصلاحية الخادم (service role)، أي هنا
--- بمالك القاعدة قبل التبديل إلى authenticated.
-insert into public.user_roles (user_id, role) values
-  ('00000000-0000-4000-8000-0000000000ad', 'tech_admin'),
-  ('00000000-0000-4000-8000-0000000000e1', 'sharia_reviewer'),
-  ('00000000-0000-4000-8000-0000000000e2', 'sharia_approver');
+-- الأدوار المميزة تُمنح بالمسار الإداري الموثوق فقط (مالك القاعدة، بتبرير
+-- مسجل في private.trusted_actions).
+select private.admin_grant_role('00000000-0000-4000-8000-0000000000ad', 'tech_admin', 'تعيين المشرف التقني للاختبار');
+select private.admin_grant_role('00000000-0000-4000-8000-0000000000e1', 'sharia_reviewer', 'تعيين المراجع الشرعي للاختبار');
+select private.admin_grant_role('00000000-0000-4000-8000-0000000000e2', 'sharia_approver', 'تعيين المعتمد الشرعي للاختبار');
 
 create function pg_temp.as_user(u text) returns void language plpgsql as $$
 begin
@@ -197,9 +196,16 @@ reset role;
 
 -- ======================================== حماية الاعتماد الشرعي
 -- أدوار للاختبار: e3 مراجع ومعتمد معًا؛ لا حاجة لها إلا لحالة العزل أدناه.
--- «خدمة» = مالك القاعدة دون مستخدم (auth.uid() فارغ)، أي ما يتجاوز RLS
--- مثل service_role: يثبت أن القواعد لا تُتجاوز باستدعاء SQL مباشر.
+-- «خدمة» = service_role دون مستخدم (auth.uid() فارغ) ويتجاوز RLS كما في
+-- Supabase: يثبت أن القواعد لا تُتجاوز باستدعاء SQL مباشر.
+-- «مالك» = مالك القاعدة، للإعداد فقط.
 create function pg_temp.as_service() returns void language plpgsql as $$
+begin
+  execute 'reset role';
+  perform set_config('request.jwt.claim.sub', '', false);
+  execute 'set role service_role';
+end $$;
+create function pg_temp.as_owner() returns void language plpgsql as $$
 begin
   execute 'reset role';
   perform set_config('request.jwt.claim.sub', '', false);
@@ -351,7 +357,7 @@ select pg_temp.expect_affected($$update public.user_roles set role = 'sharia_app
 reset role;
 
 -- حتى لو أخطأت سياسة RLS لاحقًا: المشغّل يمنع طلبات المستخدمين مباشرة.
-select pg_temp.as_service();
+select pg_temp.as_owner();
 alter table public.user_roles disable row level security;
 select pg_temp.as_user('00000000-0000-4000-8000-0000000000ad');
 select pg_temp.expect_denied($$insert into public.user_roles (user_id, role, granted_by)
@@ -361,21 +367,138 @@ select pg_temp.expect_denied($$insert into public.user_roles (user_id, role, gra
   'trigger blocks app users granting sharia roles even without RLS');
 select pg_temp.expect_denied($$delete from public.user_roles where role = 'sharia_approver'$$,
   'trigger blocks app users revoking sharia roles even without RLS');
-select pg_temp.as_service();
+select pg_temp.as_owner();
 alter table public.user_roles enable row level security;
 
--- فصل المهام حتى للخادم.
+-- ============================= المسار الإداري الموثوق وفصل المهام
+select pg_temp.as_service();
 select pg_temp.expect_denied($$insert into public.user_roles (user_id, role)
-  values ('00000000-0000-4000-8000-0000000000ad', 'sharia_approver')$$, 'tech_admin cannot also be sharia_approver');
+  values ('00000000-0000-4000-8000-00000000000b', 'sharia_reviewer')$$, 'service_role cannot grant a sharia role directly');
 select pg_temp.expect_denied($$insert into public.user_roles (user_id, role)
-  values ('00000000-0000-4000-8000-0000000000e2', 'tech_admin')$$, 'sharia_approver cannot also be tech_admin');
+  values ('00000000-0000-4000-8000-00000000000b', 'tech_admin')$$, 'service_role cannot grant tech_admin directly');
+select pg_temp.expect_denied($$delete from public.user_roles where role = 'sharia_approver'$$,
+  'service_role cannot revoke a sharia role directly');
+select pg_temp.expect_denied($$select private.admin_grant_role('00000000-0000-4000-8000-00000000000b', 'sharia_reviewer', 'محاولة من الخادم')$$,
+  'service_role cannot reach the trusted admin path');
+select pg_temp.expect_denied($$insert into private.trusted_actions (action, target_user, role, justification)
+  values ('grant_role', '00000000-0000-4000-8000-00000000000b', 'sharia_reviewer', 'تزوير سجل موثوق')$$,
+  'service_role cannot forge a trusted action');
+select pg_temp.expect_denied($$select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-0000000000e2', true);
+  insert into public.approvals (item_id, reviewer_id, decision)
+  values ('60000000-0000-4000-8000-000000000002', '00000000-0000-4000-8000-0000000000e2', 'approved')$$,
+  'service_role impersonating the approver is still blocked (no authenticated role grant)');
+reset role;
+
+-- service_role بلا هوية: لا يسجل قرارًا باسم معتمد حقيقي.
+select pg_temp.as_service();
+select pg_temp.expect_denied($$insert into public.approvals (item_id, reviewer_id, decision)
+  values ('60000000-0000-4000-8000-000000000002', '00000000-0000-4000-8000-0000000000e2', 'approved')$$,
+  'service_role cannot record a decision on behalf of a real approver');
+reset role;
+
+select pg_temp.as_owner();
+select pg_temp.expect_denied($$insert into public.user_roles (user_id, role)
+  values ('00000000-0000-4000-8000-00000000000b', 'sharia_reviewer')$$, 'even the owner needs the trusted path for privileged roles');
+select pg_temp.expect_denied($$select private.admin_grant_role('00000000-0000-4000-8000-00000000000b', 'sharia_reviewer', 'قصير')$$,
+  'the trusted path requires a real justification');
+select pg_temp.expect_denied($$select private.admin_grant_role('00000000-0000-4000-8000-0000000000ad', 'sharia_approver', 'محاولة جمع دورين متعارضين')$$,
+  'tech_admin cannot also be sharia_approver (trusted path)');
+select pg_temp.expect_denied($$select private.admin_grant_role('00000000-0000-4000-8000-0000000000e2', 'tech_admin', 'محاولة جمع دورين متعارضين')$$,
+  'sharia_approver cannot also be tech_admin (trusted path)');
 select pg_temp.expect_denied($$update public.user_roles set role = 'tech_admin'
   where user_id = '00000000-0000-4000-8000-0000000000e1'$$, 'roles are not edited in place');
--- الخادم يمنح دورًا شرعيًا بقرار موثق (مسموح).
-insert into public.user_roles (user_id, role)
-  values ('00000000-0000-4000-8000-0000000000e1', 'sharia_approver');
+select private.admin_grant_role('00000000-0000-4000-8000-0000000000e1', 'sharia_approver', 'ترقية المراجع إلى معتمد بقرار اللجنة');
 select pg_temp.expect_count($$select * from public.user_roles
   where user_id = '00000000-0000-4000-8000-0000000000e1' and role = 'sharia_approver'$$, 1,
-  'server-side grant of a sharia role is allowed');
+  'trusted path grants a sharia role');
+select pg_temp.expect_count($$select * from private.trusted_actions
+  where target_user = '00000000-0000-4000-8000-0000000000e1' and role = 'sharia_approver'
+    and performed_by = session_user and justification like 'ترقية%'$$, 1,
+  'trusted grant is logged with who and why');
+select pg_temp.expect_denied($$update private.trusted_actions set justification = 'تغيير السجل الإداري'$$,
+  'trusted action log is append-only');
+select pg_temp.expect_denied($$delete from private.trusted_actions$$, 'trusted action log cannot be deleted');
+-- قيد فصل المهام لا يُتجاوز حتى بتعطيل المشغّل التفسيري.
+alter table public.user_roles disable trigger user_roles_guard;
+select pg_temp.expect_denied($$insert into public.user_roles (user_id, role)
+  values ('00000000-0000-4000-8000-0000000000ad', 'sharia_reviewer')$$,
+  'separation holds as a constraint even without the guard trigger');
+alter table public.user_roles enable trigger user_roles_guard;
+
+-- منح متزامن: معاملتان تمنحان tech_admin وsharia_approver للمستخدم نفسه.
+create extension if not exists dblink;
+insert into auth.users values ('00000000-0000-4000-8000-0000000000c1');
+select set_config('athar.test_conn', :'conn', false);
+do $$
+declare
+  conn text := current_setting('athar.test_conn');
+  waited int := 0;
+  err text;
+begin
+  perform dblink_connect('c1', conn);
+  perform dblink_connect('c2', conn);
+  perform dblink_exec('c1', 'begin');
+  perform * from dblink('c1', $q$select private.admin_grant_role('00000000-0000-4000-8000-0000000000c1', 'tech_admin', 'اختبار المنح المتزامن الأول')::text$q$) as t(r text);
+  perform dblink_exec('c2', 'begin');
+  perform dblink_send_query('c2', $q$select private.admin_grant_role('00000000-0000-4000-8000-0000000000c1', 'sharia_approver', 'اختبار المنح المتزامن الثاني')::text$q$);
+  -- ننتظر حتى تُحجب المعاملة الثانية على قفل الصف نفسه.
+  loop
+    exit when exists (select 1 from pg_stat_activity
+      where wait_event_type = 'Lock' and query like '%اختبار المنح المتزامن الثاني%');
+    waited := waited + 1;
+    if waited > 100 then raise exception 'FAIL: second grant never blocked'; end if;
+    perform pg_sleep(0.05);
+  end loop;
+  perform dblink_exec('c1', 'commit');
+  -- النتيجة تحمل خطأ المعاملة الثانية؛ قطع الاتصال يتراجع عنها.
+  perform * from dblink_get_result('c2', false) as t(r text);
+  err := coalesce(dblink_error_message('c2'), 'no error');
+  perform dblink_disconnect('c2');
+  perform dblink_disconnect('c1');
+  if err not like '%tech_admin_never_with_sharia%' then
+    raise exception 'FAIL: concurrent grant not rejected by the separation constraint: %', err;
+  end if;
+  raise notice 'ok: concurrent tech_admin + sharia grants are rejected';
+end $$;
+select pg_temp.expect_count($$select * from public.user_roles
+  where user_id = '00000000-0000-4000-8000-0000000000c1'$$, 1, 'only the first concurrent grant survives');
+
+-- ===================== لا قرار جديد لمحتوى معتمد قبل سحبه رسميًا
+-- العنصر 1 معتمد.
+select pg_temp.as_user('00000000-0000-4000-8000-0000000000e2');
+select pg_temp.expect_denied($$insert into public.approvals (item_id, decision)
+  values ('60000000-0000-4000-8000-000000000001', 'changes_requested')$$,
+  'no new decision on approved content');
+reset role;
+select pg_temp.as_owner();
+select pg_temp.expect_denied($$select private.admin_record_decision('60000000-0000-4000-8000-000000000001',
+  '00000000-0000-4000-8000-0000000000e2', 'rejected', null, 'محاولة قرار على محتوى معتمد')$$,
+  'not even the trusted path adds a decision to approved content');
+-- المسار الموثوق يسجل قرارًا باسم معتمد حقيقي فقط، ويُوثَّق.
+select pg_temp.expect_denied($$select private.admin_record_decision('60000000-0000-4000-8000-000000000002',
+  '00000000-0000-4000-8000-00000000000a', 'approved', null, 'قرار باسم غير معتمد')$$,
+  'trusted path cannot sign for a non-approver');
+select private.admin_record_decision('60000000-0000-4000-8000-000000000002',
+  '00000000-0000-4000-8000-0000000000e2', 'changes_requested', 'قرار اللجنة في الاجتماع',
+  'تسجيل قرار اللجنة المكتوب نيابة عن المعتمد');
+select pg_temp.expect_count($$select * from private.trusted_actions
+  where action = 'record_decision' and item_id = '60000000-0000-4000-8000-000000000002'$$, 1,
+  'trusted decision is logged');
+reset role;
+
+-- بعد السحب الرسمي (العنصر 2 قيد المراجعة): قرار جديد ثم اعتماد، ثم يُقفل.
+select pg_temp.as_user('00000000-0000-4000-8000-0000000000e2');
+insert into public.approvals (item_id, decision) values ('60000000-0000-4000-8000-000000000002', 'approved');
+update public.content_items set status = 'approved' where id = '60000000-0000-4000-8000-000000000002';
+select pg_temp.expect_denied($$insert into public.approvals (item_id, decision)
+  values ('60000000-0000-4000-8000-000000000002', 'rejected')$$,
+  'approval locks the decision log until withdrawn');
+update public.content_items set status = 'in_review' where id = '60000000-0000-4000-8000-000000000002';
+insert into public.approvals (item_id, decision, comment)
+  values ('60000000-0000-4000-8000-000000000002', 'changes_requested', 'بعد السحب');
+reset role;
+select pg_temp.expect_count($$select * from public.approvals
+  where item_id = '60000000-0000-4000-8000-000000000002' and comment = 'بعد السحب'$$, 1,
+  'decisions resume after a formal withdrawal');
 
 \echo 'ALL RLS TESTS PASSED'

@@ -28,4 +28,4 @@ psql_() { run psql -h "$work" -p "$port" -U postgres -d postgres -v ON_ERROR_STO
 psql_ < "$here/stub_auth.sql"
 for f in "$root"/migrations/*.sql; do psql_ < "$f"; done
 # نتائج الاستعلامات تُهمل؛ التأكيدات تظهر رسائل NOTICE وتوقف التشغيل عند الإخفاق.
-psql_ -o /dev/null < "$here/rls_test.sql"
+psql_ -o /dev/null -v conn="host=$work port=$port user=postgres dbname=postgres" < "$here/rls_test.sql"
