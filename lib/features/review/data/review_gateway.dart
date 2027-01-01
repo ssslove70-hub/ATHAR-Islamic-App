@@ -27,6 +27,24 @@ const reviewSystemColumns = {
   'search_text',
 };
 
+/// حجم صفحة القراءة من الخادم.
+const reviewPageSize = 100;
+
+/// يجلب كل الصفحات بالترتيب: يطلب `[from, to]` متتالية بحجم [pageSize]،
+/// ويتوقف عند أول صفحة غير مكتملة (ومنها الفارغة). الخطأ يمر كما هو، فلا
+/// تُعاد نتيجة ناقصة.
+Future<List<T>> fetchAllPages<T>(
+  Future<List<T>> Function(int from, int to) page, {
+  int pageSize = reviewPageSize,
+}) async {
+  final out = <T>[];
+  for (var from = 0; ; from += pageSize) {
+    final rows = await page(from, from + pageSize - 1);
+    out.addAll(rows);
+    if (rows.length < pageSize) return out;
+  }
+}
+
 /// سجل في المراجعة كما أعاده الخادم، دون تعديل.
 class ReviewItem {
   const ReviewItem({
@@ -67,8 +85,6 @@ class SupabaseReviewGateway implements ReviewGateway {
   final SupabaseClient client;
   final String userId;
 
-  static const _limit = 100;
-
   @override
   Future<Set<ReviewRole>> myRoles() => guardCloud(() async {
     final rows = await client
@@ -88,14 +104,18 @@ class SupabaseReviewGateway implements ReviewGateway {
   Future<List<ReviewItem>> pending() => guardCloud(() async {
     final out = <ReviewItem>[];
     for (final entity in reviewEntities) {
-      final rows = await client
-          .from(entity)
-          .select()
-          .eq('status', 'in_review')
-          .isFilter('deleted_at', null)
-          .neq('owner_id', userId)
-          .order('updated_at')
-          .limit(_limit);
+      // ترتيب ثابت (updated_at ثم id) كي لا تتداخل الصفحات ولا تفوت سجلات.
+      final rows = await fetchAllPages(
+        (from, to) => client
+            .from(entity)
+            .select()
+            .eq('status', 'in_review')
+            .isFilter('deleted_at', null)
+            .neq('owner_id', userId)
+            .order('updated_at', ascending: true)
+            .order('id', ascending: true)
+            .range(from, to),
+      );
       for (final r in rows) {
         out.add(
           ReviewItem(entity: entity, id: '${r['id']}', fields: Map.of(r)),
