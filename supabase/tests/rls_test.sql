@@ -501,4 +501,108 @@ select pg_temp.expect_count($$select * from public.approvals
   where item_id = '60000000-0000-4000-8000-000000000002' and comment = 'بعد السحب'$$, 1,
   'decisions resume after a formal withdrawal');
 
+-- ================================== شجرة الأسانيد ومداراتها (بيانات محايدة)
+-- المستخدم A يكتب، وB مستخدم آخر، وe2 المعتمد الشرعي.
+select pg_temp.as_user('00000000-0000-4000-8000-00000000000a');
+insert into public.scholarly_sources (id, created_at, updated_at, title, search_text)
+  values ('70000000-0000-4000-8000-000000000001', now(), now(), 'مصدر اختبار', 'مصدر اختبار');
+insert into public.narrators (id, created_at, updated_at, name, search_name)
+  values ('71000000-0000-4000-8000-000000000001', now(), now(), 'راوي اختبار', 'راوي اختبار');
+insert into public.hadiths (id, created_at, updated_at, title, matn, search_matn) values
+  ('72000000-0000-4000-8000-000000000001', now(), now(), 'حديث اختبار', 'نص اختبار', 'نص اختبار'),
+  ('72000000-0000-4000-8000-000000000002', now(), now(), 'حديث اختبار 2', 'نص اختبار', 'نص اختبار');
+insert into public.isnads (id, created_at, updated_at, hadith_id, source_id, raw_text, chain)
+  values ('73000000-0000-4000-8000-000000000001', now(), now(), '72000000-0000-4000-8000-000000000001',
+          '70000000-0000-4000-8000-000000000001', 'نص إسناد اختبار',
+          '[{"name": "راوي اختبار", "narratorId": "71000000-0000-4000-8000-000000000001"}]');
+select pg_temp.expect_denied($$insert into public.isnads (id, created_at, updated_at, hadith_id, source_id, raw_text, chain, status)
+  values ('73000000-0000-4000-8000-000000000009', now(), now(), '72000000-0000-4000-8000-000000000001',
+          '70000000-0000-4000-8000-000000000001', 'x', '[{"name": "x"}]', 'approved')$$,
+  'isnad: no record is born approved');
+select pg_temp.expect_denied($$insert into public.hadiths (id, owner_id, created_at, updated_at, title, matn, search_matn)
+  values ('72000000-0000-4000-8000-000000000009', '00000000-0000-4000-8000-00000000000b', now(), now(), 't', 'm', 'm')$$,
+  'isnad: no writing in another user''s name');
+select pg_temp.expect_denied($$insert into public.isnads (id, created_at, updated_at, hadith_id, source_id, raw_text, chain)
+  values ('73000000-0000-4000-8000-000000000008', now(), now(), '72000000-0000-4000-8000-000000000001',
+          '70000000-0000-4000-8000-000000000001', 'x', '[]')$$, 'isnad: empty chain rejected');
+select pg_temp.expect_denied($$insert into public.narrators (id, created_at, updated_at, name, search_name, bio)
+  values ('71000000-0000-4000-8000-000000000009', now(), now(), 'راوي', 'راوي', 'ترجمة بلا مصدر')$$,
+  'isnad: a biography needs its source');
+select pg_temp.expect_denied($$update public.isnads set status = 'approved'
+  where id = '73000000-0000-4000-8000-000000000001'$$, 'isnad: author cannot approve');
+select pg_temp.expect_affected($$delete from public.isnads$$, 0, 'isnad: no hard delete (no policy)');
+reset role;
+
+select pg_temp.as_user('00000000-0000-4000-8000-00000000000b');
+select pg_temp.expect_count('select * from public.isnads', 0, 'isnad: drafts are private to their author');
+select pg_temp.expect_affected($$update public.isnads set raw_text = 'تغيير'$$, 0, 'isnad: others cannot edit');
+reset role;
+select pg_temp.as_user('00000000-0000-4000-8000-0000000000e2');
+select pg_temp.expect_count('select * from public.isnads', 0, 'isnad: reviewers do not see drafts');
+reset role;
+
+-- إرسال للمراجعة ثم قرار المعتمد.
+select pg_temp.as_user('00000000-0000-4000-8000-00000000000a');
+update public.isnads set status = 'in_review' where id = '73000000-0000-4000-8000-000000000001';
+update public.hadiths set status = 'in_review';
+reset role;
+select pg_temp.as_user('00000000-0000-4000-8000-0000000000e2');
+select pg_temp.expect_count('select * from public.isnads', 1, 'isnad: approver sees records in review');
+select pg_temp.expect_denied($$update public.isnads set status = 'approved', raw_text = 'تغيير'
+  where id = '73000000-0000-4000-8000-000000000001'$$, 'isnad: a decision does not change the record');
+select pg_temp.expect_denied($$update public.hadiths set status = 'approved'
+  where id = '72000000-0000-4000-8000-000000000001'$$, 'isnad: a hadith needs an approved route first');
+update public.isnads set status = 'approved' where id = '73000000-0000-4000-8000-000000000001';
+update public.hadiths set status = 'approved' where id = '72000000-0000-4000-8000-000000000001';
+select pg_temp.expect_denied($$update public.hadiths set status = 'approved'
+  where id = '72000000-0000-4000-8000-000000000002'$$, 'isnad: no approval without a route');
+select pg_temp.expect_count($$select * from public.scholarly_revisions
+  where row_id = '73000000-0000-4000-8000-000000000001' and action = 'approve'
+    and owner_id = '00000000-0000-4000-8000-0000000000e2'
+    and source_id = '70000000-0000-4000-8000-000000000001'$$, 1, 'isnad: the decision is logged with approver and source');
+-- لا يعتمد ما كتبه بنفسه.
+insert into public.scholarly_sources (id, created_at, updated_at, title, search_text, status)
+  values ('70000000-0000-4000-8000-000000000002', now(), now(), 'مصدر المعتمد', 'x', 'in_review');
+select pg_temp.expect_denied($$update public.scholarly_sources set status = 'approved'
+  where id = '70000000-0000-4000-8000-000000000002'$$, 'isnad: an approver does not approve their own record');
+reset role;
+
+select pg_temp.as_user('00000000-0000-4000-8000-00000000000b');
+select pg_temp.expect_count('select * from public.isnads', 1, 'isnad: approved routes are readable by all users');
+reset role;
+select pg_temp.as_user('00000000-0000-4000-8000-00000000000a');
+select pg_temp.expect_denied($$update public.isnads set raw_text = 'تغيير'
+  where id = '73000000-0000-4000-8000-000000000001'$$, 'isnad: approved records are locked');
+select pg_temp.expect_denied($$update public.isnads set status = 'draft'
+  where id = '73000000-0000-4000-8000-000000000001'$$, 'isnad: the author cannot withdraw approval');
+select pg_temp.expect_affected($$update public.scholarly_revisions set note = 'x'$$, 0, 'isnad: revisions cannot be edited by app users');
+select pg_temp.expect_denied($$insert into public.scholarly_revisions (id, owner_id, created_at, updated_at, entity, row_id, action)
+  values (gen_random_uuid(), '00000000-0000-4000-8000-0000000000e2', now(), now(), 'isnads',
+          '73000000-0000-4000-8000-000000000001', 'approve')$$, 'isnad: no forged decision in the log');
+reset role;
+
+-- service_role لا يعتمد ولا يحذف.
+select pg_temp.as_service();
+select pg_temp.expect_denied($$update public.hadiths set status = 'approved'
+  where id = '72000000-0000-4000-8000-000000000002'$$, 'isnad: service_role cannot approve');
+select pg_temp.expect_denied($$delete from public.hadiths$$, 'isnad: service_role cannot delete');
+select pg_temp.expect_denied($$truncate public.isnads cascade$$, 'isnad: no truncate');
+select pg_temp.expect_denied($$update public.scholarly_revisions set note = 'x'$$, 'isnad: revisions are append-only even for service_role');
+select pg_temp.expect_denied($$delete from public.scholarly_revisions$$, 'isnad: revisions cannot be deleted');
+reset role;
+
+-- السحب الرسمي ثم التعديل يعيده مسودة.
+select pg_temp.as_user('00000000-0000-4000-8000-0000000000e2');
+update public.isnads set status = 'in_review' where id = '73000000-0000-4000-8000-000000000001';
+reset role;
+select pg_temp.as_user('00000000-0000-4000-8000-00000000000a');
+update public.isnads set page = '12' where id = '73000000-0000-4000-8000-000000000001';
+reset role;
+select pg_temp.as_owner();
+select pg_temp.expect_count($$select * from public.isnads
+  where id = '73000000-0000-4000-8000-000000000001' and status = 'draft' and page = '12'$$, 1,
+  'isnad: after withdrawal an edit returns the record to draft');
+select pg_temp.expect_count($$select * from public.scholarly_revisions
+  where row_id = '73000000-0000-4000-8000-000000000001' and action = 'withdraw'$$, 1, 'isnad: withdrawal is logged');
+
 \echo 'ALL RLS TESTS PASSED'
