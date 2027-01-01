@@ -26,7 +26,7 @@ language plpgsql as $$
 begin
   begin
     execute stmt;
-  exception when insufficient_privilege or check_violation then
+  exception when insufficient_privilege or check_violation or not_null_violation then
     raise notice 'ok: %', label;
     return;
   end;
@@ -660,6 +660,57 @@ reset role;
 set role anon;
 select pg_temp.expect_denied($$select * from public.scholarly_withdrawn('2000-01-01')$$,
   'sync: anon cannot call scholarly_withdrawn');
+reset role;
+
+
+-- ================================== أقوال النقاد وروابط الشيوخ (20270101010000)
+select pg_temp.as_user('00000000-0000-4000-8000-00000000000a');
+select pg_temp.expect_denied($$insert into public.critic_statements (id, created_at, updated_at, narrator_id, critic, statement)
+  values ('76000000-0000-4000-8000-000000000009', now(), now(), '71000000-0000-4000-8000-000000000001', 'ناقد اختبار', 'قول اختبار')$$,
+  'critics: a statement needs its source');
+select pg_temp.expect_denied($$insert into public.critic_statements (id, created_at, updated_at, narrator_id, isnad_id, critic, statement, source_id)
+  values ('76000000-0000-4000-8000-000000000008', now(), now(), '71000000-0000-4000-8000-000000000001',
+          '73000000-0000-4000-8000-000000000001', 'ناقد اختبار', 'قول اختبار', '70000000-0000-4000-8000-000000000001')$$,
+  'critics: a statement is about one narrator or one route');
+insert into public.critic_statements (id, created_at, updated_at, narrator_id, critic, statement, source_id, page, status)
+  values ('76000000-0000-4000-8000-000000000001', now(), now(), '71000000-0000-4000-8000-000000000001',
+          'ناقد اختبار', 'قول اختبار', '70000000-0000-4000-8000-000000000001', '9', 'in_review');
+select pg_temp.expect_denied($$insert into public.narrator_links (id, created_at, updated_at, shaykh_id, student_id, source_id)
+  values ('77000000-0000-4000-8000-000000000009', now(), now(), '71000000-0000-4000-8000-000000000001',
+          '71000000-0000-4000-8000-000000000001', '70000000-0000-4000-8000-000000000001')$$,
+  'links: a narrator is not their own shaykh');
+select pg_temp.expect_denied($$update public.critic_statements set status = 'approved'
+  where id = '76000000-0000-4000-8000-000000000001'$$, 'critics: the author cannot approve');
+reset role;
+select pg_temp.as_user('00000000-0000-4000-8000-00000000000b');
+select pg_temp.expect_count('select * from public.critic_statements', 0, 'critics: statements in review are private');
+reset role;
+select pg_temp.as_user('00000000-0000-4000-8000-0000000000e2');
+update public.critic_statements set status = 'approved' where id = '76000000-0000-4000-8000-000000000001';
+select pg_temp.expect_count($$select * from public.scholarly_revisions
+  where entity = 'critic_statements' and row_id = '76000000-0000-4000-8000-000000000001' and action = 'approve'
+    and source_id = '70000000-0000-4000-8000-000000000001'$$, 1, 'critics: the approval is logged with its source');
+select pg_temp.expect_count($$select * from public.scholarly_revisions
+  where row_id = '73000000-0000-4000-8000-000000000003' and action = 'approve'
+    and source_id = '70000000-0000-4000-8000-000000000001'$$, 1, 'critics: earlier tables still log their source');
+reset role;
+select pg_temp.as_user('00000000-0000-4000-8000-00000000000b');
+select pg_temp.expect_count('select * from public.critic_statements', 1, 'critics: approved statements are readable by all users');
+reset role;
+select pg_temp.as_user('00000000-0000-4000-8000-00000000000a');
+select pg_temp.expect_denied($$update public.critic_statements set statement = 'تغيير'
+  where id = '76000000-0000-4000-8000-000000000001'$$, 'critics: approved statements are locked');
+reset role;
+select pg_temp.as_user('00000000-0000-4000-8000-0000000000e2');
+update public.critic_statements set status = 'in_review' where id = '76000000-0000-4000-8000-000000000001';
+reset role;
+select pg_temp.as_user('00000000-0000-4000-8000-00000000000b');
+select pg_temp.expect_count($$select * from public.scholarly_withdrawn('2000-01-01')
+  where entity = 'critic_statements' and id = '76000000-0000-4000-8000-000000000001'$$, 1,
+  'critics: a withdrawn statement is reported to other devices');
+reset role;
+select pg_temp.as_service();
+select pg_temp.expect_denied($$delete from public.critic_statements$$, 'critics: no hard delete, even for service_role');
 reset role;
 
 \echo 'ALL RLS TESTS PASSED'

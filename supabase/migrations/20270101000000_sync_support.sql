@@ -10,6 +10,8 @@
 --
 -- إضافي بالكامل: أعمدة بقيمة افتراضية وفهارس ومحفزات ودالة. لا حذف ولا نقل.
 
+begin;
+
 create function public.stamp_server_updated_at() returns trigger
 language plpgsql as $$
 begin
@@ -84,3 +86,5 @@ $$;
 revoke all on function public.scholarly_withdrawn(timestamptz) from public, anon;
 grant execute on function public.scholarly_withdrawn(timestamptz) to authenticated;
 revoke all on function public.stamp_server_updated_at() from public, anon, authenticated;
+
+commit;
