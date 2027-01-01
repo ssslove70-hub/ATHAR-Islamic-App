@@ -775,4 +775,81 @@ select pg_temp.as_service();
 select pg_temp.expect_denied($$delete from public.ayah_hadith_links$$, 'ayah links: no hard delete, even for service_role');
 reset role;
 
+-- ================================== موسوعة المسائل الفقهية (20270103000000)
+select pg_temp.as_user('00000000-0000-4000-8000-00000000000a');
+insert into public.fiqh_issues (id, created_at, updated_at, title, chapter, search_text, status)
+  values ('79000000-0000-4000-8000-000000000001', now(), now(), 'مسألة اختبار', 'taharah', 'مسالة اختبار', 'in_review');
+select pg_temp.expect_denied($$insert into public.fiqh_positions (id, created_at, updated_at, issue_id, school, position, quoted_text, search_text)
+  values ('79100000-0000-4000-8000-000000000009', now(), now(), '79000000-0000-4000-8000-000000000001', 'hanafi', 'قول اختبار', 'نص اختبار', 'قول')$$,
+  'fiqh: a position needs its source');
+select pg_temp.expect_denied($$insert into public.fiqh_positions (id, created_at, updated_at, issue_id, position, quoted_text, source_id, search_text)
+  values ('79100000-0000-4000-8000-000000000008', now(), now(), '79000000-0000-4000-8000-000000000001', 'قول اختبار', 'نص اختبار', '70000000-0000-4000-8000-000000000001', 'قول')$$,
+  'fiqh: a position names its school or scholar');
+select pg_temp.expect_denied($$insert into public.fiqh_positions (id, created_at, updated_at, issue_id, school, position, quoted_text, source_id, search_text)
+  values ('79100000-0000-4000-8000-000000000007', now(), now(), '79000000-0000-4000-8000-000000000001', 'Hanafi School', 'قول اختبار', 'نص اختبار', '70000000-0000-4000-8000-000000000001', 'قول')$$,
+  'fiqh: a school is a lowercase key');
+insert into public.fiqh_positions (id, created_at, updated_at, issue_id, school, position, quoted_text, internal_note, source_id, page, search_text, status)
+  values ('79100000-0000-4000-8000-000000000001', now(), now(), '79000000-0000-4000-8000-000000000001', 'hanafi', 'قول اختبار', 'نص اختبار', 'رواية اختبار', '70000000-0000-4000-8000-000000000001', '3', 'قول', 'in_review');
+-- قولان للمذهب نفسه: لا يُفترض اتفاق المذهب.
+insert into public.fiqh_positions (id, created_at, updated_at, issue_id, school, position, quoted_text, source_id, search_text)
+  values ('79100000-0000-4000-8000-000000000002', now(), now(), '79000000-0000-4000-8000-000000000001', 'hanafi', 'قول ثان', 'نص ثان', '70000000-0000-4000-8000-000000000001', 'قول');
+select pg_temp.expect_count($$select * from public.fiqh_positions where issue_id = '79000000-0000-4000-8000-000000000001' and school = 'hanafi'$$, 2,
+  'fiqh: one school can hold several positions');
+select pg_temp.expect_denied($$insert into public.fiqh_evidences (id, created_at, updated_at, issue_id, kind, evidence_text, source_id)
+  values ('79200000-0000-4000-8000-000000000009', now(), now(), '79000000-0000-4000-8000-000000000001', 'quran', 'دليل اختبار', '70000000-0000-4000-8000-000000000001')$$,
+  'fiqh: quran evidence names its ayah');
+select pg_temp.expect_denied($$insert into public.fiqh_evidences (id, created_at, updated_at, issue_id, kind, ayah_key, evidence_text, source_id)
+  values ('79200000-0000-4000-8000-000000000008', now(), now(), '79000000-0000-4000-8000-000000000001', 'quran', '1:8', 'دليل اختبار', '70000000-0000-4000-8000-000000000001')$$,
+  'fiqh: the ayah must exist');
+select pg_temp.expect_denied($$insert into public.fiqh_evidences (id, created_at, updated_at, issue_id, kind, evidence_text, source_id)
+  values ('79200000-0000-4000-8000-000000000007', now(), now(), '79000000-0000-4000-8000-000000000001', 'hadith', 'دليل اختبار', '70000000-0000-4000-8000-000000000001')$$,
+  'fiqh: hadith evidence names its hadith');
+select pg_temp.expect_denied($$insert into public.fiqh_evidences (id, created_at, updated_at, issue_id, kind, evidence_text)
+  values ('79200000-0000-4000-8000-000000000006', now(), now(), '79000000-0000-4000-8000-000000000001', 'ijma', 'دليل اختبار')$$,
+  'fiqh: evidence needs its source');
+insert into public.fiqh_evidences (id, created_at, updated_at, issue_id, position_id, kind, hadith_id, evidence_text, source_id, istidlal, status)
+  values ('79200000-0000-4000-8000-000000000001', now(), now(), '79000000-0000-4000-8000-000000000001', '79100000-0000-4000-8000-000000000001', 'hadith', '72000000-0000-4000-8000-000000000002', 'دليل اختبار', '70000000-0000-4000-8000-000000000001', 'وجه اختبار', 'in_review');
+select pg_temp.expect_denied($$insert into public.fiqh_editorial_notes (id, created_at, updated_at, issue_id, kind, body, status)
+  values ('79300000-0000-4000-8000-000000000009', now(), now(), '79000000-0000-4000-8000-000000000001', 'tarjih', 'ترجيح اختبار', 'approved')$$,
+  'fiqh: a tarjih cannot start approved');
+select pg_temp.expect_denied($$update public.fiqh_positions set status = 'approved' where id = '79100000-0000-4000-8000-000000000001'$$,
+  'fiqh: the author cannot approve');
+insert into public.favorites (id, created_at, updated_at, ref_type, ref_key)
+  values ('79400000-0000-4000-8000-000000000001', now(), now(), 'fiqh_issue', '79000000-0000-4000-8000-000000000001');
+select pg_temp.expect_count($$select * from public.favorites where ref_type = 'fiqh_issue'$$, 1,
+  'fiqh: issues can be saved to favorites');
+reset role;
+select pg_temp.as_user('00000000-0000-4000-8000-00000000000b');
+select pg_temp.expect_count('select * from public.fiqh_positions', 0, 'fiqh: positions in review are private');
+select pg_temp.expect_count('select * from public.fiqh_revisions', 0, 'fiqh: others see no revisions of private drafts');
+reset role;
+select pg_temp.as_user('00000000-0000-4000-8000-0000000000e2');
+update public.fiqh_positions set status = 'approved' where id = '79100000-0000-4000-8000-000000000001';
+select pg_temp.expect_count($$select * from public.fiqh_revisions
+  where entity = 'fiqh_positions' and row_id = '79100000-0000-4000-8000-000000000001' and action = 'approve' and source_id = '70000000-0000-4000-8000-000000000001'$$, 1,
+  'fiqh: the approval is logged with its source in fiqh_revisions');
+reset role;
+select pg_temp.as_user('00000000-0000-4000-8000-00000000000b');
+select pg_temp.expect_count($$select * from public.fiqh_positions where id = '79100000-0000-4000-8000-000000000001'$$, 1,
+  'fiqh: approved positions are readable by all users');
+reset role;
+select pg_temp.as_user('00000000-0000-4000-8000-00000000000a');
+select pg_temp.expect_denied($$update public.fiqh_positions set quoted_text = 'تغيير' where id = '79100000-0000-4000-8000-000000000001'$$,
+  'fiqh: approved positions are locked');
+reset role;
+select pg_temp.as_user('00000000-0000-4000-8000-0000000000e2');
+update public.fiqh_positions set status = 'in_review' where id = '79100000-0000-4000-8000-000000000001';
+reset role;
+select pg_temp.as_user('00000000-0000-4000-8000-00000000000b');
+select pg_temp.expect_count($$select * from public.scholarly_withdrawn('2000-01-01')
+  where entity = 'fiqh_positions' and id = '79100000-0000-4000-8000-000000000001'$$, 1, 'fiqh: a withdrawn position is reported to other devices');
+reset role;
+set role anon;
+select pg_temp.expect_denied($$select * from public.fiqh_issues$$, 'fiqh: anon cannot read issues');
+select pg_temp.expect_denied($$select * from public.fiqh_revisions$$, 'fiqh: anon cannot read revisions');
+reset role;
+select pg_temp.as_service();
+select pg_temp.expect_denied($$delete from public.fiqh_evidences$$, 'fiqh: no hard delete, even for service_role');
+reset role;
+
 \echo 'ALL RLS TESTS PASSED'

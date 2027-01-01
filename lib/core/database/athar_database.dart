@@ -1,5 +1,6 @@
 import 'package:drift/drift.dart';
 
+import '../../features/fiqh/data/fiqh_tables.dart';
 import '../../features/isnad/data/isnad_tables.dart';
 import '../../features/tasbeeh/data/tasbeeh_tables.dart';
 import 'user_data_tables.dart';
@@ -38,13 +39,17 @@ part 'athar_database.g.dart';
     CriticStatements,
     NarratorLinks,
     AyahHadithLinks,
+    FiqhIssues,
+    FiqhPositions,
+    FiqhEvidences,
+    FiqhEditorialNotes,
   ],
 )
 class AtharDatabase extends _$AtharDatabase {
   AtharDatabase(super.executor);
 
   @override
-  int get schemaVersion => 5;
+  int get schemaVersion => 6;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -112,6 +117,29 @@ class AtharDatabase extends _$AtharDatabase {
       if (from < 5) {
         await m.createTable(ayahHadithLinks);
         await m.createIndex(ayahHadithLinksAyah);
+      }
+      // v6: موسوعة المسائل الفقهية (إضافة)، ونوع «fiqh_issue» في المفضلة.
+      // SQLite لا يغيّر قيد CHECK، فيُعاد بناء favorites بنقل صفوفه كما هي؛
+      // الخطوة قابلة للتكرار بعد الرجوع إلى نسخة أقدم.
+      if (from < 6) {
+        for (final TableInfo<Table, Object?> table in [
+          fiqhIssues,
+          fiqhPositions,
+          fiqhEvidences,
+          fiqhEditorialNotes,
+        ]) {
+          await m.createTable(table);
+        }
+        for (final index in [
+          fiqhIssuesChapter,
+          fiqhPositionsIssue,
+          fiqhEvidencesIssue,
+          fiqhEditorialNotesIssue,
+        ]) {
+          await m.createIndex(index);
+        }
+        await m.alterTable(TableMigration(favorites));
+        await m.createIndex(favoritesOwnerRef);
       }
     },
     beforeOpen: (details) async {

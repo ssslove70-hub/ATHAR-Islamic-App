@@ -40,11 +40,11 @@ void main() {
     tearDown(() => db.close());
 
     // v2 (المرحلة 3) أضاف جداول بيانات المستخدم دون تغيير جداول v1.
-    test('schemaVersion is 5', () {
-      expect(db.schemaVersion, 5);
+    test('schemaVersion is 6', () {
+      expect(db.schemaVersion, 6);
     });
 
-    test('creates exactly the v1, v2 user-data, v3 isnad, v4 and v5 tables and indexes', () async {
+    test('creates exactly the v1, v2 user-data, v3 isnad, v4, v5 and v6 tables and indexes', () async {
       final rows = await db
           .customSelect(
             'SELECT type, name FROM sqlite_master '
@@ -57,6 +57,10 @@ void main() {
         'index:bookmarks_owner_ref',
         'index:critic_statements_target',
         'index:favorites_owner_ref',
+        'index:fiqh_editorial_notes_issue',
+        'index:fiqh_evidences_issue',
+        'index:fiqh_issues_chapter',
+        'index:fiqh_positions_issue',
         'index:hadiths_search',
         'index:isnad_positions_name',
         'index:isnad_positions_narrator',
@@ -75,6 +79,10 @@ void main() {
         'table:bookmarks',
         'table:critic_statements',
         'table:favorites',
+        'table:fiqh_editorial_notes',
+        'table:fiqh_evidences',
+        'table:fiqh_issues',
+        'table:fiqh_positions',
         'table:hadith_relations',
         'table:hadiths',
         'table:isnad_positions',

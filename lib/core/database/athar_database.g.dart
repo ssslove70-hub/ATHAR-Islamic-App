@@ -12628,6 +12628,3726 @@ class AyahHadithLinksCompanion extends UpdateCompanion<AyahHadithLink> {
   }
 }
 
+class $FiqhIssuesTable extends FiqhIssues
+    with TableInfo<$FiqhIssuesTable, FiqhIssue> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $FiqhIssuesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    additionalChecks: GeneratedColumn.checkTextLength(
+      minTextLength: 36,
+      maxTextLength: 36,
+    ),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _ownerIdMeta = const VerificationMeta(
+    'ownerId',
+  );
+  @override
+  late final GeneratedColumn<String> ownerId = GeneratedColumn<String>(
+    'owner_id',
+    aliasedName,
+    false,
+    additionalChecks: GeneratedColumn.checkTextLength(
+      minTextLength: 1,
+      maxTextLength: 128,
+    ),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> deletedAt = GeneratedColumn<DateTime>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _versionMeta = const VerificationMeta(
+    'version',
+  );
+  @override
+  late final GeneratedColumn<int> version = GeneratedColumn<int>(
+    'version',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(1),
+  );
+  static const VerificationMeta _titleMeta = const VerificationMeta('title');
+  @override
+  late final GeneratedColumn<String> title = GeneratedColumn<String>(
+    'title',
+    aliasedName,
+    false,
+    additionalChecks: GeneratedColumn.checkTextLength(
+      minTextLength: 1,
+      maxTextLength: 300,
+    ),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _descriptionMeta = const VerificationMeta(
+    'description',
+  );
+  @override
+  late final GeneratedColumn<String> description = GeneratedColumn<String>(
+    'description',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _chapterMeta = const VerificationMeta(
+    'chapter',
+  );
+  @override
+  late final GeneratedColumn<String> chapter = GeneratedColumn<String>(
+    'chapter',
+    aliasedName,
+    false,
+    additionalChecks: GeneratedColumn.checkTextLength(
+      minTextLength: 1,
+      maxTextLength: 60,
+    ),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _topicMeta = const VerificationMeta('topic');
+  @override
+  late final GeneratedColumn<String> topic = GeneratedColumn<String>(
+    'topic',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _classificationMeta = const VerificationMeta(
+    'classification',
+  );
+  @override
+  late final GeneratedColumn<String> classification = GeneratedColumn<String>(
+    'classification',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _keywordsMeta = const VerificationMeta(
+    'keywords',
+  );
+  @override
+  late final GeneratedColumn<String> keywords = GeneratedColumn<String>(
+    'keywords',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _searchTextMeta = const VerificationMeta(
+    'searchText',
+  );
+  @override
+  late final GeneratedColumn<String> searchText = GeneratedColumn<String>(
+    'search_text',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+    'status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('draft'),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    ownerId,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    version,
+    title,
+    description,
+    chapter,
+    topic,
+    classification,
+    keywords,
+    searchText,
+    status,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'fiqh_issues';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<FiqhIssue> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('owner_id')) {
+      context.handle(
+        _ownerIdMeta,
+        ownerId.isAcceptableOrUnknown(data['owner_id']!, _ownerIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_ownerIdMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    if (data.containsKey('version')) {
+      context.handle(
+        _versionMeta,
+        version.isAcceptableOrUnknown(data['version']!, _versionMeta),
+      );
+    }
+    if (data.containsKey('title')) {
+      context.handle(
+        _titleMeta,
+        title.isAcceptableOrUnknown(data['title']!, _titleMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_titleMeta);
+    }
+    if (data.containsKey('description')) {
+      context.handle(
+        _descriptionMeta,
+        description.isAcceptableOrUnknown(
+          data['description']!,
+          _descriptionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('chapter')) {
+      context.handle(
+        _chapterMeta,
+        chapter.isAcceptableOrUnknown(data['chapter']!, _chapterMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_chapterMeta);
+    }
+    if (data.containsKey('topic')) {
+      context.handle(
+        _topicMeta,
+        topic.isAcceptableOrUnknown(data['topic']!, _topicMeta),
+      );
+    }
+    if (data.containsKey('classification')) {
+      context.handle(
+        _classificationMeta,
+        classification.isAcceptableOrUnknown(
+          data['classification']!,
+          _classificationMeta,
+        ),
+      );
+    }
+    if (data.containsKey('keywords')) {
+      context.handle(
+        _keywordsMeta,
+        keywords.isAcceptableOrUnknown(data['keywords']!, _keywordsMeta),
+      );
+    }
+    if (data.containsKey('search_text')) {
+      context.handle(
+        _searchTextMeta,
+        searchText.isAcceptableOrUnknown(data['search_text']!, _searchTextMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_searchTextMeta);
+    }
+    if (data.containsKey('status')) {
+      context.handle(
+        _statusMeta,
+        status.isAcceptableOrUnknown(data['status']!, _statusMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  FiqhIssue map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return FiqhIssue(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      ownerId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}owner_id'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      version: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}version'],
+      )!,
+      title: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}title'],
+      )!,
+      description: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}description'],
+      ),
+      chapter: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}chapter'],
+      )!,
+      topic: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}topic'],
+      ),
+      classification: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}classification'],
+      ),
+      keywords: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}keywords'],
+      ),
+      searchText: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}search_text'],
+      )!,
+      status: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}status'],
+      )!,
+    );
+  }
+
+  @override
+  $FiqhIssuesTable createAlias(String alias) {
+    return $FiqhIssuesTable(attachedDatabase, alias);
+  }
+}
+
+class FiqhIssue extends DataClass implements Insertable<FiqhIssue> {
+  final String id;
+  final String ownerId;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  final DateTime? deletedAt;
+  final int version;
+  final String title;
+  final String? description;
+
+  /// الباب الفقهي بمفتاح ثابت (taharah، salah…)؛ التسمية في الترجمة.
+  final String chapter;
+  final String? topic;
+  final String? classification;
+
+  /// كلمات مفتاحية مفصولة بفواصل، كما أدخلها المحرر.
+  final String? keywords;
+
+  /// النص المطبّع للبحث (العنوان والوصف والكلمات)، لا يُعرض.
+  final String searchText;
+  final String status;
+  const FiqhIssue({
+    required this.id,
+    required this.ownerId,
+    required this.createdAt,
+    required this.updatedAt,
+    this.deletedAt,
+    required this.version,
+    required this.title,
+    this.description,
+    required this.chapter,
+    this.topic,
+    this.classification,
+    this.keywords,
+    required this.searchText,
+    required this.status,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['owner_id'] = Variable<String>(ownerId);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt);
+    }
+    map['version'] = Variable<int>(version);
+    map['title'] = Variable<String>(title);
+    if (!nullToAbsent || description != null) {
+      map['description'] = Variable<String>(description);
+    }
+    map['chapter'] = Variable<String>(chapter);
+    if (!nullToAbsent || topic != null) {
+      map['topic'] = Variable<String>(topic);
+    }
+    if (!nullToAbsent || classification != null) {
+      map['classification'] = Variable<String>(classification);
+    }
+    if (!nullToAbsent || keywords != null) {
+      map['keywords'] = Variable<String>(keywords);
+    }
+    map['search_text'] = Variable<String>(searchText);
+    map['status'] = Variable<String>(status);
+    return map;
+  }
+
+  FiqhIssuesCompanion toCompanion(bool nullToAbsent) {
+    return FiqhIssuesCompanion(
+      id: Value(id),
+      ownerId: Value(ownerId),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      version: Value(version),
+      title: Value(title),
+      description: description == null && nullToAbsent
+          ? const Value.absent()
+          : Value(description),
+      chapter: Value(chapter),
+      topic: topic == null && nullToAbsent
+          ? const Value.absent()
+          : Value(topic),
+      classification: classification == null && nullToAbsent
+          ? const Value.absent()
+          : Value(classification),
+      keywords: keywords == null && nullToAbsent
+          ? const Value.absent()
+          : Value(keywords),
+      searchText: Value(searchText),
+      status: Value(status),
+    );
+  }
+
+  factory FiqhIssue.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return FiqhIssue(
+      id: serializer.fromJson<String>(json['id']),
+      ownerId: serializer.fromJson<String>(json['ownerId']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
+      version: serializer.fromJson<int>(json['version']),
+      title: serializer.fromJson<String>(json['title']),
+      description: serializer.fromJson<String?>(json['description']),
+      chapter: serializer.fromJson<String>(json['chapter']),
+      topic: serializer.fromJson<String?>(json['topic']),
+      classification: serializer.fromJson<String?>(json['classification']),
+      keywords: serializer.fromJson<String?>(json['keywords']),
+      searchText: serializer.fromJson<String>(json['searchText']),
+      status: serializer.fromJson<String>(json['status']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'ownerId': serializer.toJson<String>(ownerId),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'deletedAt': serializer.toJson<DateTime?>(deletedAt),
+      'version': serializer.toJson<int>(version),
+      'title': serializer.toJson<String>(title),
+      'description': serializer.toJson<String?>(description),
+      'chapter': serializer.toJson<String>(chapter),
+      'topic': serializer.toJson<String?>(topic),
+      'classification': serializer.toJson<String?>(classification),
+      'keywords': serializer.toJson<String?>(keywords),
+      'searchText': serializer.toJson<String>(searchText),
+      'status': serializer.toJson<String>(status),
+    };
+  }
+
+  FiqhIssue copyWith({
+    String? id,
+    String? ownerId,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    Value<DateTime?> deletedAt = const Value.absent(),
+    int? version,
+    String? title,
+    Value<String?> description = const Value.absent(),
+    String? chapter,
+    Value<String?> topic = const Value.absent(),
+    Value<String?> classification = const Value.absent(),
+    Value<String?> keywords = const Value.absent(),
+    String? searchText,
+    String? status,
+  }) => FiqhIssue(
+    id: id ?? this.id,
+    ownerId: ownerId ?? this.ownerId,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    version: version ?? this.version,
+    title: title ?? this.title,
+    description: description.present ? description.value : this.description,
+    chapter: chapter ?? this.chapter,
+    topic: topic.present ? topic.value : this.topic,
+    classification: classification.present
+        ? classification.value
+        : this.classification,
+    keywords: keywords.present ? keywords.value : this.keywords,
+    searchText: searchText ?? this.searchText,
+    status: status ?? this.status,
+  );
+  FiqhIssue copyWithCompanion(FiqhIssuesCompanion data) {
+    return FiqhIssue(
+      id: data.id.present ? data.id.value : this.id,
+      ownerId: data.ownerId.present ? data.ownerId.value : this.ownerId,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      version: data.version.present ? data.version.value : this.version,
+      title: data.title.present ? data.title.value : this.title,
+      description: data.description.present
+          ? data.description.value
+          : this.description,
+      chapter: data.chapter.present ? data.chapter.value : this.chapter,
+      topic: data.topic.present ? data.topic.value : this.topic,
+      classification: data.classification.present
+          ? data.classification.value
+          : this.classification,
+      keywords: data.keywords.present ? data.keywords.value : this.keywords,
+      searchText: data.searchText.present
+          ? data.searchText.value
+          : this.searchText,
+      status: data.status.present ? data.status.value : this.status,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FiqhIssue(')
+          ..write('id: $id, ')
+          ..write('ownerId: $ownerId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('version: $version, ')
+          ..write('title: $title, ')
+          ..write('description: $description, ')
+          ..write('chapter: $chapter, ')
+          ..write('topic: $topic, ')
+          ..write('classification: $classification, ')
+          ..write('keywords: $keywords, ')
+          ..write('searchText: $searchText, ')
+          ..write('status: $status')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    ownerId,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    version,
+    title,
+    description,
+    chapter,
+    topic,
+    classification,
+    keywords,
+    searchText,
+    status,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is FiqhIssue &&
+          other.id == this.id &&
+          other.ownerId == this.ownerId &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.version == this.version &&
+          other.title == this.title &&
+          other.description == this.description &&
+          other.chapter == this.chapter &&
+          other.topic == this.topic &&
+          other.classification == this.classification &&
+          other.keywords == this.keywords &&
+          other.searchText == this.searchText &&
+          other.status == this.status);
+}
+
+class FiqhIssuesCompanion extends UpdateCompanion<FiqhIssue> {
+  final Value<String> id;
+  final Value<String> ownerId;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<DateTime?> deletedAt;
+  final Value<int> version;
+  final Value<String> title;
+  final Value<String?> description;
+  final Value<String> chapter;
+  final Value<String?> topic;
+  final Value<String?> classification;
+  final Value<String?> keywords;
+  final Value<String> searchText;
+  final Value<String> status;
+  final Value<int> rowid;
+  const FiqhIssuesCompanion({
+    this.id = const Value.absent(),
+    this.ownerId = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.version = const Value.absent(),
+    this.title = const Value.absent(),
+    this.description = const Value.absent(),
+    this.chapter = const Value.absent(),
+    this.topic = const Value.absent(),
+    this.classification = const Value.absent(),
+    this.keywords = const Value.absent(),
+    this.searchText = const Value.absent(),
+    this.status = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  FiqhIssuesCompanion.insert({
+    required String id,
+    required String ownerId,
+    required DateTime createdAt,
+    required DateTime updatedAt,
+    this.deletedAt = const Value.absent(),
+    this.version = const Value.absent(),
+    required String title,
+    this.description = const Value.absent(),
+    required String chapter,
+    this.topic = const Value.absent(),
+    this.classification = const Value.absent(),
+    this.keywords = const Value.absent(),
+    required String searchText,
+    this.status = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       ownerId = Value(ownerId),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt),
+       title = Value(title),
+       chapter = Value(chapter),
+       searchText = Value(searchText);
+  static Insertable<FiqhIssue> custom({
+    Expression<String>? id,
+    Expression<String>? ownerId,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<DateTime>? deletedAt,
+    Expression<int>? version,
+    Expression<String>? title,
+    Expression<String>? description,
+    Expression<String>? chapter,
+    Expression<String>? topic,
+    Expression<String>? classification,
+    Expression<String>? keywords,
+    Expression<String>? searchText,
+    Expression<String>? status,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (ownerId != null) 'owner_id': ownerId,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (version != null) 'version': version,
+      if (title != null) 'title': title,
+      if (description != null) 'description': description,
+      if (chapter != null) 'chapter': chapter,
+      if (topic != null) 'topic': topic,
+      if (classification != null) 'classification': classification,
+      if (keywords != null) 'keywords': keywords,
+      if (searchText != null) 'search_text': searchText,
+      if (status != null) 'status': status,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  FiqhIssuesCompanion copyWith({
+    Value<String>? id,
+    Value<String>? ownerId,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<DateTime?>? deletedAt,
+    Value<int>? version,
+    Value<String>? title,
+    Value<String?>? description,
+    Value<String>? chapter,
+    Value<String?>? topic,
+    Value<String?>? classification,
+    Value<String?>? keywords,
+    Value<String>? searchText,
+    Value<String>? status,
+    Value<int>? rowid,
+  }) {
+    return FiqhIssuesCompanion(
+      id: id ?? this.id,
+      ownerId: ownerId ?? this.ownerId,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      version: version ?? this.version,
+      title: title ?? this.title,
+      description: description ?? this.description,
+      chapter: chapter ?? this.chapter,
+      topic: topic ?? this.topic,
+      classification: classification ?? this.classification,
+      keywords: keywords ?? this.keywords,
+      searchText: searchText ?? this.searchText,
+      status: status ?? this.status,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (ownerId.present) {
+      map['owner_id'] = Variable<String>(ownerId.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt.value);
+    }
+    if (version.present) {
+      map['version'] = Variable<int>(version.value);
+    }
+    if (title.present) {
+      map['title'] = Variable<String>(title.value);
+    }
+    if (description.present) {
+      map['description'] = Variable<String>(description.value);
+    }
+    if (chapter.present) {
+      map['chapter'] = Variable<String>(chapter.value);
+    }
+    if (topic.present) {
+      map['topic'] = Variable<String>(topic.value);
+    }
+    if (classification.present) {
+      map['classification'] = Variable<String>(classification.value);
+    }
+    if (keywords.present) {
+      map['keywords'] = Variable<String>(keywords.value);
+    }
+    if (searchText.present) {
+      map['search_text'] = Variable<String>(searchText.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FiqhIssuesCompanion(')
+          ..write('id: $id, ')
+          ..write('ownerId: $ownerId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('version: $version, ')
+          ..write('title: $title, ')
+          ..write('description: $description, ')
+          ..write('chapter: $chapter, ')
+          ..write('topic: $topic, ')
+          ..write('classification: $classification, ')
+          ..write('keywords: $keywords, ')
+          ..write('searchText: $searchText, ')
+          ..write('status: $status, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $FiqhPositionsTable extends FiqhPositions
+    with TableInfo<$FiqhPositionsTable, FiqhPosition> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $FiqhPositionsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    additionalChecks: GeneratedColumn.checkTextLength(
+      minTextLength: 36,
+      maxTextLength: 36,
+    ),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _ownerIdMeta = const VerificationMeta(
+    'ownerId',
+  );
+  @override
+  late final GeneratedColumn<String> ownerId = GeneratedColumn<String>(
+    'owner_id',
+    aliasedName,
+    false,
+    additionalChecks: GeneratedColumn.checkTextLength(
+      minTextLength: 1,
+      maxTextLength: 128,
+    ),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> deletedAt = GeneratedColumn<DateTime>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _versionMeta = const VerificationMeta(
+    'version',
+  );
+  @override
+  late final GeneratedColumn<int> version = GeneratedColumn<int>(
+    'version',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(1),
+  );
+  static const VerificationMeta _issueIdMeta = const VerificationMeta(
+    'issueId',
+  );
+  @override
+  late final GeneratedColumn<String> issueId = GeneratedColumn<String>(
+    'issue_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _schoolMeta = const VerificationMeta('school');
+  @override
+  late final GeneratedColumn<String> school = GeneratedColumn<String>(
+    'school',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _scholarMeta = const VerificationMeta(
+    'scholar',
+  );
+  @override
+  late final GeneratedColumn<String> scholar = GeneratedColumn<String>(
+    'scholar',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _positionMeta = const VerificationMeta(
+    'position',
+  );
+  @override
+  late final GeneratedColumn<String> position = GeneratedColumn<String>(
+    'position',
+    aliasedName,
+    false,
+    additionalChecks: GeneratedColumn.checkTextLength(
+      minTextLength: 1,
+      maxTextLength: 2000,
+    ),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _quotedTextMeta = const VerificationMeta(
+    'quotedText',
+  );
+  @override
+  late final GeneratedColumn<String> quotedText = GeneratedColumn<String>(
+    'quoted_text',
+    aliasedName,
+    false,
+    additionalChecks: GeneratedColumn.checkTextLength(
+      minTextLength: 1,
+      maxTextLength: 20000,
+    ),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _internalNoteMeta = const VerificationMeta(
+    'internalNote',
+  );
+  @override
+  late final GeneratedColumn<String> internalNote = GeneratedColumn<String>(
+    'internal_note',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _sourceIdMeta = const VerificationMeta(
+    'sourceId',
+  );
+  @override
+  late final GeneratedColumn<String> sourceId = GeneratedColumn<String>(
+    'source_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _volumeMeta = const VerificationMeta('volume');
+  @override
+  late final GeneratedColumn<String> volume = GeneratedColumn<String>(
+    'volume',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _pageMeta = const VerificationMeta('page');
+  @override
+  late final GeneratedColumn<String> page = GeneratedColumn<String>(
+    'page',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _searchTextMeta = const VerificationMeta(
+    'searchText',
+  );
+  @override
+  late final GeneratedColumn<String> searchText = GeneratedColumn<String>(
+    'search_text',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+    'status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('draft'),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    ownerId,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    version,
+    issueId,
+    school,
+    scholar,
+    position,
+    quotedText,
+    internalNote,
+    sourceId,
+    volume,
+    page,
+    searchText,
+    status,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'fiqh_positions';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<FiqhPosition> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('owner_id')) {
+      context.handle(
+        _ownerIdMeta,
+        ownerId.isAcceptableOrUnknown(data['owner_id']!, _ownerIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_ownerIdMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    if (data.containsKey('version')) {
+      context.handle(
+        _versionMeta,
+        version.isAcceptableOrUnknown(data['version']!, _versionMeta),
+      );
+    }
+    if (data.containsKey('issue_id')) {
+      context.handle(
+        _issueIdMeta,
+        issueId.isAcceptableOrUnknown(data['issue_id']!, _issueIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_issueIdMeta);
+    }
+    if (data.containsKey('school')) {
+      context.handle(
+        _schoolMeta,
+        school.isAcceptableOrUnknown(data['school']!, _schoolMeta),
+      );
+    }
+    if (data.containsKey('scholar')) {
+      context.handle(
+        _scholarMeta,
+        scholar.isAcceptableOrUnknown(data['scholar']!, _scholarMeta),
+      );
+    }
+    if (data.containsKey('position')) {
+      context.handle(
+        _positionMeta,
+        position.isAcceptableOrUnknown(data['position']!, _positionMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_positionMeta);
+    }
+    if (data.containsKey('quoted_text')) {
+      context.handle(
+        _quotedTextMeta,
+        quotedText.isAcceptableOrUnknown(data['quoted_text']!, _quotedTextMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_quotedTextMeta);
+    }
+    if (data.containsKey('internal_note')) {
+      context.handle(
+        _internalNoteMeta,
+        internalNote.isAcceptableOrUnknown(
+          data['internal_note']!,
+          _internalNoteMeta,
+        ),
+      );
+    }
+    if (data.containsKey('source_id')) {
+      context.handle(
+        _sourceIdMeta,
+        sourceId.isAcceptableOrUnknown(data['source_id']!, _sourceIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_sourceIdMeta);
+    }
+    if (data.containsKey('volume')) {
+      context.handle(
+        _volumeMeta,
+        volume.isAcceptableOrUnknown(data['volume']!, _volumeMeta),
+      );
+    }
+    if (data.containsKey('page')) {
+      context.handle(
+        _pageMeta,
+        page.isAcceptableOrUnknown(data['page']!, _pageMeta),
+      );
+    }
+    if (data.containsKey('search_text')) {
+      context.handle(
+        _searchTextMeta,
+        searchText.isAcceptableOrUnknown(data['search_text']!, _searchTextMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_searchTextMeta);
+    }
+    if (data.containsKey('status')) {
+      context.handle(
+        _statusMeta,
+        status.isAcceptableOrUnknown(data['status']!, _statusMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  FiqhPosition map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return FiqhPosition(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      ownerId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}owner_id'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      version: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}version'],
+      )!,
+      issueId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}issue_id'],
+      )!,
+      school: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}school'],
+      ),
+      scholar: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}scholar'],
+      ),
+      position: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}position'],
+      )!,
+      quotedText: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}quoted_text'],
+      )!,
+      internalNote: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}internal_note'],
+      ),
+      sourceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}source_id'],
+      )!,
+      volume: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}volume'],
+      ),
+      page: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}page'],
+      ),
+      searchText: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}search_text'],
+      )!,
+      status: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}status'],
+      )!,
+    );
+  }
+
+  @override
+  $FiqhPositionsTable createAlias(String alias) {
+    return $FiqhPositionsTable(attachedDatabase, alias);
+  }
+}
+
+class FiqhPosition extends DataClass implements Insertable<FiqhPosition> {
+  final String id;
+  final String ownerId;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  final DateTime? deletedAt;
+  final int version;
+  final String issueId;
+  final String? school;
+  final String? scholar;
+  final String position;
+  final String quotedText;
+  final String? internalNote;
+  final String sourceId;
+  final String? volume;
+  final String? page;
+  final String searchText;
+  final String status;
+  const FiqhPosition({
+    required this.id,
+    required this.ownerId,
+    required this.createdAt,
+    required this.updatedAt,
+    this.deletedAt,
+    required this.version,
+    required this.issueId,
+    this.school,
+    this.scholar,
+    required this.position,
+    required this.quotedText,
+    this.internalNote,
+    required this.sourceId,
+    this.volume,
+    this.page,
+    required this.searchText,
+    required this.status,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['owner_id'] = Variable<String>(ownerId);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt);
+    }
+    map['version'] = Variable<int>(version);
+    map['issue_id'] = Variable<String>(issueId);
+    if (!nullToAbsent || school != null) {
+      map['school'] = Variable<String>(school);
+    }
+    if (!nullToAbsent || scholar != null) {
+      map['scholar'] = Variable<String>(scholar);
+    }
+    map['position'] = Variable<String>(position);
+    map['quoted_text'] = Variable<String>(quotedText);
+    if (!nullToAbsent || internalNote != null) {
+      map['internal_note'] = Variable<String>(internalNote);
+    }
+    map['source_id'] = Variable<String>(sourceId);
+    if (!nullToAbsent || volume != null) {
+      map['volume'] = Variable<String>(volume);
+    }
+    if (!nullToAbsent || page != null) {
+      map['page'] = Variable<String>(page);
+    }
+    map['search_text'] = Variable<String>(searchText);
+    map['status'] = Variable<String>(status);
+    return map;
+  }
+
+  FiqhPositionsCompanion toCompanion(bool nullToAbsent) {
+    return FiqhPositionsCompanion(
+      id: Value(id),
+      ownerId: Value(ownerId),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      version: Value(version),
+      issueId: Value(issueId),
+      school: school == null && nullToAbsent
+          ? const Value.absent()
+          : Value(school),
+      scholar: scholar == null && nullToAbsent
+          ? const Value.absent()
+          : Value(scholar),
+      position: Value(position),
+      quotedText: Value(quotedText),
+      internalNote: internalNote == null && nullToAbsent
+          ? const Value.absent()
+          : Value(internalNote),
+      sourceId: Value(sourceId),
+      volume: volume == null && nullToAbsent
+          ? const Value.absent()
+          : Value(volume),
+      page: page == null && nullToAbsent ? const Value.absent() : Value(page),
+      searchText: Value(searchText),
+      status: Value(status),
+    );
+  }
+
+  factory FiqhPosition.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return FiqhPosition(
+      id: serializer.fromJson<String>(json['id']),
+      ownerId: serializer.fromJson<String>(json['ownerId']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
+      version: serializer.fromJson<int>(json['version']),
+      issueId: serializer.fromJson<String>(json['issueId']),
+      school: serializer.fromJson<String?>(json['school']),
+      scholar: serializer.fromJson<String?>(json['scholar']),
+      position: serializer.fromJson<String>(json['position']),
+      quotedText: serializer.fromJson<String>(json['quotedText']),
+      internalNote: serializer.fromJson<String?>(json['internalNote']),
+      sourceId: serializer.fromJson<String>(json['sourceId']),
+      volume: serializer.fromJson<String?>(json['volume']),
+      page: serializer.fromJson<String?>(json['page']),
+      searchText: serializer.fromJson<String>(json['searchText']),
+      status: serializer.fromJson<String>(json['status']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'ownerId': serializer.toJson<String>(ownerId),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'deletedAt': serializer.toJson<DateTime?>(deletedAt),
+      'version': serializer.toJson<int>(version),
+      'issueId': serializer.toJson<String>(issueId),
+      'school': serializer.toJson<String?>(school),
+      'scholar': serializer.toJson<String?>(scholar),
+      'position': serializer.toJson<String>(position),
+      'quotedText': serializer.toJson<String>(quotedText),
+      'internalNote': serializer.toJson<String?>(internalNote),
+      'sourceId': serializer.toJson<String>(sourceId),
+      'volume': serializer.toJson<String?>(volume),
+      'page': serializer.toJson<String?>(page),
+      'searchText': serializer.toJson<String>(searchText),
+      'status': serializer.toJson<String>(status),
+    };
+  }
+
+  FiqhPosition copyWith({
+    String? id,
+    String? ownerId,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    Value<DateTime?> deletedAt = const Value.absent(),
+    int? version,
+    String? issueId,
+    Value<String?> school = const Value.absent(),
+    Value<String?> scholar = const Value.absent(),
+    String? position,
+    String? quotedText,
+    Value<String?> internalNote = const Value.absent(),
+    String? sourceId,
+    Value<String?> volume = const Value.absent(),
+    Value<String?> page = const Value.absent(),
+    String? searchText,
+    String? status,
+  }) => FiqhPosition(
+    id: id ?? this.id,
+    ownerId: ownerId ?? this.ownerId,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    version: version ?? this.version,
+    issueId: issueId ?? this.issueId,
+    school: school.present ? school.value : this.school,
+    scholar: scholar.present ? scholar.value : this.scholar,
+    position: position ?? this.position,
+    quotedText: quotedText ?? this.quotedText,
+    internalNote: internalNote.present ? internalNote.value : this.internalNote,
+    sourceId: sourceId ?? this.sourceId,
+    volume: volume.present ? volume.value : this.volume,
+    page: page.present ? page.value : this.page,
+    searchText: searchText ?? this.searchText,
+    status: status ?? this.status,
+  );
+  FiqhPosition copyWithCompanion(FiqhPositionsCompanion data) {
+    return FiqhPosition(
+      id: data.id.present ? data.id.value : this.id,
+      ownerId: data.ownerId.present ? data.ownerId.value : this.ownerId,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      version: data.version.present ? data.version.value : this.version,
+      issueId: data.issueId.present ? data.issueId.value : this.issueId,
+      school: data.school.present ? data.school.value : this.school,
+      scholar: data.scholar.present ? data.scholar.value : this.scholar,
+      position: data.position.present ? data.position.value : this.position,
+      quotedText: data.quotedText.present
+          ? data.quotedText.value
+          : this.quotedText,
+      internalNote: data.internalNote.present
+          ? data.internalNote.value
+          : this.internalNote,
+      sourceId: data.sourceId.present ? data.sourceId.value : this.sourceId,
+      volume: data.volume.present ? data.volume.value : this.volume,
+      page: data.page.present ? data.page.value : this.page,
+      searchText: data.searchText.present
+          ? data.searchText.value
+          : this.searchText,
+      status: data.status.present ? data.status.value : this.status,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FiqhPosition(')
+          ..write('id: $id, ')
+          ..write('ownerId: $ownerId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('version: $version, ')
+          ..write('issueId: $issueId, ')
+          ..write('school: $school, ')
+          ..write('scholar: $scholar, ')
+          ..write('position: $position, ')
+          ..write('quotedText: $quotedText, ')
+          ..write('internalNote: $internalNote, ')
+          ..write('sourceId: $sourceId, ')
+          ..write('volume: $volume, ')
+          ..write('page: $page, ')
+          ..write('searchText: $searchText, ')
+          ..write('status: $status')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    ownerId,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    version,
+    issueId,
+    school,
+    scholar,
+    position,
+    quotedText,
+    internalNote,
+    sourceId,
+    volume,
+    page,
+    searchText,
+    status,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is FiqhPosition &&
+          other.id == this.id &&
+          other.ownerId == this.ownerId &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.version == this.version &&
+          other.issueId == this.issueId &&
+          other.school == this.school &&
+          other.scholar == this.scholar &&
+          other.position == this.position &&
+          other.quotedText == this.quotedText &&
+          other.internalNote == this.internalNote &&
+          other.sourceId == this.sourceId &&
+          other.volume == this.volume &&
+          other.page == this.page &&
+          other.searchText == this.searchText &&
+          other.status == this.status);
+}
+
+class FiqhPositionsCompanion extends UpdateCompanion<FiqhPosition> {
+  final Value<String> id;
+  final Value<String> ownerId;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<DateTime?> deletedAt;
+  final Value<int> version;
+  final Value<String> issueId;
+  final Value<String?> school;
+  final Value<String?> scholar;
+  final Value<String> position;
+  final Value<String> quotedText;
+  final Value<String?> internalNote;
+  final Value<String> sourceId;
+  final Value<String?> volume;
+  final Value<String?> page;
+  final Value<String> searchText;
+  final Value<String> status;
+  final Value<int> rowid;
+  const FiqhPositionsCompanion({
+    this.id = const Value.absent(),
+    this.ownerId = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.version = const Value.absent(),
+    this.issueId = const Value.absent(),
+    this.school = const Value.absent(),
+    this.scholar = const Value.absent(),
+    this.position = const Value.absent(),
+    this.quotedText = const Value.absent(),
+    this.internalNote = const Value.absent(),
+    this.sourceId = const Value.absent(),
+    this.volume = const Value.absent(),
+    this.page = const Value.absent(),
+    this.searchText = const Value.absent(),
+    this.status = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  FiqhPositionsCompanion.insert({
+    required String id,
+    required String ownerId,
+    required DateTime createdAt,
+    required DateTime updatedAt,
+    this.deletedAt = const Value.absent(),
+    this.version = const Value.absent(),
+    required String issueId,
+    this.school = const Value.absent(),
+    this.scholar = const Value.absent(),
+    required String position,
+    required String quotedText,
+    this.internalNote = const Value.absent(),
+    required String sourceId,
+    this.volume = const Value.absent(),
+    this.page = const Value.absent(),
+    required String searchText,
+    this.status = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       ownerId = Value(ownerId),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt),
+       issueId = Value(issueId),
+       position = Value(position),
+       quotedText = Value(quotedText),
+       sourceId = Value(sourceId),
+       searchText = Value(searchText);
+  static Insertable<FiqhPosition> custom({
+    Expression<String>? id,
+    Expression<String>? ownerId,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<DateTime>? deletedAt,
+    Expression<int>? version,
+    Expression<String>? issueId,
+    Expression<String>? school,
+    Expression<String>? scholar,
+    Expression<String>? position,
+    Expression<String>? quotedText,
+    Expression<String>? internalNote,
+    Expression<String>? sourceId,
+    Expression<String>? volume,
+    Expression<String>? page,
+    Expression<String>? searchText,
+    Expression<String>? status,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (ownerId != null) 'owner_id': ownerId,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (version != null) 'version': version,
+      if (issueId != null) 'issue_id': issueId,
+      if (school != null) 'school': school,
+      if (scholar != null) 'scholar': scholar,
+      if (position != null) 'position': position,
+      if (quotedText != null) 'quoted_text': quotedText,
+      if (internalNote != null) 'internal_note': internalNote,
+      if (sourceId != null) 'source_id': sourceId,
+      if (volume != null) 'volume': volume,
+      if (page != null) 'page': page,
+      if (searchText != null) 'search_text': searchText,
+      if (status != null) 'status': status,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  FiqhPositionsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? ownerId,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<DateTime?>? deletedAt,
+    Value<int>? version,
+    Value<String>? issueId,
+    Value<String?>? school,
+    Value<String?>? scholar,
+    Value<String>? position,
+    Value<String>? quotedText,
+    Value<String?>? internalNote,
+    Value<String>? sourceId,
+    Value<String?>? volume,
+    Value<String?>? page,
+    Value<String>? searchText,
+    Value<String>? status,
+    Value<int>? rowid,
+  }) {
+    return FiqhPositionsCompanion(
+      id: id ?? this.id,
+      ownerId: ownerId ?? this.ownerId,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      version: version ?? this.version,
+      issueId: issueId ?? this.issueId,
+      school: school ?? this.school,
+      scholar: scholar ?? this.scholar,
+      position: position ?? this.position,
+      quotedText: quotedText ?? this.quotedText,
+      internalNote: internalNote ?? this.internalNote,
+      sourceId: sourceId ?? this.sourceId,
+      volume: volume ?? this.volume,
+      page: page ?? this.page,
+      searchText: searchText ?? this.searchText,
+      status: status ?? this.status,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (ownerId.present) {
+      map['owner_id'] = Variable<String>(ownerId.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt.value);
+    }
+    if (version.present) {
+      map['version'] = Variable<int>(version.value);
+    }
+    if (issueId.present) {
+      map['issue_id'] = Variable<String>(issueId.value);
+    }
+    if (school.present) {
+      map['school'] = Variable<String>(school.value);
+    }
+    if (scholar.present) {
+      map['scholar'] = Variable<String>(scholar.value);
+    }
+    if (position.present) {
+      map['position'] = Variable<String>(position.value);
+    }
+    if (quotedText.present) {
+      map['quoted_text'] = Variable<String>(quotedText.value);
+    }
+    if (internalNote.present) {
+      map['internal_note'] = Variable<String>(internalNote.value);
+    }
+    if (sourceId.present) {
+      map['source_id'] = Variable<String>(sourceId.value);
+    }
+    if (volume.present) {
+      map['volume'] = Variable<String>(volume.value);
+    }
+    if (page.present) {
+      map['page'] = Variable<String>(page.value);
+    }
+    if (searchText.present) {
+      map['search_text'] = Variable<String>(searchText.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FiqhPositionsCompanion(')
+          ..write('id: $id, ')
+          ..write('ownerId: $ownerId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('version: $version, ')
+          ..write('issueId: $issueId, ')
+          ..write('school: $school, ')
+          ..write('scholar: $scholar, ')
+          ..write('position: $position, ')
+          ..write('quotedText: $quotedText, ')
+          ..write('internalNote: $internalNote, ')
+          ..write('sourceId: $sourceId, ')
+          ..write('volume: $volume, ')
+          ..write('page: $page, ')
+          ..write('searchText: $searchText, ')
+          ..write('status: $status, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $FiqhEvidencesTable extends FiqhEvidences
+    with TableInfo<$FiqhEvidencesTable, FiqhEvidence> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $FiqhEvidencesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    additionalChecks: GeneratedColumn.checkTextLength(
+      minTextLength: 36,
+      maxTextLength: 36,
+    ),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _ownerIdMeta = const VerificationMeta(
+    'ownerId',
+  );
+  @override
+  late final GeneratedColumn<String> ownerId = GeneratedColumn<String>(
+    'owner_id',
+    aliasedName,
+    false,
+    additionalChecks: GeneratedColumn.checkTextLength(
+      minTextLength: 1,
+      maxTextLength: 128,
+    ),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> deletedAt = GeneratedColumn<DateTime>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _versionMeta = const VerificationMeta(
+    'version',
+  );
+  @override
+  late final GeneratedColumn<int> version = GeneratedColumn<int>(
+    'version',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(1),
+  );
+  static const VerificationMeta _issueIdMeta = const VerificationMeta(
+    'issueId',
+  );
+  @override
+  late final GeneratedColumn<String> issueId = GeneratedColumn<String>(
+    'issue_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _positionIdMeta = const VerificationMeta(
+    'positionId',
+  );
+  @override
+  late final GeneratedColumn<String> positionId = GeneratedColumn<String>(
+    'position_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _kindMeta = const VerificationMeta('kind');
+  @override
+  late final GeneratedColumn<String> kind = GeneratedColumn<String>(
+    'kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _ayahKeyMeta = const VerificationMeta(
+    'ayahKey',
+  );
+  @override
+  late final GeneratedColumn<String> ayahKey = GeneratedColumn<String>(
+    'ayah_key',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _hadithIdMeta = const VerificationMeta(
+    'hadithId',
+  );
+  @override
+  late final GeneratedColumn<String> hadithId = GeneratedColumn<String>(
+    'hadith_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _evidenceTextMeta = const VerificationMeta(
+    'evidenceText',
+  );
+  @override
+  late final GeneratedColumn<String> evidenceText = GeneratedColumn<String>(
+    'evidence_text',
+    aliasedName,
+    false,
+    additionalChecks: GeneratedColumn.checkTextLength(
+      minTextLength: 1,
+      maxTextLength: 20000,
+    ),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _sourceIdMeta = const VerificationMeta(
+    'sourceId',
+  );
+  @override
+  late final GeneratedColumn<String> sourceId = GeneratedColumn<String>(
+    'source_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _volumeMeta = const VerificationMeta('volume');
+  @override
+  late final GeneratedColumn<String> volume = GeneratedColumn<String>(
+    'volume',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _pageMeta = const VerificationMeta('page');
+  @override
+  late final GeneratedColumn<String> page = GeneratedColumn<String>(
+    'page',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _takhrijSourceIdMeta = const VerificationMeta(
+    'takhrijSourceId',
+  );
+  @override
+  late final GeneratedColumn<String> takhrijSourceId = GeneratedColumn<String>(
+    'takhrij_source_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _takhrijVolumeMeta = const VerificationMeta(
+    'takhrijVolume',
+  );
+  @override
+  late final GeneratedColumn<String> takhrijVolume = GeneratedColumn<String>(
+    'takhrij_volume',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _takhrijPageMeta = const VerificationMeta(
+    'takhrijPage',
+  );
+  @override
+  late final GeneratedColumn<String> takhrijPage = GeneratedColumn<String>(
+    'takhrij_page',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _istidlalMeta = const VerificationMeta(
+    'istidlal',
+  );
+  @override
+  late final GeneratedColumn<String> istidlal = GeneratedColumn<String>(
+    'istidlal',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _notesMeta = const VerificationMeta('notes');
+  @override
+  late final GeneratedColumn<String> notes = GeneratedColumn<String>(
+    'notes',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+    'status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('draft'),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    ownerId,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    version,
+    issueId,
+    positionId,
+    kind,
+    ayahKey,
+    hadithId,
+    evidenceText,
+    sourceId,
+    volume,
+    page,
+    takhrijSourceId,
+    takhrijVolume,
+    takhrijPage,
+    istidlal,
+    notes,
+    status,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'fiqh_evidences';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<FiqhEvidence> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('owner_id')) {
+      context.handle(
+        _ownerIdMeta,
+        ownerId.isAcceptableOrUnknown(data['owner_id']!, _ownerIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_ownerIdMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    if (data.containsKey('version')) {
+      context.handle(
+        _versionMeta,
+        version.isAcceptableOrUnknown(data['version']!, _versionMeta),
+      );
+    }
+    if (data.containsKey('issue_id')) {
+      context.handle(
+        _issueIdMeta,
+        issueId.isAcceptableOrUnknown(data['issue_id']!, _issueIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_issueIdMeta);
+    }
+    if (data.containsKey('position_id')) {
+      context.handle(
+        _positionIdMeta,
+        positionId.isAcceptableOrUnknown(data['position_id']!, _positionIdMeta),
+      );
+    }
+    if (data.containsKey('kind')) {
+      context.handle(
+        _kindMeta,
+        kind.isAcceptableOrUnknown(data['kind']!, _kindMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_kindMeta);
+    }
+    if (data.containsKey('ayah_key')) {
+      context.handle(
+        _ayahKeyMeta,
+        ayahKey.isAcceptableOrUnknown(data['ayah_key']!, _ayahKeyMeta),
+      );
+    }
+    if (data.containsKey('hadith_id')) {
+      context.handle(
+        _hadithIdMeta,
+        hadithId.isAcceptableOrUnknown(data['hadith_id']!, _hadithIdMeta),
+      );
+    }
+    if (data.containsKey('evidence_text')) {
+      context.handle(
+        _evidenceTextMeta,
+        evidenceText.isAcceptableOrUnknown(
+          data['evidence_text']!,
+          _evidenceTextMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_evidenceTextMeta);
+    }
+    if (data.containsKey('source_id')) {
+      context.handle(
+        _sourceIdMeta,
+        sourceId.isAcceptableOrUnknown(data['source_id']!, _sourceIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_sourceIdMeta);
+    }
+    if (data.containsKey('volume')) {
+      context.handle(
+        _volumeMeta,
+        volume.isAcceptableOrUnknown(data['volume']!, _volumeMeta),
+      );
+    }
+    if (data.containsKey('page')) {
+      context.handle(
+        _pageMeta,
+        page.isAcceptableOrUnknown(data['page']!, _pageMeta),
+      );
+    }
+    if (data.containsKey('takhrij_source_id')) {
+      context.handle(
+        _takhrijSourceIdMeta,
+        takhrijSourceId.isAcceptableOrUnknown(
+          data['takhrij_source_id']!,
+          _takhrijSourceIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('takhrij_volume')) {
+      context.handle(
+        _takhrijVolumeMeta,
+        takhrijVolume.isAcceptableOrUnknown(
+          data['takhrij_volume']!,
+          _takhrijVolumeMeta,
+        ),
+      );
+    }
+    if (data.containsKey('takhrij_page')) {
+      context.handle(
+        _takhrijPageMeta,
+        takhrijPage.isAcceptableOrUnknown(
+          data['takhrij_page']!,
+          _takhrijPageMeta,
+        ),
+      );
+    }
+    if (data.containsKey('istidlal')) {
+      context.handle(
+        _istidlalMeta,
+        istidlal.isAcceptableOrUnknown(data['istidlal']!, _istidlalMeta),
+      );
+    }
+    if (data.containsKey('notes')) {
+      context.handle(
+        _notesMeta,
+        notes.isAcceptableOrUnknown(data['notes']!, _notesMeta),
+      );
+    }
+    if (data.containsKey('status')) {
+      context.handle(
+        _statusMeta,
+        status.isAcceptableOrUnknown(data['status']!, _statusMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  FiqhEvidence map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return FiqhEvidence(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      ownerId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}owner_id'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      version: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}version'],
+      )!,
+      issueId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}issue_id'],
+      )!,
+      positionId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}position_id'],
+      ),
+      kind: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}kind'],
+      )!,
+      ayahKey: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}ayah_key'],
+      ),
+      hadithId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}hadith_id'],
+      ),
+      evidenceText: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}evidence_text'],
+      )!,
+      sourceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}source_id'],
+      )!,
+      volume: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}volume'],
+      ),
+      page: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}page'],
+      ),
+      takhrijSourceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}takhrij_source_id'],
+      ),
+      takhrijVolume: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}takhrij_volume'],
+      ),
+      takhrijPage: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}takhrij_page'],
+      ),
+      istidlal: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}istidlal'],
+      ),
+      notes: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}notes'],
+      ),
+      status: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}status'],
+      )!,
+    );
+  }
+
+  @override
+  $FiqhEvidencesTable createAlias(String alias) {
+    return $FiqhEvidencesTable(attachedDatabase, alias);
+  }
+}
+
+class FiqhEvidence extends DataClass implements Insertable<FiqhEvidence> {
+  final String id;
+  final String ownerId;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  final DateTime? deletedAt;
+  final int version;
+  final String issueId;
+  final String? positionId;
+  final String kind;
+  final String? ayahKey;
+  final String? hadithId;
+
+  /// الدليل كما نقله المصدر (نص الإجماع أو القياس أو الإحالة).
+  final String evidenceText;
+  final String sourceId;
+  final String? volume;
+  final String? page;
+  final String? takhrijSourceId;
+  final String? takhrijVolume;
+  final String? takhrijPage;
+
+  /// وجه الاستدلال كما نقله المصدر نفسه.
+  final String? istidlal;
+
+  /// ملاحظة علمية للمحرر، تظهر موسومة بأنها تحرير.
+  final String? notes;
+  final String status;
+  const FiqhEvidence({
+    required this.id,
+    required this.ownerId,
+    required this.createdAt,
+    required this.updatedAt,
+    this.deletedAt,
+    required this.version,
+    required this.issueId,
+    this.positionId,
+    required this.kind,
+    this.ayahKey,
+    this.hadithId,
+    required this.evidenceText,
+    required this.sourceId,
+    this.volume,
+    this.page,
+    this.takhrijSourceId,
+    this.takhrijVolume,
+    this.takhrijPage,
+    this.istidlal,
+    this.notes,
+    required this.status,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['owner_id'] = Variable<String>(ownerId);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt);
+    }
+    map['version'] = Variable<int>(version);
+    map['issue_id'] = Variable<String>(issueId);
+    if (!nullToAbsent || positionId != null) {
+      map['position_id'] = Variable<String>(positionId);
+    }
+    map['kind'] = Variable<String>(kind);
+    if (!nullToAbsent || ayahKey != null) {
+      map['ayah_key'] = Variable<String>(ayahKey);
+    }
+    if (!nullToAbsent || hadithId != null) {
+      map['hadith_id'] = Variable<String>(hadithId);
+    }
+    map['evidence_text'] = Variable<String>(evidenceText);
+    map['source_id'] = Variable<String>(sourceId);
+    if (!nullToAbsent || volume != null) {
+      map['volume'] = Variable<String>(volume);
+    }
+    if (!nullToAbsent || page != null) {
+      map['page'] = Variable<String>(page);
+    }
+    if (!nullToAbsent || takhrijSourceId != null) {
+      map['takhrij_source_id'] = Variable<String>(takhrijSourceId);
+    }
+    if (!nullToAbsent || takhrijVolume != null) {
+      map['takhrij_volume'] = Variable<String>(takhrijVolume);
+    }
+    if (!nullToAbsent || takhrijPage != null) {
+      map['takhrij_page'] = Variable<String>(takhrijPage);
+    }
+    if (!nullToAbsent || istidlal != null) {
+      map['istidlal'] = Variable<String>(istidlal);
+    }
+    if (!nullToAbsent || notes != null) {
+      map['notes'] = Variable<String>(notes);
+    }
+    map['status'] = Variable<String>(status);
+    return map;
+  }
+
+  FiqhEvidencesCompanion toCompanion(bool nullToAbsent) {
+    return FiqhEvidencesCompanion(
+      id: Value(id),
+      ownerId: Value(ownerId),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      version: Value(version),
+      issueId: Value(issueId),
+      positionId: positionId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(positionId),
+      kind: Value(kind),
+      ayahKey: ayahKey == null && nullToAbsent
+          ? const Value.absent()
+          : Value(ayahKey),
+      hadithId: hadithId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(hadithId),
+      evidenceText: Value(evidenceText),
+      sourceId: Value(sourceId),
+      volume: volume == null && nullToAbsent
+          ? const Value.absent()
+          : Value(volume),
+      page: page == null && nullToAbsent ? const Value.absent() : Value(page),
+      takhrijSourceId: takhrijSourceId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(takhrijSourceId),
+      takhrijVolume: takhrijVolume == null && nullToAbsent
+          ? const Value.absent()
+          : Value(takhrijVolume),
+      takhrijPage: takhrijPage == null && nullToAbsent
+          ? const Value.absent()
+          : Value(takhrijPage),
+      istidlal: istidlal == null && nullToAbsent
+          ? const Value.absent()
+          : Value(istidlal),
+      notes: notes == null && nullToAbsent
+          ? const Value.absent()
+          : Value(notes),
+      status: Value(status),
+    );
+  }
+
+  factory FiqhEvidence.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return FiqhEvidence(
+      id: serializer.fromJson<String>(json['id']),
+      ownerId: serializer.fromJson<String>(json['ownerId']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
+      version: serializer.fromJson<int>(json['version']),
+      issueId: serializer.fromJson<String>(json['issueId']),
+      positionId: serializer.fromJson<String?>(json['positionId']),
+      kind: serializer.fromJson<String>(json['kind']),
+      ayahKey: serializer.fromJson<String?>(json['ayahKey']),
+      hadithId: serializer.fromJson<String?>(json['hadithId']),
+      evidenceText: serializer.fromJson<String>(json['evidenceText']),
+      sourceId: serializer.fromJson<String>(json['sourceId']),
+      volume: serializer.fromJson<String?>(json['volume']),
+      page: serializer.fromJson<String?>(json['page']),
+      takhrijSourceId: serializer.fromJson<String?>(json['takhrijSourceId']),
+      takhrijVolume: serializer.fromJson<String?>(json['takhrijVolume']),
+      takhrijPage: serializer.fromJson<String?>(json['takhrijPage']),
+      istidlal: serializer.fromJson<String?>(json['istidlal']),
+      notes: serializer.fromJson<String?>(json['notes']),
+      status: serializer.fromJson<String>(json['status']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'ownerId': serializer.toJson<String>(ownerId),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'deletedAt': serializer.toJson<DateTime?>(deletedAt),
+      'version': serializer.toJson<int>(version),
+      'issueId': serializer.toJson<String>(issueId),
+      'positionId': serializer.toJson<String?>(positionId),
+      'kind': serializer.toJson<String>(kind),
+      'ayahKey': serializer.toJson<String?>(ayahKey),
+      'hadithId': serializer.toJson<String?>(hadithId),
+      'evidenceText': serializer.toJson<String>(evidenceText),
+      'sourceId': serializer.toJson<String>(sourceId),
+      'volume': serializer.toJson<String?>(volume),
+      'page': serializer.toJson<String?>(page),
+      'takhrijSourceId': serializer.toJson<String?>(takhrijSourceId),
+      'takhrijVolume': serializer.toJson<String?>(takhrijVolume),
+      'takhrijPage': serializer.toJson<String?>(takhrijPage),
+      'istidlal': serializer.toJson<String?>(istidlal),
+      'notes': serializer.toJson<String?>(notes),
+      'status': serializer.toJson<String>(status),
+    };
+  }
+
+  FiqhEvidence copyWith({
+    String? id,
+    String? ownerId,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    Value<DateTime?> deletedAt = const Value.absent(),
+    int? version,
+    String? issueId,
+    Value<String?> positionId = const Value.absent(),
+    String? kind,
+    Value<String?> ayahKey = const Value.absent(),
+    Value<String?> hadithId = const Value.absent(),
+    String? evidenceText,
+    String? sourceId,
+    Value<String?> volume = const Value.absent(),
+    Value<String?> page = const Value.absent(),
+    Value<String?> takhrijSourceId = const Value.absent(),
+    Value<String?> takhrijVolume = const Value.absent(),
+    Value<String?> takhrijPage = const Value.absent(),
+    Value<String?> istidlal = const Value.absent(),
+    Value<String?> notes = const Value.absent(),
+    String? status,
+  }) => FiqhEvidence(
+    id: id ?? this.id,
+    ownerId: ownerId ?? this.ownerId,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    version: version ?? this.version,
+    issueId: issueId ?? this.issueId,
+    positionId: positionId.present ? positionId.value : this.positionId,
+    kind: kind ?? this.kind,
+    ayahKey: ayahKey.present ? ayahKey.value : this.ayahKey,
+    hadithId: hadithId.present ? hadithId.value : this.hadithId,
+    evidenceText: evidenceText ?? this.evidenceText,
+    sourceId: sourceId ?? this.sourceId,
+    volume: volume.present ? volume.value : this.volume,
+    page: page.present ? page.value : this.page,
+    takhrijSourceId: takhrijSourceId.present
+        ? takhrijSourceId.value
+        : this.takhrijSourceId,
+    takhrijVolume: takhrijVolume.present
+        ? takhrijVolume.value
+        : this.takhrijVolume,
+    takhrijPage: takhrijPage.present ? takhrijPage.value : this.takhrijPage,
+    istidlal: istidlal.present ? istidlal.value : this.istidlal,
+    notes: notes.present ? notes.value : this.notes,
+    status: status ?? this.status,
+  );
+  FiqhEvidence copyWithCompanion(FiqhEvidencesCompanion data) {
+    return FiqhEvidence(
+      id: data.id.present ? data.id.value : this.id,
+      ownerId: data.ownerId.present ? data.ownerId.value : this.ownerId,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      version: data.version.present ? data.version.value : this.version,
+      issueId: data.issueId.present ? data.issueId.value : this.issueId,
+      positionId: data.positionId.present
+          ? data.positionId.value
+          : this.positionId,
+      kind: data.kind.present ? data.kind.value : this.kind,
+      ayahKey: data.ayahKey.present ? data.ayahKey.value : this.ayahKey,
+      hadithId: data.hadithId.present ? data.hadithId.value : this.hadithId,
+      evidenceText: data.evidenceText.present
+          ? data.evidenceText.value
+          : this.evidenceText,
+      sourceId: data.sourceId.present ? data.sourceId.value : this.sourceId,
+      volume: data.volume.present ? data.volume.value : this.volume,
+      page: data.page.present ? data.page.value : this.page,
+      takhrijSourceId: data.takhrijSourceId.present
+          ? data.takhrijSourceId.value
+          : this.takhrijSourceId,
+      takhrijVolume: data.takhrijVolume.present
+          ? data.takhrijVolume.value
+          : this.takhrijVolume,
+      takhrijPage: data.takhrijPage.present
+          ? data.takhrijPage.value
+          : this.takhrijPage,
+      istidlal: data.istidlal.present ? data.istidlal.value : this.istidlal,
+      notes: data.notes.present ? data.notes.value : this.notes,
+      status: data.status.present ? data.status.value : this.status,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FiqhEvidence(')
+          ..write('id: $id, ')
+          ..write('ownerId: $ownerId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('version: $version, ')
+          ..write('issueId: $issueId, ')
+          ..write('positionId: $positionId, ')
+          ..write('kind: $kind, ')
+          ..write('ayahKey: $ayahKey, ')
+          ..write('hadithId: $hadithId, ')
+          ..write('evidenceText: $evidenceText, ')
+          ..write('sourceId: $sourceId, ')
+          ..write('volume: $volume, ')
+          ..write('page: $page, ')
+          ..write('takhrijSourceId: $takhrijSourceId, ')
+          ..write('takhrijVolume: $takhrijVolume, ')
+          ..write('takhrijPage: $takhrijPage, ')
+          ..write('istidlal: $istidlal, ')
+          ..write('notes: $notes, ')
+          ..write('status: $status')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hashAll([
+    id,
+    ownerId,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    version,
+    issueId,
+    positionId,
+    kind,
+    ayahKey,
+    hadithId,
+    evidenceText,
+    sourceId,
+    volume,
+    page,
+    takhrijSourceId,
+    takhrijVolume,
+    takhrijPage,
+    istidlal,
+    notes,
+    status,
+  ]);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is FiqhEvidence &&
+          other.id == this.id &&
+          other.ownerId == this.ownerId &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.version == this.version &&
+          other.issueId == this.issueId &&
+          other.positionId == this.positionId &&
+          other.kind == this.kind &&
+          other.ayahKey == this.ayahKey &&
+          other.hadithId == this.hadithId &&
+          other.evidenceText == this.evidenceText &&
+          other.sourceId == this.sourceId &&
+          other.volume == this.volume &&
+          other.page == this.page &&
+          other.takhrijSourceId == this.takhrijSourceId &&
+          other.takhrijVolume == this.takhrijVolume &&
+          other.takhrijPage == this.takhrijPage &&
+          other.istidlal == this.istidlal &&
+          other.notes == this.notes &&
+          other.status == this.status);
+}
+
+class FiqhEvidencesCompanion extends UpdateCompanion<FiqhEvidence> {
+  final Value<String> id;
+  final Value<String> ownerId;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<DateTime?> deletedAt;
+  final Value<int> version;
+  final Value<String> issueId;
+  final Value<String?> positionId;
+  final Value<String> kind;
+  final Value<String?> ayahKey;
+  final Value<String?> hadithId;
+  final Value<String> evidenceText;
+  final Value<String> sourceId;
+  final Value<String?> volume;
+  final Value<String?> page;
+  final Value<String?> takhrijSourceId;
+  final Value<String?> takhrijVolume;
+  final Value<String?> takhrijPage;
+  final Value<String?> istidlal;
+  final Value<String?> notes;
+  final Value<String> status;
+  final Value<int> rowid;
+  const FiqhEvidencesCompanion({
+    this.id = const Value.absent(),
+    this.ownerId = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.version = const Value.absent(),
+    this.issueId = const Value.absent(),
+    this.positionId = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.ayahKey = const Value.absent(),
+    this.hadithId = const Value.absent(),
+    this.evidenceText = const Value.absent(),
+    this.sourceId = const Value.absent(),
+    this.volume = const Value.absent(),
+    this.page = const Value.absent(),
+    this.takhrijSourceId = const Value.absent(),
+    this.takhrijVolume = const Value.absent(),
+    this.takhrijPage = const Value.absent(),
+    this.istidlal = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.status = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  FiqhEvidencesCompanion.insert({
+    required String id,
+    required String ownerId,
+    required DateTime createdAt,
+    required DateTime updatedAt,
+    this.deletedAt = const Value.absent(),
+    this.version = const Value.absent(),
+    required String issueId,
+    this.positionId = const Value.absent(),
+    required String kind,
+    this.ayahKey = const Value.absent(),
+    this.hadithId = const Value.absent(),
+    required String evidenceText,
+    required String sourceId,
+    this.volume = const Value.absent(),
+    this.page = const Value.absent(),
+    this.takhrijSourceId = const Value.absent(),
+    this.takhrijVolume = const Value.absent(),
+    this.takhrijPage = const Value.absent(),
+    this.istidlal = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.status = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       ownerId = Value(ownerId),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt),
+       issueId = Value(issueId),
+       kind = Value(kind),
+       evidenceText = Value(evidenceText),
+       sourceId = Value(sourceId);
+  static Insertable<FiqhEvidence> custom({
+    Expression<String>? id,
+    Expression<String>? ownerId,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<DateTime>? deletedAt,
+    Expression<int>? version,
+    Expression<String>? issueId,
+    Expression<String>? positionId,
+    Expression<String>? kind,
+    Expression<String>? ayahKey,
+    Expression<String>? hadithId,
+    Expression<String>? evidenceText,
+    Expression<String>? sourceId,
+    Expression<String>? volume,
+    Expression<String>? page,
+    Expression<String>? takhrijSourceId,
+    Expression<String>? takhrijVolume,
+    Expression<String>? takhrijPage,
+    Expression<String>? istidlal,
+    Expression<String>? notes,
+    Expression<String>? status,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (ownerId != null) 'owner_id': ownerId,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (version != null) 'version': version,
+      if (issueId != null) 'issue_id': issueId,
+      if (positionId != null) 'position_id': positionId,
+      if (kind != null) 'kind': kind,
+      if (ayahKey != null) 'ayah_key': ayahKey,
+      if (hadithId != null) 'hadith_id': hadithId,
+      if (evidenceText != null) 'evidence_text': evidenceText,
+      if (sourceId != null) 'source_id': sourceId,
+      if (volume != null) 'volume': volume,
+      if (page != null) 'page': page,
+      if (takhrijSourceId != null) 'takhrij_source_id': takhrijSourceId,
+      if (takhrijVolume != null) 'takhrij_volume': takhrijVolume,
+      if (takhrijPage != null) 'takhrij_page': takhrijPage,
+      if (istidlal != null) 'istidlal': istidlal,
+      if (notes != null) 'notes': notes,
+      if (status != null) 'status': status,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  FiqhEvidencesCompanion copyWith({
+    Value<String>? id,
+    Value<String>? ownerId,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<DateTime?>? deletedAt,
+    Value<int>? version,
+    Value<String>? issueId,
+    Value<String?>? positionId,
+    Value<String>? kind,
+    Value<String?>? ayahKey,
+    Value<String?>? hadithId,
+    Value<String>? evidenceText,
+    Value<String>? sourceId,
+    Value<String?>? volume,
+    Value<String?>? page,
+    Value<String?>? takhrijSourceId,
+    Value<String?>? takhrijVolume,
+    Value<String?>? takhrijPage,
+    Value<String?>? istidlal,
+    Value<String?>? notes,
+    Value<String>? status,
+    Value<int>? rowid,
+  }) {
+    return FiqhEvidencesCompanion(
+      id: id ?? this.id,
+      ownerId: ownerId ?? this.ownerId,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      version: version ?? this.version,
+      issueId: issueId ?? this.issueId,
+      positionId: positionId ?? this.positionId,
+      kind: kind ?? this.kind,
+      ayahKey: ayahKey ?? this.ayahKey,
+      hadithId: hadithId ?? this.hadithId,
+      evidenceText: evidenceText ?? this.evidenceText,
+      sourceId: sourceId ?? this.sourceId,
+      volume: volume ?? this.volume,
+      page: page ?? this.page,
+      takhrijSourceId: takhrijSourceId ?? this.takhrijSourceId,
+      takhrijVolume: takhrijVolume ?? this.takhrijVolume,
+      takhrijPage: takhrijPage ?? this.takhrijPage,
+      istidlal: istidlal ?? this.istidlal,
+      notes: notes ?? this.notes,
+      status: status ?? this.status,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (ownerId.present) {
+      map['owner_id'] = Variable<String>(ownerId.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt.value);
+    }
+    if (version.present) {
+      map['version'] = Variable<int>(version.value);
+    }
+    if (issueId.present) {
+      map['issue_id'] = Variable<String>(issueId.value);
+    }
+    if (positionId.present) {
+      map['position_id'] = Variable<String>(positionId.value);
+    }
+    if (kind.present) {
+      map['kind'] = Variable<String>(kind.value);
+    }
+    if (ayahKey.present) {
+      map['ayah_key'] = Variable<String>(ayahKey.value);
+    }
+    if (hadithId.present) {
+      map['hadith_id'] = Variable<String>(hadithId.value);
+    }
+    if (evidenceText.present) {
+      map['evidence_text'] = Variable<String>(evidenceText.value);
+    }
+    if (sourceId.present) {
+      map['source_id'] = Variable<String>(sourceId.value);
+    }
+    if (volume.present) {
+      map['volume'] = Variable<String>(volume.value);
+    }
+    if (page.present) {
+      map['page'] = Variable<String>(page.value);
+    }
+    if (takhrijSourceId.present) {
+      map['takhrij_source_id'] = Variable<String>(takhrijSourceId.value);
+    }
+    if (takhrijVolume.present) {
+      map['takhrij_volume'] = Variable<String>(takhrijVolume.value);
+    }
+    if (takhrijPage.present) {
+      map['takhrij_page'] = Variable<String>(takhrijPage.value);
+    }
+    if (istidlal.present) {
+      map['istidlal'] = Variable<String>(istidlal.value);
+    }
+    if (notes.present) {
+      map['notes'] = Variable<String>(notes.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FiqhEvidencesCompanion(')
+          ..write('id: $id, ')
+          ..write('ownerId: $ownerId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('version: $version, ')
+          ..write('issueId: $issueId, ')
+          ..write('positionId: $positionId, ')
+          ..write('kind: $kind, ')
+          ..write('ayahKey: $ayahKey, ')
+          ..write('hadithId: $hadithId, ')
+          ..write('evidenceText: $evidenceText, ')
+          ..write('sourceId: $sourceId, ')
+          ..write('volume: $volume, ')
+          ..write('page: $page, ')
+          ..write('takhrijSourceId: $takhrijSourceId, ')
+          ..write('takhrijVolume: $takhrijVolume, ')
+          ..write('takhrijPage: $takhrijPage, ')
+          ..write('istidlal: $istidlal, ')
+          ..write('notes: $notes, ')
+          ..write('status: $status, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $FiqhEditorialNotesTable extends FiqhEditorialNotes
+    with TableInfo<$FiqhEditorialNotesTable, FiqhEditorialNote> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $FiqhEditorialNotesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    additionalChecks: GeneratedColumn.checkTextLength(
+      minTextLength: 36,
+      maxTextLength: 36,
+    ),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _ownerIdMeta = const VerificationMeta(
+    'ownerId',
+  );
+  @override
+  late final GeneratedColumn<String> ownerId = GeneratedColumn<String>(
+    'owner_id',
+    aliasedName,
+    false,
+    additionalChecks: GeneratedColumn.checkTextLength(
+      minTextLength: 1,
+      maxTextLength: 128,
+    ),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> deletedAt = GeneratedColumn<DateTime>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _versionMeta = const VerificationMeta(
+    'version',
+  );
+  @override
+  late final GeneratedColumn<int> version = GeneratedColumn<int>(
+    'version',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(1),
+  );
+  static const VerificationMeta _issueIdMeta = const VerificationMeta(
+    'issueId',
+  );
+  @override
+  late final GeneratedColumn<String> issueId = GeneratedColumn<String>(
+    'issue_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _kindMeta = const VerificationMeta('kind');
+  @override
+  late final GeneratedColumn<String> kind = GeneratedColumn<String>(
+    'kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _bodyMeta = const VerificationMeta('body');
+  @override
+  late final GeneratedColumn<String> body = GeneratedColumn<String>(
+    'body',
+    aliasedName,
+    false,
+    additionalChecks: GeneratedColumn.checkTextLength(
+      minTextLength: 1,
+      maxTextLength: 20000,
+    ),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _sourceIdMeta = const VerificationMeta(
+    'sourceId',
+  );
+  @override
+  late final GeneratedColumn<String> sourceId = GeneratedColumn<String>(
+    'source_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _volumeMeta = const VerificationMeta('volume');
+  @override
+  late final GeneratedColumn<String> volume = GeneratedColumn<String>(
+    'volume',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _pageMeta = const VerificationMeta('page');
+  @override
+  late final GeneratedColumn<String> page = GeneratedColumn<String>(
+    'page',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+    'status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('draft'),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    ownerId,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    version,
+    issueId,
+    kind,
+    body,
+    sourceId,
+    volume,
+    page,
+    status,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'fiqh_editorial_notes';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<FiqhEditorialNote> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('owner_id')) {
+      context.handle(
+        _ownerIdMeta,
+        ownerId.isAcceptableOrUnknown(data['owner_id']!, _ownerIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_ownerIdMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    if (data.containsKey('version')) {
+      context.handle(
+        _versionMeta,
+        version.isAcceptableOrUnknown(data['version']!, _versionMeta),
+      );
+    }
+    if (data.containsKey('issue_id')) {
+      context.handle(
+        _issueIdMeta,
+        issueId.isAcceptableOrUnknown(data['issue_id']!, _issueIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_issueIdMeta);
+    }
+    if (data.containsKey('kind')) {
+      context.handle(
+        _kindMeta,
+        kind.isAcceptableOrUnknown(data['kind']!, _kindMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_kindMeta);
+    }
+    if (data.containsKey('body')) {
+      context.handle(
+        _bodyMeta,
+        body.isAcceptableOrUnknown(data['body']!, _bodyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_bodyMeta);
+    }
+    if (data.containsKey('source_id')) {
+      context.handle(
+        _sourceIdMeta,
+        sourceId.isAcceptableOrUnknown(data['source_id']!, _sourceIdMeta),
+      );
+    }
+    if (data.containsKey('volume')) {
+      context.handle(
+        _volumeMeta,
+        volume.isAcceptableOrUnknown(data['volume']!, _volumeMeta),
+      );
+    }
+    if (data.containsKey('page')) {
+      context.handle(
+        _pageMeta,
+        page.isAcceptableOrUnknown(data['page']!, _pageMeta),
+      );
+    }
+    if (data.containsKey('status')) {
+      context.handle(
+        _statusMeta,
+        status.isAcceptableOrUnknown(data['status']!, _statusMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  FiqhEditorialNote map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return FiqhEditorialNote(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      ownerId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}owner_id'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      version: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}version'],
+      )!,
+      issueId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}issue_id'],
+      )!,
+      kind: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}kind'],
+      )!,
+      body: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}body'],
+      )!,
+      sourceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}source_id'],
+      ),
+      volume: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}volume'],
+      ),
+      page: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}page'],
+      ),
+      status: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}status'],
+      )!,
+    );
+  }
+
+  @override
+  $FiqhEditorialNotesTable createAlias(String alias) {
+    return $FiqhEditorialNotesTable(attachedDatabase, alias);
+  }
+}
+
+class FiqhEditorialNote extends DataClass
+    implements Insertable<FiqhEditorialNote> {
+  final String id;
+  final String ownerId;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  final DateTime? deletedAt;
+  final int version;
+  final String issueId;
+  final String kind;
+  final String body;
+  final String? sourceId;
+  final String? volume;
+  final String? page;
+  final String status;
+  const FiqhEditorialNote({
+    required this.id,
+    required this.ownerId,
+    required this.createdAt,
+    required this.updatedAt,
+    this.deletedAt,
+    required this.version,
+    required this.issueId,
+    required this.kind,
+    required this.body,
+    this.sourceId,
+    this.volume,
+    this.page,
+    required this.status,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['owner_id'] = Variable<String>(ownerId);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt);
+    }
+    map['version'] = Variable<int>(version);
+    map['issue_id'] = Variable<String>(issueId);
+    map['kind'] = Variable<String>(kind);
+    map['body'] = Variable<String>(body);
+    if (!nullToAbsent || sourceId != null) {
+      map['source_id'] = Variable<String>(sourceId);
+    }
+    if (!nullToAbsent || volume != null) {
+      map['volume'] = Variable<String>(volume);
+    }
+    if (!nullToAbsent || page != null) {
+      map['page'] = Variable<String>(page);
+    }
+    map['status'] = Variable<String>(status);
+    return map;
+  }
+
+  FiqhEditorialNotesCompanion toCompanion(bool nullToAbsent) {
+    return FiqhEditorialNotesCompanion(
+      id: Value(id),
+      ownerId: Value(ownerId),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      version: Value(version),
+      issueId: Value(issueId),
+      kind: Value(kind),
+      body: Value(body),
+      sourceId: sourceId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(sourceId),
+      volume: volume == null && nullToAbsent
+          ? const Value.absent()
+          : Value(volume),
+      page: page == null && nullToAbsent ? const Value.absent() : Value(page),
+      status: Value(status),
+    );
+  }
+
+  factory FiqhEditorialNote.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return FiqhEditorialNote(
+      id: serializer.fromJson<String>(json['id']),
+      ownerId: serializer.fromJson<String>(json['ownerId']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
+      version: serializer.fromJson<int>(json['version']),
+      issueId: serializer.fromJson<String>(json['issueId']),
+      kind: serializer.fromJson<String>(json['kind']),
+      body: serializer.fromJson<String>(json['body']),
+      sourceId: serializer.fromJson<String?>(json['sourceId']),
+      volume: serializer.fromJson<String?>(json['volume']),
+      page: serializer.fromJson<String?>(json['page']),
+      status: serializer.fromJson<String>(json['status']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'ownerId': serializer.toJson<String>(ownerId),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'deletedAt': serializer.toJson<DateTime?>(deletedAt),
+      'version': serializer.toJson<int>(version),
+      'issueId': serializer.toJson<String>(issueId),
+      'kind': serializer.toJson<String>(kind),
+      'body': serializer.toJson<String>(body),
+      'sourceId': serializer.toJson<String?>(sourceId),
+      'volume': serializer.toJson<String?>(volume),
+      'page': serializer.toJson<String?>(page),
+      'status': serializer.toJson<String>(status),
+    };
+  }
+
+  FiqhEditorialNote copyWith({
+    String? id,
+    String? ownerId,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    Value<DateTime?> deletedAt = const Value.absent(),
+    int? version,
+    String? issueId,
+    String? kind,
+    String? body,
+    Value<String?> sourceId = const Value.absent(),
+    Value<String?> volume = const Value.absent(),
+    Value<String?> page = const Value.absent(),
+    String? status,
+  }) => FiqhEditorialNote(
+    id: id ?? this.id,
+    ownerId: ownerId ?? this.ownerId,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    version: version ?? this.version,
+    issueId: issueId ?? this.issueId,
+    kind: kind ?? this.kind,
+    body: body ?? this.body,
+    sourceId: sourceId.present ? sourceId.value : this.sourceId,
+    volume: volume.present ? volume.value : this.volume,
+    page: page.present ? page.value : this.page,
+    status: status ?? this.status,
+  );
+  FiqhEditorialNote copyWithCompanion(FiqhEditorialNotesCompanion data) {
+    return FiqhEditorialNote(
+      id: data.id.present ? data.id.value : this.id,
+      ownerId: data.ownerId.present ? data.ownerId.value : this.ownerId,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      version: data.version.present ? data.version.value : this.version,
+      issueId: data.issueId.present ? data.issueId.value : this.issueId,
+      kind: data.kind.present ? data.kind.value : this.kind,
+      body: data.body.present ? data.body.value : this.body,
+      sourceId: data.sourceId.present ? data.sourceId.value : this.sourceId,
+      volume: data.volume.present ? data.volume.value : this.volume,
+      page: data.page.present ? data.page.value : this.page,
+      status: data.status.present ? data.status.value : this.status,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FiqhEditorialNote(')
+          ..write('id: $id, ')
+          ..write('ownerId: $ownerId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('version: $version, ')
+          ..write('issueId: $issueId, ')
+          ..write('kind: $kind, ')
+          ..write('body: $body, ')
+          ..write('sourceId: $sourceId, ')
+          ..write('volume: $volume, ')
+          ..write('page: $page, ')
+          ..write('status: $status')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    ownerId,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    version,
+    issueId,
+    kind,
+    body,
+    sourceId,
+    volume,
+    page,
+    status,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is FiqhEditorialNote &&
+          other.id == this.id &&
+          other.ownerId == this.ownerId &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.version == this.version &&
+          other.issueId == this.issueId &&
+          other.kind == this.kind &&
+          other.body == this.body &&
+          other.sourceId == this.sourceId &&
+          other.volume == this.volume &&
+          other.page == this.page &&
+          other.status == this.status);
+}
+
+class FiqhEditorialNotesCompanion extends UpdateCompanion<FiqhEditorialNote> {
+  final Value<String> id;
+  final Value<String> ownerId;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<DateTime?> deletedAt;
+  final Value<int> version;
+  final Value<String> issueId;
+  final Value<String> kind;
+  final Value<String> body;
+  final Value<String?> sourceId;
+  final Value<String?> volume;
+  final Value<String?> page;
+  final Value<String> status;
+  final Value<int> rowid;
+  const FiqhEditorialNotesCompanion({
+    this.id = const Value.absent(),
+    this.ownerId = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.version = const Value.absent(),
+    this.issueId = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.body = const Value.absent(),
+    this.sourceId = const Value.absent(),
+    this.volume = const Value.absent(),
+    this.page = const Value.absent(),
+    this.status = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  FiqhEditorialNotesCompanion.insert({
+    required String id,
+    required String ownerId,
+    required DateTime createdAt,
+    required DateTime updatedAt,
+    this.deletedAt = const Value.absent(),
+    this.version = const Value.absent(),
+    required String issueId,
+    required String kind,
+    required String body,
+    this.sourceId = const Value.absent(),
+    this.volume = const Value.absent(),
+    this.page = const Value.absent(),
+    this.status = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       ownerId = Value(ownerId),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt),
+       issueId = Value(issueId),
+       kind = Value(kind),
+       body = Value(body);
+  static Insertable<FiqhEditorialNote> custom({
+    Expression<String>? id,
+    Expression<String>? ownerId,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<DateTime>? deletedAt,
+    Expression<int>? version,
+    Expression<String>? issueId,
+    Expression<String>? kind,
+    Expression<String>? body,
+    Expression<String>? sourceId,
+    Expression<String>? volume,
+    Expression<String>? page,
+    Expression<String>? status,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (ownerId != null) 'owner_id': ownerId,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (version != null) 'version': version,
+      if (issueId != null) 'issue_id': issueId,
+      if (kind != null) 'kind': kind,
+      if (body != null) 'body': body,
+      if (sourceId != null) 'source_id': sourceId,
+      if (volume != null) 'volume': volume,
+      if (page != null) 'page': page,
+      if (status != null) 'status': status,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  FiqhEditorialNotesCompanion copyWith({
+    Value<String>? id,
+    Value<String>? ownerId,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<DateTime?>? deletedAt,
+    Value<int>? version,
+    Value<String>? issueId,
+    Value<String>? kind,
+    Value<String>? body,
+    Value<String?>? sourceId,
+    Value<String?>? volume,
+    Value<String?>? page,
+    Value<String>? status,
+    Value<int>? rowid,
+  }) {
+    return FiqhEditorialNotesCompanion(
+      id: id ?? this.id,
+      ownerId: ownerId ?? this.ownerId,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      version: version ?? this.version,
+      issueId: issueId ?? this.issueId,
+      kind: kind ?? this.kind,
+      body: body ?? this.body,
+      sourceId: sourceId ?? this.sourceId,
+      volume: volume ?? this.volume,
+      page: page ?? this.page,
+      status: status ?? this.status,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (ownerId.present) {
+      map['owner_id'] = Variable<String>(ownerId.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt.value);
+    }
+    if (version.present) {
+      map['version'] = Variable<int>(version.value);
+    }
+    if (issueId.present) {
+      map['issue_id'] = Variable<String>(issueId.value);
+    }
+    if (kind.present) {
+      map['kind'] = Variable<String>(kind.value);
+    }
+    if (body.present) {
+      map['body'] = Variable<String>(body.value);
+    }
+    if (sourceId.present) {
+      map['source_id'] = Variable<String>(sourceId.value);
+    }
+    if (volume.present) {
+      map['volume'] = Variable<String>(volume.value);
+    }
+    if (page.present) {
+      map['page'] = Variable<String>(page.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FiqhEditorialNotesCompanion(')
+          ..write('id: $id, ')
+          ..write('ownerId: $ownerId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('version: $version, ')
+          ..write('issueId: $issueId, ')
+          ..write('kind: $kind, ')
+          ..write('body: $body, ')
+          ..write('sourceId: $sourceId, ')
+          ..write('volume: $volume, ')
+          ..write('page: $page, ')
+          ..write('status: $status, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AtharDatabase extends GeneratedDatabase {
   _$AtharDatabase(QueryExecutor e) : super(e);
   $AtharDatabaseManager get managers => $AtharDatabaseManager(this);
@@ -12666,6 +16386,11 @@ abstract class _$AtharDatabase extends GeneratedDatabase {
   late final $AyahHadithLinksTable ayahHadithLinks = $AyahHadithLinksTable(
     this,
   );
+  late final $FiqhIssuesTable fiqhIssues = $FiqhIssuesTable(this);
+  late final $FiqhPositionsTable fiqhPositions = $FiqhPositionsTable(this);
+  late final $FiqhEvidencesTable fiqhEvidences = $FiqhEvidencesTable(this);
+  late final $FiqhEditorialNotesTable fiqhEditorialNotes =
+      $FiqhEditorialNotesTable(this);
   late final Index tasbeehSessionsSingleActive = Index(
     'tasbeeh_sessions_single_active',
     'CREATE UNIQUE INDEX tasbeeh_sessions_single_active ON tasbeeh_sessions ((1)) WHERE ended_at IS NULL',
@@ -12738,6 +16463,22 @@ abstract class _$AtharDatabase extends GeneratedDatabase {
     'ayah_hadith_links_ayah',
     'CREATE INDEX IF NOT EXISTS ayah_hadith_links_ayah ON ayah_hadith_links (ayah_key)',
   );
+  late final Index fiqhIssuesChapter = Index(
+    'fiqh_issues_chapter',
+    'CREATE INDEX IF NOT EXISTS fiqh_issues_chapter ON fiqh_issues (chapter)',
+  );
+  late final Index fiqhPositionsIssue = Index(
+    'fiqh_positions_issue',
+    'CREATE INDEX IF NOT EXISTS fiqh_positions_issue ON fiqh_positions (issue_id)',
+  );
+  late final Index fiqhEvidencesIssue = Index(
+    'fiqh_evidences_issue',
+    'CREATE INDEX IF NOT EXISTS fiqh_evidences_issue ON fiqh_evidences (issue_id, position_id)',
+  );
+  late final Index fiqhEditorialNotesIssue = Index(
+    'fiqh_editorial_notes_issue',
+    'CREATE INDEX IF NOT EXISTS fiqh_editorial_notes_issue ON fiqh_editorial_notes (issue_id)',
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -12763,6 +16504,10 @@ abstract class _$AtharDatabase extends GeneratedDatabase {
     criticStatements,
     narratorLinks,
     ayahHadithLinks,
+    fiqhIssues,
+    fiqhPositions,
+    fiqhEvidences,
+    fiqhEditorialNotes,
     tasbeehSessionsSingleActive,
     bookmarksOwnerRef,
     favoritesOwnerRef,
@@ -12781,6 +16526,10 @@ abstract class _$AtharDatabase extends GeneratedDatabase {
     criticStatementsTarget,
     narratorLinksPair,
     ayahHadithLinksAyah,
+    fiqhIssuesChapter,
+    fiqhPositionsIssue,
+    fiqhEvidencesIssue,
+    fiqhEditorialNotesIssue,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -19269,6 +23018,1733 @@ typedef $$AyahHadithLinksTableProcessedTableManager =
       AyahHadithLink,
       PrefetchHooks Function()
     >;
+typedef $$FiqhIssuesTableCreateCompanionBuilder = FiqhIssuesCompanion Function({
+  required String id,
+  required String ownerId,
+  required DateTime createdAt,
+  required DateTime updatedAt,
+  Value<DateTime?> deletedAt,
+  Value<int> version,
+  required String title,
+  Value<String?> description,
+  required String chapter,
+  Value<String?> topic,
+  Value<String?> classification,
+  Value<String?> keywords,
+  required String searchText,
+  Value<String> status,
+  Value<int> rowid,
+});
+typedef $$FiqhIssuesTableUpdateCompanionBuilder = FiqhIssuesCompanion Function({
+  Value<String> id,
+  Value<String> ownerId,
+  Value<DateTime> createdAt,
+  Value<DateTime> updatedAt,
+  Value<DateTime?> deletedAt,
+  Value<int> version,
+  Value<String> title,
+  Value<String?> description,
+  Value<String> chapter,
+  Value<String?> topic,
+  Value<String?> classification,
+  Value<String?> keywords,
+  Value<String> searchText,
+  Value<String> status,
+  Value<int> rowid,
+});
+
+class $$FiqhIssuesTableFilterComposer
+    extends Composer<_$AtharDatabase, $FiqhIssuesTable> {
+  $$FiqhIssuesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get ownerId => $composableBuilder(
+    column: $table.ownerId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get version => $composableBuilder(
+    column: $table.version,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get description => $composableBuilder(
+    column: $table.description,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get chapter => $composableBuilder(
+    column: $table.chapter,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get topic => $composableBuilder(
+    column: $table.topic,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get classification => $composableBuilder(
+    column: $table.classification,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get keywords => $composableBuilder(
+    column: $table.keywords,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get searchText => $composableBuilder(
+    column: $table.searchText,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$FiqhIssuesTableOrderingComposer
+    extends Composer<_$AtharDatabase, $FiqhIssuesTable> {
+  $$FiqhIssuesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get ownerId => $composableBuilder(
+    column: $table.ownerId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get version => $composableBuilder(
+    column: $table.version,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get description => $composableBuilder(
+    column: $table.description,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get chapter => $composableBuilder(
+    column: $table.chapter,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get topic => $composableBuilder(
+    column: $table.topic,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get classification => $composableBuilder(
+    column: $table.classification,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get keywords => $composableBuilder(
+    column: $table.keywords,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get searchText => $composableBuilder(
+    column: $table.searchText,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$FiqhIssuesTableAnnotationComposer
+    extends Composer<_$AtharDatabase, $FiqhIssuesTable> {
+  $$FiqhIssuesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get ownerId =>
+      $composableBuilder(column: $table.ownerId, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get version =>
+      $composableBuilder(column: $table.version, builder: (column) => column);
+
+  GeneratedColumn<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => column);
+
+  GeneratedColumn<String> get description => $composableBuilder(
+    column: $table.description,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get chapter =>
+      $composableBuilder(column: $table.chapter, builder: (column) => column);
+
+  GeneratedColumn<String> get topic =>
+      $composableBuilder(column: $table.topic, builder: (column) => column);
+
+  GeneratedColumn<String> get classification => $composableBuilder(
+    column: $table.classification,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get keywords =>
+      $composableBuilder(column: $table.keywords, builder: (column) => column);
+
+  GeneratedColumn<String> get searchText => $composableBuilder(
+    column: $table.searchText,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => column);
+}
+
+class $$FiqhIssuesTableTableManager
+    extends
+        RootTableManager<
+          _$AtharDatabase,
+          $FiqhIssuesTable,
+          FiqhIssue,
+          $$FiqhIssuesTableFilterComposer,
+          $$FiqhIssuesTableOrderingComposer,
+          $$FiqhIssuesTableAnnotationComposer,
+          $$FiqhIssuesTableCreateCompanionBuilder,
+          $$FiqhIssuesTableUpdateCompanionBuilder,
+          (
+            FiqhIssue,
+            BaseReferences<_$AtharDatabase, $FiqhIssuesTable, FiqhIssue>,
+          ),
+          FiqhIssue,
+          PrefetchHooks Function()
+        > {
+  $$FiqhIssuesTableTableManager(_$AtharDatabase db, $FiqhIssuesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$FiqhIssuesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$FiqhIssuesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$FiqhIssuesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> ownerId = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<int> version = const Value.absent(),
+                Value<String> title = const Value.absent(),
+                Value<String?> description = const Value.absent(),
+                Value<String> chapter = const Value.absent(),
+                Value<String?> topic = const Value.absent(),
+                Value<String?> classification = const Value.absent(),
+                Value<String?> keywords = const Value.absent(),
+                Value<String> searchText = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => FiqhIssuesCompanion(
+                id: id,
+                ownerId: ownerId,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                version: version,
+                title: title,
+                description: description,
+                chapter: chapter,
+                topic: topic,
+                classification: classification,
+                keywords: keywords,
+                searchText: searchText,
+                status: status,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String ownerId,
+                required DateTime createdAt,
+                required DateTime updatedAt,
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<int> version = const Value.absent(),
+                required String title,
+                Value<String?> description = const Value.absent(),
+                required String chapter,
+                Value<String?> topic = const Value.absent(),
+                Value<String?> classification = const Value.absent(),
+                Value<String?> keywords = const Value.absent(),
+                required String searchText,
+                Value<String> status = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => FiqhIssuesCompanion.insert(
+                id: id,
+                ownerId: ownerId,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                version: version,
+                title: title,
+                description: description,
+                chapter: chapter,
+                topic: topic,
+                classification: classification,
+                keywords: keywords,
+                searchText: searchText,
+                status: status,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$FiqhIssuesTable, FiqhIssue>(table),
+                  BaseReferences<_$AtharDatabase, $FiqhIssuesTable, FiqhIssue>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$FiqhIssuesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AtharDatabase,
+      $FiqhIssuesTable,
+      FiqhIssue,
+      $$FiqhIssuesTableFilterComposer,
+      $$FiqhIssuesTableOrderingComposer,
+      $$FiqhIssuesTableAnnotationComposer,
+      $$FiqhIssuesTableCreateCompanionBuilder,
+      $$FiqhIssuesTableUpdateCompanionBuilder,
+      (FiqhIssue, BaseReferences<_$AtharDatabase, $FiqhIssuesTable, FiqhIssue>),
+      FiqhIssue,
+      PrefetchHooks Function()
+    >;
+typedef $$FiqhPositionsTableCreateCompanionBuilder =
+    FiqhPositionsCompanion Function({
+      required String id,
+      required String ownerId,
+      required DateTime createdAt,
+      required DateTime updatedAt,
+      Value<DateTime?> deletedAt,
+      Value<int> version,
+      required String issueId,
+      Value<String?> school,
+      Value<String?> scholar,
+      required String position,
+      required String quotedText,
+      Value<String?> internalNote,
+      required String sourceId,
+      Value<String?> volume,
+      Value<String?> page,
+      required String searchText,
+      Value<String> status,
+      Value<int> rowid,
+    });
+typedef $$FiqhPositionsTableUpdateCompanionBuilder =
+    FiqhPositionsCompanion Function({
+      Value<String> id,
+      Value<String> ownerId,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<DateTime?> deletedAt,
+      Value<int> version,
+      Value<String> issueId,
+      Value<String?> school,
+      Value<String?> scholar,
+      Value<String> position,
+      Value<String> quotedText,
+      Value<String?> internalNote,
+      Value<String> sourceId,
+      Value<String?> volume,
+      Value<String?> page,
+      Value<String> searchText,
+      Value<String> status,
+      Value<int> rowid,
+    });
+
+class $$FiqhPositionsTableFilterComposer
+    extends Composer<_$AtharDatabase, $FiqhPositionsTable> {
+  $$FiqhPositionsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get ownerId => $composableBuilder(
+    column: $table.ownerId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get version => $composableBuilder(
+    column: $table.version,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get issueId => $composableBuilder(
+    column: $table.issueId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get school => $composableBuilder(
+    column: $table.school,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get scholar => $composableBuilder(
+    column: $table.scholar,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get position => $composableBuilder(
+    column: $table.position,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get quotedText => $composableBuilder(
+    column: $table.quotedText,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get internalNote => $composableBuilder(
+    column: $table.internalNote,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get sourceId => $composableBuilder(
+    column: $table.sourceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get volume => $composableBuilder(
+    column: $table.volume,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get page => $composableBuilder(
+    column: $table.page,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get searchText => $composableBuilder(
+    column: $table.searchText,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$FiqhPositionsTableOrderingComposer
+    extends Composer<_$AtharDatabase, $FiqhPositionsTable> {
+  $$FiqhPositionsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get ownerId => $composableBuilder(
+    column: $table.ownerId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get version => $composableBuilder(
+    column: $table.version,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get issueId => $composableBuilder(
+    column: $table.issueId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get school => $composableBuilder(
+    column: $table.school,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get scholar => $composableBuilder(
+    column: $table.scholar,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get position => $composableBuilder(
+    column: $table.position,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get quotedText => $composableBuilder(
+    column: $table.quotedText,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get internalNote => $composableBuilder(
+    column: $table.internalNote,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get sourceId => $composableBuilder(
+    column: $table.sourceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get volume => $composableBuilder(
+    column: $table.volume,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get page => $composableBuilder(
+    column: $table.page,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get searchText => $composableBuilder(
+    column: $table.searchText,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$FiqhPositionsTableAnnotationComposer
+    extends Composer<_$AtharDatabase, $FiqhPositionsTable> {
+  $$FiqhPositionsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get ownerId =>
+      $composableBuilder(column: $table.ownerId, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get version =>
+      $composableBuilder(column: $table.version, builder: (column) => column);
+
+  GeneratedColumn<String> get issueId =>
+      $composableBuilder(column: $table.issueId, builder: (column) => column);
+
+  GeneratedColumn<String> get school =>
+      $composableBuilder(column: $table.school, builder: (column) => column);
+
+  GeneratedColumn<String> get scholar =>
+      $composableBuilder(column: $table.scholar, builder: (column) => column);
+
+  GeneratedColumn<String> get position =>
+      $composableBuilder(column: $table.position, builder: (column) => column);
+
+  GeneratedColumn<String> get quotedText => $composableBuilder(
+    column: $table.quotedText,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get internalNote => $composableBuilder(
+    column: $table.internalNote,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get sourceId =>
+      $composableBuilder(column: $table.sourceId, builder: (column) => column);
+
+  GeneratedColumn<String> get volume =>
+      $composableBuilder(column: $table.volume, builder: (column) => column);
+
+  GeneratedColumn<String> get page =>
+      $composableBuilder(column: $table.page, builder: (column) => column);
+
+  GeneratedColumn<String> get searchText => $composableBuilder(
+    column: $table.searchText,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => column);
+}
+
+class $$FiqhPositionsTableTableManager
+    extends
+        RootTableManager<
+          _$AtharDatabase,
+          $FiqhPositionsTable,
+          FiqhPosition,
+          $$FiqhPositionsTableFilterComposer,
+          $$FiqhPositionsTableOrderingComposer,
+          $$FiqhPositionsTableAnnotationComposer,
+          $$FiqhPositionsTableCreateCompanionBuilder,
+          $$FiqhPositionsTableUpdateCompanionBuilder,
+          (
+            FiqhPosition,
+            BaseReferences<_$AtharDatabase, $FiqhPositionsTable, FiqhPosition>,
+          ),
+          FiqhPosition,
+          PrefetchHooks Function()
+        > {
+  $$FiqhPositionsTableTableManager(
+    _$AtharDatabase db,
+    $FiqhPositionsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$FiqhPositionsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$FiqhPositionsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$FiqhPositionsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> ownerId = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<int> version = const Value.absent(),
+                Value<String> issueId = const Value.absent(),
+                Value<String?> school = const Value.absent(),
+                Value<String?> scholar = const Value.absent(),
+                Value<String> position = const Value.absent(),
+                Value<String> quotedText = const Value.absent(),
+                Value<String?> internalNote = const Value.absent(),
+                Value<String> sourceId = const Value.absent(),
+                Value<String?> volume = const Value.absent(),
+                Value<String?> page = const Value.absent(),
+                Value<String> searchText = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => FiqhPositionsCompanion(
+                id: id,
+                ownerId: ownerId,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                version: version,
+                issueId: issueId,
+                school: school,
+                scholar: scholar,
+                position: position,
+                quotedText: quotedText,
+                internalNote: internalNote,
+                sourceId: sourceId,
+                volume: volume,
+                page: page,
+                searchText: searchText,
+                status: status,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String ownerId,
+                required DateTime createdAt,
+                required DateTime updatedAt,
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<int> version = const Value.absent(),
+                required String issueId,
+                Value<String?> school = const Value.absent(),
+                Value<String?> scholar = const Value.absent(),
+                required String position,
+                required String quotedText,
+                Value<String?> internalNote = const Value.absent(),
+                required String sourceId,
+                Value<String?> volume = const Value.absent(),
+                Value<String?> page = const Value.absent(),
+                required String searchText,
+                Value<String> status = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => FiqhPositionsCompanion.insert(
+                id: id,
+                ownerId: ownerId,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                version: version,
+                issueId: issueId,
+                school: school,
+                scholar: scholar,
+                position: position,
+                quotedText: quotedText,
+                internalNote: internalNote,
+                sourceId: sourceId,
+                volume: volume,
+                page: page,
+                searchText: searchText,
+                status: status,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$FiqhPositionsTable, FiqhPosition>(table),
+                  BaseReferences<
+                    _$AtharDatabase,
+                    $FiqhPositionsTable,
+                    FiqhPosition
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$FiqhPositionsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AtharDatabase,
+      $FiqhPositionsTable,
+      FiqhPosition,
+      $$FiqhPositionsTableFilterComposer,
+      $$FiqhPositionsTableOrderingComposer,
+      $$FiqhPositionsTableAnnotationComposer,
+      $$FiqhPositionsTableCreateCompanionBuilder,
+      $$FiqhPositionsTableUpdateCompanionBuilder,
+      (
+        FiqhPosition,
+        BaseReferences<_$AtharDatabase, $FiqhPositionsTable, FiqhPosition>,
+      ),
+      FiqhPosition,
+      PrefetchHooks Function()
+    >;
+typedef $$FiqhEvidencesTableCreateCompanionBuilder =
+    FiqhEvidencesCompanion Function({
+      required String id,
+      required String ownerId,
+      required DateTime createdAt,
+      required DateTime updatedAt,
+      Value<DateTime?> deletedAt,
+      Value<int> version,
+      required String issueId,
+      Value<String?> positionId,
+      required String kind,
+      Value<String?> ayahKey,
+      Value<String?> hadithId,
+      required String evidenceText,
+      required String sourceId,
+      Value<String?> volume,
+      Value<String?> page,
+      Value<String?> takhrijSourceId,
+      Value<String?> takhrijVolume,
+      Value<String?> takhrijPage,
+      Value<String?> istidlal,
+      Value<String?> notes,
+      Value<String> status,
+      Value<int> rowid,
+    });
+typedef $$FiqhEvidencesTableUpdateCompanionBuilder =
+    FiqhEvidencesCompanion Function({
+      Value<String> id,
+      Value<String> ownerId,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<DateTime?> deletedAt,
+      Value<int> version,
+      Value<String> issueId,
+      Value<String?> positionId,
+      Value<String> kind,
+      Value<String?> ayahKey,
+      Value<String?> hadithId,
+      Value<String> evidenceText,
+      Value<String> sourceId,
+      Value<String?> volume,
+      Value<String?> page,
+      Value<String?> takhrijSourceId,
+      Value<String?> takhrijVolume,
+      Value<String?> takhrijPage,
+      Value<String?> istidlal,
+      Value<String?> notes,
+      Value<String> status,
+      Value<int> rowid,
+    });
+
+class $$FiqhEvidencesTableFilterComposer
+    extends Composer<_$AtharDatabase, $FiqhEvidencesTable> {
+  $$FiqhEvidencesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get ownerId => $composableBuilder(
+    column: $table.ownerId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get version => $composableBuilder(
+    column: $table.version,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get issueId => $composableBuilder(
+    column: $table.issueId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get positionId => $composableBuilder(
+    column: $table.positionId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get ayahKey => $composableBuilder(
+    column: $table.ayahKey,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get hadithId => $composableBuilder(
+    column: $table.hadithId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get evidenceText => $composableBuilder(
+    column: $table.evidenceText,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get sourceId => $composableBuilder(
+    column: $table.sourceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get volume => $composableBuilder(
+    column: $table.volume,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get page => $composableBuilder(
+    column: $table.page,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get takhrijSourceId => $composableBuilder(
+    column: $table.takhrijSourceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get takhrijVolume => $composableBuilder(
+    column: $table.takhrijVolume,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get takhrijPage => $composableBuilder(
+    column: $table.takhrijPage,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get istidlal => $composableBuilder(
+    column: $table.istidlal,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$FiqhEvidencesTableOrderingComposer
+    extends Composer<_$AtharDatabase, $FiqhEvidencesTable> {
+  $$FiqhEvidencesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get ownerId => $composableBuilder(
+    column: $table.ownerId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get version => $composableBuilder(
+    column: $table.version,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get issueId => $composableBuilder(
+    column: $table.issueId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get positionId => $composableBuilder(
+    column: $table.positionId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get ayahKey => $composableBuilder(
+    column: $table.ayahKey,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get hadithId => $composableBuilder(
+    column: $table.hadithId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get evidenceText => $composableBuilder(
+    column: $table.evidenceText,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get sourceId => $composableBuilder(
+    column: $table.sourceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get volume => $composableBuilder(
+    column: $table.volume,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get page => $composableBuilder(
+    column: $table.page,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get takhrijSourceId => $composableBuilder(
+    column: $table.takhrijSourceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get takhrijVolume => $composableBuilder(
+    column: $table.takhrijVolume,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get takhrijPage => $composableBuilder(
+    column: $table.takhrijPage,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get istidlal => $composableBuilder(
+    column: $table.istidlal,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$FiqhEvidencesTableAnnotationComposer
+    extends Composer<_$AtharDatabase, $FiqhEvidencesTable> {
+  $$FiqhEvidencesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get ownerId =>
+      $composableBuilder(column: $table.ownerId, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get version =>
+      $composableBuilder(column: $table.version, builder: (column) => column);
+
+  GeneratedColumn<String> get issueId =>
+      $composableBuilder(column: $table.issueId, builder: (column) => column);
+
+  GeneratedColumn<String> get positionId => $composableBuilder(
+    column: $table.positionId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => column);
+
+  GeneratedColumn<String> get ayahKey =>
+      $composableBuilder(column: $table.ayahKey, builder: (column) => column);
+
+  GeneratedColumn<String> get hadithId =>
+      $composableBuilder(column: $table.hadithId, builder: (column) => column);
+
+  GeneratedColumn<String> get evidenceText => $composableBuilder(
+    column: $table.evidenceText,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get sourceId =>
+      $composableBuilder(column: $table.sourceId, builder: (column) => column);
+
+  GeneratedColumn<String> get volume =>
+      $composableBuilder(column: $table.volume, builder: (column) => column);
+
+  GeneratedColumn<String> get page =>
+      $composableBuilder(column: $table.page, builder: (column) => column);
+
+  GeneratedColumn<String> get takhrijSourceId => $composableBuilder(
+    column: $table.takhrijSourceId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get takhrijVolume => $composableBuilder(
+    column: $table.takhrijVolume,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get takhrijPage => $composableBuilder(
+    column: $table.takhrijPage,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get istidlal =>
+      $composableBuilder(column: $table.istidlal, builder: (column) => column);
+
+  GeneratedColumn<String> get notes =>
+      $composableBuilder(column: $table.notes, builder: (column) => column);
+
+  GeneratedColumn<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => column);
+}
+
+class $$FiqhEvidencesTableTableManager
+    extends
+        RootTableManager<
+          _$AtharDatabase,
+          $FiqhEvidencesTable,
+          FiqhEvidence,
+          $$FiqhEvidencesTableFilterComposer,
+          $$FiqhEvidencesTableOrderingComposer,
+          $$FiqhEvidencesTableAnnotationComposer,
+          $$FiqhEvidencesTableCreateCompanionBuilder,
+          $$FiqhEvidencesTableUpdateCompanionBuilder,
+          (
+            FiqhEvidence,
+            BaseReferences<_$AtharDatabase, $FiqhEvidencesTable, FiqhEvidence>,
+          ),
+          FiqhEvidence,
+          PrefetchHooks Function()
+        > {
+  $$FiqhEvidencesTableTableManager(
+    _$AtharDatabase db,
+    $FiqhEvidencesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$FiqhEvidencesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$FiqhEvidencesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$FiqhEvidencesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> ownerId = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<int> version = const Value.absent(),
+                Value<String> issueId = const Value.absent(),
+                Value<String?> positionId = const Value.absent(),
+                Value<String> kind = const Value.absent(),
+                Value<String?> ayahKey = const Value.absent(),
+                Value<String?> hadithId = const Value.absent(),
+                Value<String> evidenceText = const Value.absent(),
+                Value<String> sourceId = const Value.absent(),
+                Value<String?> volume = const Value.absent(),
+                Value<String?> page = const Value.absent(),
+                Value<String?> takhrijSourceId = const Value.absent(),
+                Value<String?> takhrijVolume = const Value.absent(),
+                Value<String?> takhrijPage = const Value.absent(),
+                Value<String?> istidlal = const Value.absent(),
+                Value<String?> notes = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => FiqhEvidencesCompanion(
+                id: id,
+                ownerId: ownerId,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                version: version,
+                issueId: issueId,
+                positionId: positionId,
+                kind: kind,
+                ayahKey: ayahKey,
+                hadithId: hadithId,
+                evidenceText: evidenceText,
+                sourceId: sourceId,
+                volume: volume,
+                page: page,
+                takhrijSourceId: takhrijSourceId,
+                takhrijVolume: takhrijVolume,
+                takhrijPage: takhrijPage,
+                istidlal: istidlal,
+                notes: notes,
+                status: status,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String ownerId,
+                required DateTime createdAt,
+                required DateTime updatedAt,
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<int> version = const Value.absent(),
+                required String issueId,
+                Value<String?> positionId = const Value.absent(),
+                required String kind,
+                Value<String?> ayahKey = const Value.absent(),
+                Value<String?> hadithId = const Value.absent(),
+                required String evidenceText,
+                required String sourceId,
+                Value<String?> volume = const Value.absent(),
+                Value<String?> page = const Value.absent(),
+                Value<String?> takhrijSourceId = const Value.absent(),
+                Value<String?> takhrijVolume = const Value.absent(),
+                Value<String?> takhrijPage = const Value.absent(),
+                Value<String?> istidlal = const Value.absent(),
+                Value<String?> notes = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => FiqhEvidencesCompanion.insert(
+                id: id,
+                ownerId: ownerId,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                version: version,
+                issueId: issueId,
+                positionId: positionId,
+                kind: kind,
+                ayahKey: ayahKey,
+                hadithId: hadithId,
+                evidenceText: evidenceText,
+                sourceId: sourceId,
+                volume: volume,
+                page: page,
+                takhrijSourceId: takhrijSourceId,
+                takhrijVolume: takhrijVolume,
+                takhrijPage: takhrijPage,
+                istidlal: istidlal,
+                notes: notes,
+                status: status,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$FiqhEvidencesTable, FiqhEvidence>(table),
+                  BaseReferences<
+                    _$AtharDatabase,
+                    $FiqhEvidencesTable,
+                    FiqhEvidence
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$FiqhEvidencesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AtharDatabase,
+      $FiqhEvidencesTable,
+      FiqhEvidence,
+      $$FiqhEvidencesTableFilterComposer,
+      $$FiqhEvidencesTableOrderingComposer,
+      $$FiqhEvidencesTableAnnotationComposer,
+      $$FiqhEvidencesTableCreateCompanionBuilder,
+      $$FiqhEvidencesTableUpdateCompanionBuilder,
+      (
+        FiqhEvidence,
+        BaseReferences<_$AtharDatabase, $FiqhEvidencesTable, FiqhEvidence>,
+      ),
+      FiqhEvidence,
+      PrefetchHooks Function()
+    >;
+typedef $$FiqhEditorialNotesTableCreateCompanionBuilder =
+    FiqhEditorialNotesCompanion Function({
+      required String id,
+      required String ownerId,
+      required DateTime createdAt,
+      required DateTime updatedAt,
+      Value<DateTime?> deletedAt,
+      Value<int> version,
+      required String issueId,
+      required String kind,
+      required String body,
+      Value<String?> sourceId,
+      Value<String?> volume,
+      Value<String?> page,
+      Value<String> status,
+      Value<int> rowid,
+    });
+typedef $$FiqhEditorialNotesTableUpdateCompanionBuilder =
+    FiqhEditorialNotesCompanion Function({
+      Value<String> id,
+      Value<String> ownerId,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<DateTime?> deletedAt,
+      Value<int> version,
+      Value<String> issueId,
+      Value<String> kind,
+      Value<String> body,
+      Value<String?> sourceId,
+      Value<String?> volume,
+      Value<String?> page,
+      Value<String> status,
+      Value<int> rowid,
+    });
+
+class $$FiqhEditorialNotesTableFilterComposer
+    extends Composer<_$AtharDatabase, $FiqhEditorialNotesTable> {
+  $$FiqhEditorialNotesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get ownerId => $composableBuilder(
+    column: $table.ownerId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get version => $composableBuilder(
+    column: $table.version,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get issueId => $composableBuilder(
+    column: $table.issueId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get body => $composableBuilder(
+    column: $table.body,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get sourceId => $composableBuilder(
+    column: $table.sourceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get volume => $composableBuilder(
+    column: $table.volume,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get page => $composableBuilder(
+    column: $table.page,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$FiqhEditorialNotesTableOrderingComposer
+    extends Composer<_$AtharDatabase, $FiqhEditorialNotesTable> {
+  $$FiqhEditorialNotesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get ownerId => $composableBuilder(
+    column: $table.ownerId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get version => $composableBuilder(
+    column: $table.version,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get issueId => $composableBuilder(
+    column: $table.issueId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get body => $composableBuilder(
+    column: $table.body,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get sourceId => $composableBuilder(
+    column: $table.sourceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get volume => $composableBuilder(
+    column: $table.volume,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get page => $composableBuilder(
+    column: $table.page,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$FiqhEditorialNotesTableAnnotationComposer
+    extends Composer<_$AtharDatabase, $FiqhEditorialNotesTable> {
+  $$FiqhEditorialNotesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get ownerId =>
+      $composableBuilder(column: $table.ownerId, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get version =>
+      $composableBuilder(column: $table.version, builder: (column) => column);
+
+  GeneratedColumn<String> get issueId =>
+      $composableBuilder(column: $table.issueId, builder: (column) => column);
+
+  GeneratedColumn<String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => column);
+
+  GeneratedColumn<String> get body =>
+      $composableBuilder(column: $table.body, builder: (column) => column);
+
+  GeneratedColumn<String> get sourceId =>
+      $composableBuilder(column: $table.sourceId, builder: (column) => column);
+
+  GeneratedColumn<String> get volume =>
+      $composableBuilder(column: $table.volume, builder: (column) => column);
+
+  GeneratedColumn<String> get page =>
+      $composableBuilder(column: $table.page, builder: (column) => column);
+
+  GeneratedColumn<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => column);
+}
+
+class $$FiqhEditorialNotesTableTableManager
+    extends
+        RootTableManager<
+          _$AtharDatabase,
+          $FiqhEditorialNotesTable,
+          FiqhEditorialNote,
+          $$FiqhEditorialNotesTableFilterComposer,
+          $$FiqhEditorialNotesTableOrderingComposer,
+          $$FiqhEditorialNotesTableAnnotationComposer,
+          $$FiqhEditorialNotesTableCreateCompanionBuilder,
+          $$FiqhEditorialNotesTableUpdateCompanionBuilder,
+          (
+            FiqhEditorialNote,
+            BaseReferences<
+              _$AtharDatabase,
+              $FiqhEditorialNotesTable,
+              FiqhEditorialNote
+            >,
+          ),
+          FiqhEditorialNote,
+          PrefetchHooks Function()
+        > {
+  $$FiqhEditorialNotesTableTableManager(
+    _$AtharDatabase db,
+    $FiqhEditorialNotesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$FiqhEditorialNotesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$FiqhEditorialNotesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$FiqhEditorialNotesTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> ownerId = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<int> version = const Value.absent(),
+                Value<String> issueId = const Value.absent(),
+                Value<String> kind = const Value.absent(),
+                Value<String> body = const Value.absent(),
+                Value<String?> sourceId = const Value.absent(),
+                Value<String?> volume = const Value.absent(),
+                Value<String?> page = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => FiqhEditorialNotesCompanion(
+                id: id,
+                ownerId: ownerId,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                version: version,
+                issueId: issueId,
+                kind: kind,
+                body: body,
+                sourceId: sourceId,
+                volume: volume,
+                page: page,
+                status: status,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String ownerId,
+                required DateTime createdAt,
+                required DateTime updatedAt,
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<int> version = const Value.absent(),
+                required String issueId,
+                required String kind,
+                required String body,
+                Value<String?> sourceId = const Value.absent(),
+                Value<String?> volume = const Value.absent(),
+                Value<String?> page = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => FiqhEditorialNotesCompanion.insert(
+                id: id,
+                ownerId: ownerId,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                version: version,
+                issueId: issueId,
+                kind: kind,
+                body: body,
+                sourceId: sourceId,
+                volume: volume,
+                page: page,
+                status: status,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$FiqhEditorialNotesTable, FiqhEditorialNote>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$AtharDatabase,
+                    $FiqhEditorialNotesTable,
+                    FiqhEditorialNote
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$FiqhEditorialNotesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AtharDatabase,
+      $FiqhEditorialNotesTable,
+      FiqhEditorialNote,
+      $$FiqhEditorialNotesTableFilterComposer,
+      $$FiqhEditorialNotesTableOrderingComposer,
+      $$FiqhEditorialNotesTableAnnotationComposer,
+      $$FiqhEditorialNotesTableCreateCompanionBuilder,
+      $$FiqhEditorialNotesTableUpdateCompanionBuilder,
+      (
+        FiqhEditorialNote,
+        BaseReferences<
+          _$AtharDatabase,
+          $FiqhEditorialNotesTable,
+          FiqhEditorialNote
+        >,
+      ),
+      FiqhEditorialNote,
+      PrefetchHooks Function()
+    >;
 
 class $AtharDatabaseManager {
   final _$AtharDatabase _db;
@@ -19313,4 +24789,12 @@ class $AtharDatabaseManager {
       $$NarratorLinksTableTableManager(_db, _db.narratorLinks);
   $$AyahHadithLinksTableTableManager get ayahHadithLinks =>
       $$AyahHadithLinksTableTableManager(_db, _db.ayahHadithLinks);
+  $$FiqhIssuesTableTableManager get fiqhIssues =>
+      $$FiqhIssuesTableTableManager(_db, _db.fiqhIssues);
+  $$FiqhPositionsTableTableManager get fiqhPositions =>
+      $$FiqhPositionsTableTableManager(_db, _db.fiqhPositions);
+  $$FiqhEvidencesTableTableManager get fiqhEvidences =>
+      $$FiqhEvidencesTableTableManager(_db, _db.fiqhEvidences);
+  $$FiqhEditorialNotesTableTableManager get fiqhEditorialNotes =>
+      $$FiqhEditorialNotesTableTableManager(_db, _db.fiqhEditorialNotes);
 }

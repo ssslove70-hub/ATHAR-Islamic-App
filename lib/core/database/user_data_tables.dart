@@ -49,7 +49,8 @@ class Favorites extends Table with SyncedRecord {
 
   @override
   List<String> get customConstraints => [
-    "CHECK (ref_type IN ('ayah', 'hadith', 'dhikr', 'book_page'))",
+    // v6: مسائل الموسوعة الفقهية في المفضلة (الجدول يُعاد بناؤه بنقل صفوفه).
+    "CHECK (ref_type IN ('ayah', 'hadith', 'dhikr', 'book_page', 'fiqh_issue'))",
   ];
 }
 
