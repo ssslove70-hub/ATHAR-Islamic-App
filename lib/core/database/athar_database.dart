@@ -1,5 +1,6 @@
 import 'package:drift/drift.dart';
 
+import '../../features/isnad/data/isnad_tables.dart';
 import '../../features/tasbeeh/data/tasbeeh_tables.dart';
 import 'user_data_tables.dart';
 import 'user_settings_table.dart';
@@ -12,6 +13,9 @@ part 'athar_database.g.dart';
 /// - 1: المسبحة و`user_settings`.
 /// - 2: بيانات المستخدم القابلة للمزامنة و`sync_outbox`. إضافة فقط: جداول
 ///   الإصدار 1 لا تتغير.
+/// - 3: شجرة الأسانيد ومداراتها. إضافة فقط.
+///
+/// كل خطوة ترقية قابلة للتكرار (docs/DATABASE.md §5).
 @DriftDatabase(
   tables: [
     TasbeehSessions,
@@ -23,13 +27,21 @@ part 'athar_database.g.dart';
     ReadingPositions,
     UserPlans,
     SyncOutbox,
+    ScholarlySources,
+    Narrators,
+    Hadiths,
+    Isnads,
+    IsnadPositions,
+    Madars,
+    HadithRelations,
+    ScholarlyRevisions,
   ],
 )
 class AtharDatabase extends _$AtharDatabase {
   AtharDatabase(super.executor);
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -56,6 +68,32 @@ class AtharDatabase extends _$AtharDatabase {
           readingPositionsOwnerScope,
           userPlansOwner,
           syncOutboxDue,
+        ]) {
+          await m.createIndex(index);
+        }
+      }
+      if (from < 3) {
+        for (final TableInfo<Table, Object?> table in [
+          scholarlySources,
+          narrators,
+          hadiths,
+          isnads,
+          isnadPositions,
+          madars,
+          hadithRelations,
+          scholarlyRevisions,
+        ]) {
+          await m.createTable(table);
+        }
+        for (final index in [
+          scholarlySourcesSearch,
+          narratorsSearch,
+          hadithsSearch,
+          isnadsHadith,
+          isnadPositionsNarrator,
+          isnadPositionsName,
+          madarsHadith,
+          scholarlyRevisionsRow,
         ]) {
           await m.createIndex(index);
         }

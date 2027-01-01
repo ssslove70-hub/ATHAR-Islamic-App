@@ -13,7 +13,33 @@ abstract final class SyncEntity {
   static const readingPositions = 'reading_positions';
   static const userPlans = 'user_plans';
 
-  static const all = [bookmarks, favorites, notes, readingPositions, userPlans];
+  // شجرة الأسانيد ومداراتها (lib/features/isnad). محتوى علمي يُراجع ويُعتمد
+  // على الخادم؛ المعتمد منه يُقرأ لكل مستخدم.
+  static const scholarlySources = 'scholarly_sources';
+  static const narrators = 'narrators';
+  static const hadiths = 'hadiths';
+  static const isnads = 'isnads';
+  static const madars = 'madars';
+  static const hadithRelations = 'hadith_relations';
+  static const scholarlyRevisions = 'scholarly_revisions';
+
+  static const userData = [
+    bookmarks,
+    favorites,
+    notes,
+    readingPositions,
+    userPlans,
+  ];
+  static const scholarly = [
+    scholarlySources,
+    narrators,
+    hadiths,
+    isnads,
+    madars,
+    hadithRelations,
+    scholarlyRevisions,
+  ];
+  static const all = [...userData, ...scholarly];
 }
 
 abstract final class SyncOp {

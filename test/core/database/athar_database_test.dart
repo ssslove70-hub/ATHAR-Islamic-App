@@ -40,11 +40,11 @@ void main() {
     tearDown(() => db.close());
 
     // v2 (المرحلة 3) أضاف جداول بيانات المستخدم دون تغيير جداول v1.
-    test('schemaVersion is 2', () {
-      expect(db.schemaVersion, 2);
+    test('schemaVersion is 3', () {
+      expect(db.schemaVersion, 3);
     });
 
-    test('creates exactly the v1 tables plus the v2 user-data tables and indexes', () async {
+    test('creates exactly the v1, v2 user-data and v3 isnad tables and indexes', () async {
       final rows = await db
           .customSelect(
             'SELECT type, name FROM sqlite_master '
@@ -55,15 +55,31 @@ void main() {
       expect(objects, [
         'index:bookmarks_owner_ref',
         'index:favorites_owner_ref',
+        'index:hadiths_search',
+        'index:isnad_positions_name',
+        'index:isnad_positions_narrator',
+        'index:isnads_hadith',
+        'index:madars_hadith',
+        'index:narrators_search',
         'index:notes_owner_ref',
         'index:reading_positions_owner_scope',
+        'index:scholarly_revisions_row',
+        'index:scholarly_sources_search',
         'index:sync_outbox_due',
         'index:tasbeeh_sessions_single_active',
         'index:user_plans_owner',
         'table:bookmarks',
         'table:favorites',
+        'table:hadith_relations',
+        'table:hadiths',
+        'table:isnad_positions',
+        'table:isnads',
+        'table:madars',
+        'table:narrators',
         'table:notes',
         'table:reading_positions',
+        'table:scholarly_revisions',
+        'table:scholarly_sources',
         'table:sync_outbox',
         'table:tasbeeh_day_counts',
         'table:tasbeeh_sessions',
