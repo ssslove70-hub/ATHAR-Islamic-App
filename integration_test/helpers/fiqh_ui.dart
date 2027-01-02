@@ -50,9 +50,11 @@ extension FiqhUi on AppHarness {
     required String text,
     required String quoted,
     required String source,
+    String? school,
   }) async {
     await openIssue(issueId);
     await tap(AppHarness.k('fiqh-add-position'));
+    if (school != null) await choose('fiqh-position-school', school);
     await enter('fiqh-position-text', text);
     await enter('fiqh-position-quoted', quoted);
     await choose('isnad-source-field', source);

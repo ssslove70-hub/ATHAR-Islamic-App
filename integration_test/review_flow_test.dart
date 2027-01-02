@@ -1,9 +1,9 @@
-import 'package:athar/core/data/data_providers.dart';
 import 'package:athar/core/router/app_routes.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 
 import '../test/core/cloud/fake_supabase.dart';
+import 'helpers/account_ui.dart';
 import 'helpers/harness.dart';
 
 const _issue = '7a000000-0000-4000-8000-0000000000a1';
@@ -39,12 +39,7 @@ void main() {
     Future<AppHarness> device(String email, String? role) async {
       final app = AppHarness(tester, cloudUrl: server.url);
       await app.start();
-      await app.go(AppRoutes.account);
-      await app.enter('account-email', email);
-      await app.enter('account-password', 'password-123');
-      await app.tap(AppHarness.k('account-sign-up'));
-      await app.until(AppHarness.k('account-sync-now'));
-      final uid = await app.container.read(currentOwnerIdProvider.future);
+      final uid = await app.signUpUi(email);
       if (role != null) server.roles[uid] = {role};
       await app.restart();
       return app;
@@ -82,7 +77,7 @@ void main() {
     final reader = await device('reader@example.test', null);
     await reader.go(AppRoutes.account);
     expect(AppHarness.k('account-review'), findsNothing);
-    await reader.tap(AppHarness.k('account-sync-now'));
+    await reader.syncNowUi();
     final db = reader.db!;
     await reader.untilTrue(
       () async => (await db.select(db.fiqhIssues).get()).any(

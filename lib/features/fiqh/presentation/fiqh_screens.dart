@@ -344,6 +344,13 @@ class FiqhIssueScreen extends ConsumerWidget {
         await repo.submitForReview(SyncEntity.fiqhEditorialNotes, n.id);
       }
     }
+    // المصادر التي تستشهد بها المسألة ترافقها إلى المراجعة: لو بقيت مسودة لما
+    // رآها غير صاحبها، فيظهر المعتمد بإحالات لا تنحل عند القارئ.
+    for (final s in v.sources.values) {
+      if (draft(s.ownerId, s.status)) {
+        await repo.submitForReview(SyncEntity.scholarlySources, s.id);
+      }
+    }
     ref.read(isnadRefreshProvider.notifier).bump();
   }
 }

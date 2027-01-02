@@ -1,8 +1,8 @@
-import 'package:athar/core/router/app_routes.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 
 import '../test/core/cloud/fake_supabase.dart';
+import 'helpers/account_ui.dart';
 import 'helpers/fiqh_ui.dart';
 import 'helpers/harness.dart';
 
@@ -29,12 +29,8 @@ void main() {
     expect(server.requests, 0);
 
     // إنشاء حساب من شاشة الحساب، ثم المزامنة من الزر نفسه.
-    await app.go(AppRoutes.account);
-    await app.enter('account-email', 'device@example.test');
-    await app.enter('account-password', 'password-123');
-    await app.tap(AppHarness.k('account-sign-up'));
-    await app.until(AppHarness.k('account-sync-now'));
-    await app.tap(AppHarness.k('account-sync-now'));
+    await app.signUpUi('device@example.test');
+    await app.syncNowUi();
     await app.untilTrue(
       () async => remote().containsKey(first),
       what: 'guest issue on the server',
@@ -43,8 +39,7 @@ void main() {
     // انقطاع: تغيير جديد يبقى في الطابور.
     await server.stop();
     final second = await app.addIssueUi('مسألة اختبار 2');
-    await app.go(AppRoutes.account);
-    await app.tap(AppHarness.k('account-sync-now'));
+    await app.syncNowUi();
     await app.frames(20);
     final queued = await db.select(db.syncOutbox).get();
     expect(queued.map((o) => o.rowId), contains(second));
@@ -66,8 +61,7 @@ void main() {
     // رفض نهائي من الخادم: السجل المحلي باقٍ، وقيده في الطابور بسبب الرفض.
     server.rejectTables.add('fiqh_issues');
     final refused = await app.addIssueUi('مسألة اختبار 3');
-    await app.go(AppRoutes.account);
-    await app.tap(AppHarness.k('account-sync-now'));
+    await app.syncNowUi();
     await app.untilTrue(() async {
       final o = await db.select(db.syncOutbox).get();
       return o.any((e) => e.rowId == refused && e.lastError != null);
