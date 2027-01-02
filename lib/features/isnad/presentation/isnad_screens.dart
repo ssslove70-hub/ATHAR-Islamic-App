@@ -170,6 +170,44 @@ class HadithScreen extends ConsumerWidget {
 
   final String hadithId;
 
+  /// يرسل الحديث ومعه ما يتوقف عليه عرضه عند غير صاحبه: طرقه ومداراته
+  /// وعلاقاته، والرواة والمصادر التي تستشهد بها. القارئ لا يرى إلا المعتمد،
+  /// فلو بقيت هذه مسودات لوصل الحديث المعتمد بلا أسانيد ولا أسماء. ما أُرسل
+  /// أو اعتُمد من قبل، وما يملكه غيره، لا يُمس؛ ولكل عنصر قراره في المراجعة.
+  Future<void> _submit(WidgetRef ref, HadithView v) async {
+    final r = await ref.read(isnadRepositoryProvider.future);
+    bool draft(String owner, String status) =>
+        owner == r.ownerId &&
+        (status == ScholarlyStatus.draft || status == ScholarlyStatus.rejected);
+    await r.submitForReview(SyncEntity.hadiths, v.hadith.id);
+    for (final i in v.isnads) {
+      if (draft(i.ownerId, i.status)) {
+        await r.submitForReview(SyncEntity.isnads, i.id);
+      }
+    }
+    for (final m in v.madars) {
+      if (draft(m.ownerId, m.status)) {
+        await r.submitForReview(SyncEntity.madars, m.id);
+      }
+    }
+    for (final x in v.relations) {
+      if (draft(x.ownerId, x.status)) {
+        await r.submitForReview(SyncEntity.hadithRelations, x.id);
+      }
+    }
+    for (final n in v.narrators.values) {
+      if (draft(n.ownerId, n.status)) {
+        await r.submitForReview(SyncEntity.narrators, n.id);
+      }
+    }
+    for (final s in v.sources.values) {
+      if (draft(s.ownerId, s.status)) {
+        await r.submitForReview(SyncEntity.scholarlySources, s.id);
+      }
+    }
+    ref.read(isnadRefreshProvider.notifier).bump();
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
@@ -200,15 +238,13 @@ class HadithScreen extends ConsumerWidget {
               icon: const Icon(Icons.hub_outlined),
               onPressed: () => context.push(AppRoutes.isnadAddMadar(hadithId)),
             ),
-            if (v.value!.hadith.status == ScholarlyStatus.draft)
+            if (v.value!.hadith.status == ScholarlyStatus.draft ||
+                v.value!.hadith.status == ScholarlyStatus.rejected)
               IconButton(
+                key: const Key('hadith-submit'),
                 tooltip: l10n.isnadSubmit,
                 icon: const Icon(Icons.send_outlined),
-                onPressed: () async {
-                  final r = await ref.read(isnadRepositoryProvider.future);
-                  await r.submitForReview(SyncEntity.hadiths, hadithId);
-                  ref.read(isnadRefreshProvider.notifier).bump();
-                },
+                onPressed: () => _submit(ref, v.value!),
               ),
           ],
         ],

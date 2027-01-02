@@ -403,9 +403,9 @@ void main() {
         'نص',
       );
       await tester.ensureVisible(find.byKey(const Key('isnad-save')));
-    // فوق شريط التنقل السفلي.
-    await tester.drag(find.byType(Scrollable).last, const Offset(0, -300));
-    await tester.pumpAndSettle();
+      // فوق شريط التنقل السفلي.
+      await tester.drag(find.byType(Scrollable).last, const Offset(0, -300));
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('isnad-save')));
       await settle(tester);
       expect(find.text('مطلوب'), findsWidgets);
@@ -415,4 +415,27 @@ void main() {
       );
     },
   );
+
+  testWidgets('submitting an issue also submits the draft source it cites', (
+    tester,
+  ) async {
+    final (c, db) = await setup(tester);
+    final s = await seed(tester, c);
+    c.read(appRouterProvider).go(AppRoutes.fiqhIssue(s.issue));
+    await settle(tester);
+    await tester.tap(find.byKey(const Key('fiqh-submit')));
+    await settle(tester);
+    final st = (await tester.runAsync(() async {
+      final issue = await (db.select(
+        db.fiqhIssues,
+      )..where((t) => t.id.equals(s.issue))).getSingle();
+      final src = await db.select(db.scholarlySources).getSingle();
+      final pos = await db.select(db.fiqhPositions).get();
+      return (issue.status, src.status, pos.map((p) => p.status).toSet());
+    }))!;
+    expect(st.$1, 'in_review');
+    expect(st.$2, 'in_review');
+    expect(st.$3, {'in_review'});
+    expect(tester.takeException(), isNull);
+  });
 }

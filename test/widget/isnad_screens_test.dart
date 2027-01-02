@@ -6,6 +6,7 @@ import 'package:athar/features/isnad/data/isnad_repository.dart';
 import 'package:athar/features/isnad/domain/isnad_chain.dart';
 import 'package:athar/features/isnad/presentation/isnad_providers.dart';
 import 'package:athar/features/settings/presentation/settings_controller.dart';
+import 'package:drift/drift.dart' show Value;
 import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -117,6 +118,97 @@ void main() {
     expect(find.byKey(Key('isnad-person-${s.n['ت']}')), findsOneWidget);
     expect(find.text('حديث اختبار'), findsWidgets);
     expect(tester.takeException(), isNull);
+  });
+
+  group('إرسال الحديث للمراجعة', () {
+    Future<Map<String, String>> statuses(
+      WidgetTester tester,
+      ProviderContainer c,
+    ) async => (await tester.runAsync(() async {
+      final db = c.read(atharDatabaseProvider);
+      final out = <String, String>{};
+      for (final h in await db.select(db.hadiths).get()) {
+        out['hadith:${h.title}'] = h.status;
+      }
+      for (final i in await db.select(db.isnads).get()) {
+        out['isnad:${i.id}'] = i.status;
+      }
+      for (final m in await db.select(db.madars).get()) {
+        out['madar'] = m.status;
+      }
+      for (final x in await db.select(db.hadithRelations).get()) {
+        out['relation'] = x.status;
+      }
+      for (final n in await db.select(db.narrators).get()) {
+        out['narrator:${n.name}'] = n.status;
+      }
+      for (final src in await db.select(db.scholarlySources).get()) {
+        out['source:${src.title}'] = src.status;
+      }
+      return out;
+    }))!;
+
+    testWidgets('يرسل معه طرقه ومداره وعلاقته ورواته ومصدره', (tester) async {
+      final (c, s) = await setup(tester);
+      await tester.runAsync(() async {
+        final r = await c.read(isnadRepositoryProvider.future);
+        final db = c.read(atharDatabaseProvider);
+        final src = (await db.select(db.scholarlySources).get()).single.id;
+        await r.addMadar(
+          hadithId: s.hadith,
+          narratorId: s.n['م']!,
+          rationale: 'تعليل اختبار',
+          citation: Citation(src, page: '2'),
+        );
+        final other = await r.addHadith(title: 'حديث آخر', matn: 'نص ثان');
+        await r.addRelation(
+          hadithId: s.hadith,
+          relatedHadithId: other.id,
+          kind: 'shahid',
+          citation: Citation(src, page: '3'),
+        );
+        // راوٍ اعتُمد من قبل لا يُعاد إرساله.
+        await (db.update(db.narrators)..where((t) => t.id.equals(s.n['أ']!)))
+            .write(const NarratorsCompanion(status: Value('approved')));
+      });
+      c.read(appRouterProvider).go(AppRoutes.isnadHadith(s.hadith));
+      await settle(tester);
+      await tester.tap(find.byKey(const Key('hadith-submit')));
+      await settle(tester);
+
+      final st = await statuses(tester, c);
+      expect(st['hadith:حديث اختبار'], 'in_review');
+      expect(
+        st.entries.where((e) => e.key.startsWith('isnad:')).map((e) => e.value),
+        everyElement('in_review'),
+      );
+      expect(st['madar'], 'in_review');
+      expect(st['relation'], 'in_review');
+      expect(st['source:مصدر اختبار'], 'in_review');
+      for (final k in ['ب', 'ت', 'ث', 'م', 'س']) {
+        expect(st['narrator:راوي $k'], 'in_review', reason: k);
+      }
+      expect(st['narrator:راوي أ'], 'approved');
+      // الحديث الآخر طرف في العلاقة فقط؛ لا يُرسل بإرسال هذا.
+      expect(st['hadith:حديث آخر'], 'draft');
+      expect(find.byKey(const Key('hadith-submit')), findsNothing);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('المردود يُرسل ثانية من الشاشة', (tester) async {
+      final (c, s) = await setup(tester);
+      await tester.runAsync(() async {
+        final db = c.read(atharDatabaseProvider);
+        await (db.update(db.hadiths)..where((t) => t.id.equals(s.hadith)))
+            .write(const HadithsCompanion(status: Value('rejected')));
+      });
+      c.read(appRouterProvider).go(AppRoutes.isnadHadith(s.hadith));
+      await settle(tester);
+      await tester.tap(find.byKey(const Key('hadith-submit')));
+      await settle(tester);
+      expect((await statuses(tester, c))['hadith:حديث اختبار'], 'in_review');
+      expect(tester.takeException(), isNull);
+    });
   });
 
   testWidgets('المدار: المرشح الآلي معلّم «غير معتمد»', (tester) async {
